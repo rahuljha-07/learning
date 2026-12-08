@@ -12,7 +12,7 @@ using UnityEngine;
 using UnityEditor.Android;
 #endif
 #if UNITY_IOS
-using UnityEditor.iOS;
+using iOSPlatformIconKind = UnityEditor.iOS.iOSPlatformIconKind;
 #endif
 
 public static class StatueBuild
