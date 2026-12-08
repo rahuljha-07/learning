@@ -1,4 +1,14 @@
 # Data models
-The level catalog contains a version, seed and levels with stable ID, capacity, bottom-to-top color arrays, solution index pairs and minimum pours. Each color ID is positive and occurs exactly as many times as the tube capacity.
 
-`ProgressData` v1 contains a version, coins, zero-based level index, reward IDs and owned SKU strings. V2 adds an opaque session payload and keeps the original ledger fields. The Water Sort payload contains a level ID, content version and ordered pour pairs. The original catalog and legal replay determine the current board. Completion uses the existing `level:<levelId>` reward identifier for idempotency. Keep stable SKU and level IDs across content releases. [Save design](SAVE_SYSTEM.md)
+The level catalog contains a schema version, seed and ordered levels. Each level has a stable ID, capacity, bottom-to-top color arrays, zero-based solution pairs and a minimum-pour count. Each positive color ID occurs exactly as many times as the capacity. The story selector uses catalog order. Archives and rewards use stable IDs.
+
+| Save data | Purpose |
+|---|---|
+| `ProgressData` | Version, coin balance, zero-based story cursor, reward ledger, owned SKU list, optional opaque `session` and `extension` strings. |
+| Story `SavedPuzzle` | Level ID, catalog version and flat sequence of ordered source and destination indices. The catalog and legal replay determine the current board and undo history. |
+| `WaterSortProgress` v1 | Tutorial completion, highest unlocked story index, active UTC Daily date, Daily attempts and reef placements. Stored in `ProgressData.extension`. |
+| `DailyAttempt` | UTC date and its `SavedPuzzle`. The puzzle stores the catalog board ID and Daily transformation version. |
+| `ReefPlacement` | Owned SKU and one configured zone and site pair. Moving the piece changes its placement while preserving ownership. |
+| Reward ledger | `level:<id>`, `daily:<yyyy-MM-dd>` and `achievement:<id>` keys make each qualifying reward idempotent. |
+
+Legacy v1 progress lacks the optional payloads. V2 progress created before Daily and reef placement already has the story session and gets a fresh extension when opened. Keep level, SKU, zone, site and reward identifiers stable. [Save design](SAVE_SYSTEM.md)

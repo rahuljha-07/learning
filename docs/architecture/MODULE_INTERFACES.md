@@ -1,4 +1,14 @@
-# Interfaces
-Water Sort exposes immutable `Puzzle`, `Move`, synchronous and cancellable asynchronous `Solver` entry points, and `PuzzleSession` for undo and ordered replay. Its session payload stays within the game module. StudioCore provides `IProgressStore`, a portable file journal and a Unity JSON adapter, plus `ProgressData`, `Economy` and `EarnableCatalog`.
+# Module interfaces
 
-`IAnalytics`, `IAds` and `IPurchases` define local diagnostics and unavailable live services. An Editor test fixture exercises mock transaction outcomes. Future billing requires separate async receipt, lifecycle and consent design. Daily scheduling, theme, catalog, navigation and platform feedback contracts can be extracted when another game needs them.
+| Contract | Current use |
+|---|---|
+| `IProgressStore`, `FileProgressStore`, `LocalProgress` | Versioned local writes. The game serializes its own session and progression payloads. |
+| `Economy`, `EarnableCatalog` | One-time ledger grants and virtual purchases using stable keys and configured coin costs. |
+| `DailySchedule` | UTC dates and deterministic rotation of a fixed ordered roster, epoch and seed. Water Sort chooses and transforms its boards. |
+| `Navigation<T>` | In-game screen stack and return to the puzzle. Each game chooses pages and transitions. |
+| `IGamePreferences`, `UnityGamePreferences`, `LocalText` | Namespaced toggles and fallback for localized strings. |
+| `IHaptics`, `MobileHaptics` | Completion vibration on supported mobile players. |
+| `IAnalytics`, `LocalEventHistory`, `NoAnalytics` | Bounded in-memory diagnostics and no-op adapter. |
+| `IAds`, `IPurchases` | Disabled production adapters. Editor tests exercise pending, cancellation, failure, idempotency and restore. |
+
+The Water Sort domain owns `Puzzle`, `Move`, `Solver`, `PuzzleSession`, `WaterSortProgression` and `DailyChallenge`. Reef configuration defines stable zones, sites, items and achievements. Shared rendering provides `PortraitStage`, `UiElements` and `UiMotion`. Tube geometry, stream rendering, reef illustrations and the ambient score remain game-specific. Future billing requires separately approved receipt, lifecycle and consent design.
