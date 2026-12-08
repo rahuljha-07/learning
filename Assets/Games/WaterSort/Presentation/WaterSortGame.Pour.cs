@@ -184,6 +184,17 @@ namespace Statue.WaterSort
             selectionAnimation = null;
         }
 
+        private void RefreshBoard()
+        {
+            UpdateTubeSelection();
+            for (int i = 0; i < tubeViews.Length; i++)
+            {
+                var contents = session.Current.Tube(i);
+                tubeViews[i].Fill(contents, contents.Length, 1);
+            }
+            RefreshPuzzleHud();
+        }
+
         private void PlayPour(Puzzle before, int from, int to, int amount, bool solved)
         {
             if (reducedMotion)
@@ -192,12 +203,14 @@ namespace Statue.WaterSort
                     feedback.PlayCompletion();
                 else
                     feedback.PlayPour();
-                Draw();
+                FinishPour(solved);
                 return;
             }
 
             displayedBoard = before;
-            Draw();
+            StopTubeSelection();
+            SetScreenInput(false);
+            tubeViews[from].Focus.enabled = false;
             pourAnimation = StartCoroutine(AnimatePour(before, from, to, amount, solved));
         }
 
@@ -222,6 +235,7 @@ namespace Statue.WaterSort
             stream.color = ColorFor(color);
             stream.raycastTarget = false;
             stream.enabled = false;
+            int sourceOrder = source.Frame.GetSiblingIndex();
             source.Frame.SetAsLastSibling();
             source.Number.SetActive(false);
             yield return UiMotion.Tween(.18f, t =>
@@ -245,12 +259,14 @@ namespace Statue.WaterSort
                 stream.Flow(lip, surface, strength, t);
             });
             stream.enabled = false;
+            Destroy(streamNode);
 
             yield return UiMotion.Tween(.18f, t =>
             {
-                source.Pose(Vector2.Lerp(approach, start, t), tilt * (1 - t));
+                source.Pose(Vector2.Lerp(approach, source.Rest, t), tilt * (1 - t));
                 source.Fill(sourceContents, sourceContents.Length - amount, color);
             });
+            source.Frame.SetSiblingIndex(sourceOrder);
             source.Number.SetActive(true);
             if (solved)
             {
@@ -267,9 +283,20 @@ namespace Statue.WaterSort
                     }
                 });
             }
+            FinishPour(solved);
+        }
+
+        private void FinishPour(bool solved)
+        {
             pourAnimation = null;
             displayedBoard = null;
-            Draw();
+            if (solved)
+                Draw();
+            else
+            {
+                SetScreenInput(true);
+                RefreshBoard();
+            }
         }
 
         private void StopPour()

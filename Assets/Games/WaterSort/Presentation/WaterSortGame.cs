@@ -259,17 +259,14 @@ namespace Statue.WaterSort
             CancelHint();
             if (selected < 0 || selected == tube)
             {
+                bool deselected = selected == tube;
                 selected = selected == tube || session.Current.Tube(tube).Length == 0 ? -1 : tube;
                 if (selected >= 0)
                     feedback.PlaySelection();
-                if (clearedHint)
-                    Draw();
-                else
-                {
-                    UpdateTubeSelection();
-                    if (activeDay == null && index == 0 && !state.tutorialComplete && puzzleNotice != null)
-                        puzzleNotice.text = BoardPrompt();
-                }
+                if (clearedHint || selected >= 0 || deselected)
+                    message = BoardPrompt();
+                UpdateTubeSelection();
+                RefreshPuzzleHud();
                 return;
             }
 
@@ -280,7 +277,8 @@ namespace Statue.WaterSort
             if (!session.TryPour(source, tube))
             {
                 message = T("puzzle.invalid", "Match the top color or use an empty tube.");
-                Draw();
+                UpdateTubeSelection();
+                RefreshPuzzleHud();
                 return;
             }
 
@@ -301,7 +299,8 @@ namespace Statue.WaterSort
             if (!CommitBoard(updated, draft, index, session, activeDay))
             {
                 session.Undo();
-                Draw();
+                UpdateTubeSelection();
+                RefreshPuzzleHud();
                 return;
             }
 
@@ -329,6 +328,7 @@ namespace Statue.WaterSort
         private void Undo()
         {
             CancelHint();
+            selected = -1;
             if (!session.Current.Solved && session.MoveCount > 0)
             {
                 var last = session.LastMove;
@@ -338,8 +338,7 @@ namespace Statue.WaterSort
                 else
                     session.TryPour(last.From, last.To);
             }
-            selected = -1;
-            Draw();
+            RefreshBoard();
         }
 
         private void StartStory(int nextIndex)
@@ -404,7 +403,7 @@ namespace Statue.WaterSort
             hintRequest = request;
             diagnostics.Track("hint_requested");
             message = T("hint.finding", "Finding a hint…");
-            Draw();
+            RefreshPuzzleHud();
             try
             {
                 var hint = await Solver.SolveAsync(board, 5000, request.Token);
@@ -433,7 +432,7 @@ namespace Statue.WaterSort
                 if (hintRequest == request)
                 {
                     hintRequest = null;
-                    Draw();
+                    RefreshPuzzleHud();
                 }
             }
         }
@@ -498,6 +497,8 @@ namespace Statue.WaterSort
             CancelHint();
             StopPour();
             StopTubeSelection();
+            StopScreenTransition();
+            SetScreenInput(false);
         }
 
         private void OnEnable()
@@ -506,6 +507,11 @@ namespace Statue.WaterSort
             {
                 redrawOnEnable = false;
                 Draw();
+            }
+            else if (started)
+            {
+                SetScreenInput(true);
+                UpdateTubeSelection();
             }
         }
     }

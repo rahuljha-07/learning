@@ -2,6 +2,7 @@ using System;
 using System.Linq;
 using Statue.UI;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace Statue.WaterSort
 {
@@ -14,10 +15,15 @@ namespace Statue.WaterSort
         private int reefZone;
         private int reefSite;
         private int reefItem;
+        private Button undoButton;
+        private Button hintButton;
 
         private void Draw()
         {
             ClearScreen();
+            puzzleNotice = null;
+            undoButton = null;
+            hintButton = null;
             if (session == null)
             {
                 DrawHeading("Project Statue");
@@ -51,13 +57,13 @@ namespace Statue.WaterSort
             DrawHeading(activeDay == null ? "Project Statue" : T("daily.title", "Daily puzzle"),
                 activeDay == null
                     ? T("puzzle.summary", "Level {0}  |  Coins {1}  |  Reef pieces {2}", index + 1, progress.coins, progress.owned.Count)
-                    : T("daily.summary", "{0} UTC  |  {1}", activeDay.Day, Wallet()));
+                    : T("daily.summary", "{0} UTC  |  {1}", activeDay.Day, Wallet()), titleWidth: 440);
             if (displayedBoard != null)
             {
                 DrawBoard(displayedBoard);
                 return;
             }
-            Button(T("settings.title", "Settings"), 228, 525, 198, 84, () => Navigate(ScreenPage.Settings), name: "Settings");
+            Button(T("settings.title", "Settings"), 228, 525, 198, 94, () => Navigate(ScreenPage.Settings), name: "Settings");
             if (confirmRestart)
             {
                 Card("Restart confirmation", 0, 50, 640, 310);
@@ -80,39 +86,49 @@ namespace Statue.WaterSort
                 puzzleNotice = Label(message, 0, -267, 640, 70, 27, color: Mist);
             }
             DrawBoard(session.Current, solved ? 43 : 95);
-            Button(T("puzzle.undo", "Undo"), -211, -375, 196, 88, Undo,
+            undoButton = Button(T("puzzle.undo", "Undo"), -211, -375, 196, 96, Undo,
                 enabled: !solved && session.MoveCount > 0, name: "Undo");
-            Button(T("puzzle.restart", "Restart"), 0, -375, 196, 88, () =>
+            Button(T("puzzle.restart", "Restart"), 0, -375, 196, 96, () =>
             {
                 CancelHint();
                 confirmRestart = true;
                 Draw();
             }, name: "Restart");
-            Button(T("puzzle.hint", "Hint"), 211, -375, 196, 88, RequestHint,
+            hintButton = Button(T("puzzle.hint", "Hint"), 211, -375, 196, 96, RequestHint,
                 enabled: !solved && hintRequest == null, name: "Hint");
             if (solved && activeDay == null)
             {
                 bool finalLevel = index + 1 == catalog.levels.Length;
-                Button(finalLevel ? T("puzzle.replay", "Replay level") : T("puzzle.next", "Next level"), 0, -475, 375, 83,
+                Button(finalLevel ? T("puzzle.replay", "Replay level") : T("puzzle.next", "Next level"), 0, -475, 375, 96,
                     () => StartStory(finalLevel ? index : index + 1), primary: true, name: finalLevel ? "Replay level" : "Next level");
             }
             else if (activeDay != null)
             {
-                Button(T("daily.back_story", "Resume story"), 0, -475, 375, 83, ReturnToStory,
+                Button(T("daily.back_story", "Resume story"), 0, -475, 375, 96, ReturnToStory,
                     primary: true, name: "Resume story");
             }
 
-            Button(T("levels.title", "Levels"), -215, -572, 192, 85, () =>
+            Button(T("levels.title", "Levels"), -215, -572, 192, 96, () =>
             {
                 levelPage = progress.level / 20;
                 Navigate(ScreenPage.Levels);
             }, name: "Levels");
-            Button(T("daily.tab", "Daily"), 0, -572, 192, 85, () =>
+            Button(T("daily.tab", "Daily"), 0, -572, 192, 96, () =>
             {
                 dailyPage = 0;
                 Navigate(ScreenPage.Daily);
             }, name: "Daily");
-            Button(T("reef.tab", "Reef"), 215, -572, 192, 85, () => Navigate(ScreenPage.Reef), name: "Reef");
+            Button(T("reef.tab", "Reef"), 215, -572, 192, 96, () => Navigate(ScreenPage.Reef), name: "Reef");
+        }
+
+        private void RefreshPuzzleHud()
+        {
+            if (puzzleNotice != null)
+                puzzleNotice.text = message;
+            if (undoButton != null)
+                undoButton.interactable = !session.Current.Solved && session.MoveCount > 0;
+            if (hintButton != null)
+                hintButton.interactable = !session.Current.Solved && hintRequest == null;
         }
 
         private void Navigate(ScreenPage page)

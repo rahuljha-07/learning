@@ -105,6 +105,8 @@ public sealed class WaterSortPlayModeUnityTests
     public IEnumerator HintReportsAMoveWithoutChangingTheBoard()
     {
         var before = Colors(0);
+        var firstTube = ButtonNamed("Tube 1");
+        var hintControl = ButtonNamed("Hint");
         Click("Hint");
         float deadline = Time.realtimeSinceStartup + 5;
         while (!HasHint() && Time.realtimeSinceStartup < deadline)
@@ -112,7 +114,32 @@ public sealed class WaterSortPlayModeUnityTests
 
         Assert.That(HasHint(), Is.True, "No hint was displayed within five seconds.");
         Assert.That(Colors(0), Is.EqualTo(before));
+        Assert.That(ButtonNamed("Tube 1"), Is.SameAs(firstTube));
+        Assert.That(ButtonNamed("Hint"), Is.SameAs(hintControl));
+        Assert.That(hintControl.IsInteractable(), Is.True);
         Assert.That(File.Exists(savePath), Is.False);
+    }
+
+    [UnityTest]
+    public IEnumerator ReducedMotionPourAndUndoReuseThePuzzleWidgets()
+    {
+        var firstTube = ButtonNamed("Tube 1");
+        var undoControl = ButtonNamed("Undo");
+        Assert.That(undoControl.IsInteractable(), Is.False);
+
+        Click("Tube 1");
+        Click("Tube 3");
+        Assert.That(ButtonNamed("Tube 1"), Is.SameAs(firstTube));
+        Assert.That(ButtonNamed("Undo"), Is.SameAs(undoControl));
+        Assert.That(undoControl.IsInteractable(), Is.True);
+        Assert.That(Colors(0), Is.EqualTo(new[] { "1", "1" }));
+
+        Click("Undo");
+        Assert.That(ButtonNamed("Tube 1"), Is.SameAs(firstTube));
+        Assert.That(ButtonNamed("Undo"), Is.SameAs(undoControl));
+        Assert.That(undoControl.IsInteractable(), Is.False);
+        Assert.That(Colors(0), Is.EqualTo(new[] { "1", "1", "2", "2" }));
+        yield return null;
     }
 
     [UnityTest]
@@ -174,14 +201,38 @@ public sealed class WaterSortPlayModeUnityTests
         Click("Tube 1");
         Click("Tube 3");
 
-        Assert.That(ButtonNamed("Tube 1"), Is.Null);
-        Assert.That(ButtonNamed("Restart"), Is.Null);
+        Assert.That(ButtonNamed("Tube 1").IsInteractable(), Is.False);
+        Assert.That(ButtonNamed("Restart").IsInteractable(), Is.False);
+        Click("Restart");
+        Assert.That(Texts(), Does.Not.Contain("Restart this puzzle?"));
         Assert.That(File.Exists(savePath), Is.True);
 
         game.SendMessage("OnApplicationPause", true);
         yield return null;
 
-        Assert.That(ButtonNamed("Restart"), Is.Not.Null);
+        Assert.That(ButtonNamed("Restart").IsInteractable(), Is.True);
+        Assert.That(Colors(0), Is.EqualTo(new[] { "1", "1" }));
+        Assert.That(Colors(2), Is.EqualTo(new[] { "2", "2" }));
+    }
+
+    [UnityTest]
+    public IEnumerator CompletedAnimationUnlocksTheSameControls()
+    {
+        SetGameField("reducedMotion", false);
+        var firstTube = ButtonNamed("Tube 1");
+        var undoControl = ButtonNamed("Undo");
+        Click("Tube 1");
+        Click("Tube 3");
+
+        Assert.That(firstTube.IsInteractable(), Is.False);
+        float deadline = Time.realtimeSinceStartup + 5;
+        while (!firstTube.IsInteractable() && Time.realtimeSinceStartup < deadline)
+            yield return null;
+
+        Assert.That(firstTube.IsInteractable(), Is.True);
+        Assert.That(ButtonNamed("Tube 1"), Is.SameAs(firstTube));
+        Assert.That(ButtonNamed("Undo"), Is.SameAs(undoControl));
+        Assert.That(undoControl.IsInteractable(), Is.True);
         Assert.That(Colors(0), Is.EqualTo(new[] { "1", "1" }));
         Assert.That(Colors(2), Is.EqualTo(new[] { "2", "2" }));
     }
