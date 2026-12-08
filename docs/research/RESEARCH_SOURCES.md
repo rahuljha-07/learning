@@ -2,6 +2,7 @@
 - Archived exact user prompts in archive/ (research requests, not findings).
 - Latest Deep Research report visible in conversation: “Project-Statue Repository”; its visible findings are summarized in PROJECT_CONTEXT; no actual archive was attached to that report.
 - Official Unity 6000.3.0f1 release: https://unity.com/releases/editor/whats-new/6000.3.0f1 (checked 2026-12-07).
+- Approved Unity 6000.3.30f1 release and security rationale, checked 2026-12-08. [Release notes](https://unity.com/releases/editor/whats-new/6000.3.30f1) · [Unity security update](https://discussions.unity.com/t/unity-protection-addressing-the-emudhra-and-brotli-security-vulnerabilities/1740774)
 - Unity 6.3 manual: https://docs.unity.com/en-us/engine/6000.3/manual (checked 2026-12-07).
 - Unity archive: https://unity.com/releases/editor/archive (checked 2026-12-07; select supported security patch after review).
 - Earlier report cited Unity editor terms https://unity.com/legal/editor-terms-of-service/software and Google Play spam policy https://support.google.com/googleplay/android-developer/answer/9899034; recheck before licensing/release. Earlier report threshold $200k total finances over 12 months, not simply revenue; confirm current eligibility.

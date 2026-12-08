@@ -6,7 +6,7 @@
 | D03 | Option C | Founder-approved: virtual currency and test mock, no live ads/payment |
 | D04 | Reef restoration | Candidate USP; must validate, working title not cleared |
 | D05 | Offline-first | Recommended; no unnecessary backend |
-| D06 | Unity 6000.3.0f1 | Provisional pin retained. Unity lists 6000.3.27f2 as the first 6.3 fix for two editor advisories. Review 6000.3.30f1 with founders before import. [Foundation preflight](reports/foundation-preflight.md) |
+| D06 | Unity 6000.3.30f1 LTS | Approved on 2026-12-08 after preserving the 6000.3.0f1 baseline. The 6.3 patch line first fixed the eMudhra and Brotli advisories in 6000.3.27f2. Installation and import verification pending. [Unity release](https://unity.com/releases/editor/whats-new/6000.3.30f1) |
 | D07 | No public code license | Founder ownership/legal decision pending; prior report's MIT suggestion not adopted |
 | D08 | Starter 100 puzzles, 3 reef items | Actual limited vertical slice; not final content or art |
 | D09 | Single root task tracker STATUS.md | Founder requirement; no parallel task source of truth |
@@ -14,3 +14,4 @@
 | D11 | Progress v2 uses two checksummed slots | Read legacy v1 progress at the same per-app path. New commits publish board history, rewards, coins and ownership together. Keep stable level and SKU IDs. [Save design](docs/architecture/SAVE_SYSTEM.md) |
 | D12 | Mock transactions are Editor test fixtures | Game code uses disabled ad and purchase adapters. The fixture exercises pending, terminal retries and restore inside its Editor test assembly. |
 | D13 | Compare deliberate placement and persistence | Rifumi already markets color sorting and reef restoration. Measure whether earned choice in a persistent reef affects comprehension and preference before the production reef milestone. [Audit and study protocol](docs/research/COMPETITOR_ANALYSIS.md) |
+| D14 | Native Windows checkout for Unity | Founder approved a separate local checkout under the Windows user folder on 2026-12-08. Keep the WSL checkout for portable work. Use one checkout at a time for Unity scene, metadata, and settings edits. No remote approved. |
