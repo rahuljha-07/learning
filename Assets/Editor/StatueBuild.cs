@@ -11,6 +11,9 @@ using UnityEngine;
 #if UNITY_ANDROID
 using UnityEditor.Android;
 #endif
+#if UNITY_IOS
+using UnityEditor.iOS;
+#endif
 
 public static class StatueBuild
 {
@@ -171,15 +174,27 @@ public static class StatueBuild
     private static void ApplyAndroidQaIcons(ref Action restore)
     {
         var flat = QaIcon("ReefIcon.png");
-        SetAndroidIcons(AndroidPlatformIconKind.Adaptive, ref restore,
-            QaIcon("ReefIconBackground.png"), QaIcon("ReefIconForeground.png"));
-        SetAndroidIcons(AndroidPlatformIconKind.Legacy, ref restore, flat);
-        SetAndroidIcons(AndroidPlatformIconKind.Round, ref restore, flat);
-    }
-
-    private static void SetAndroidIcons(PlatformIconKind kind, ref Action restore, params Texture2D[] layers)
-    {
         var target = NamedBuildTarget.Android;
+        SetBuildIcons(target, AndroidPlatformIconKind.Adaptive, ref restore,
+            QaIcon("ReefIconBackground.png"), QaIcon("ReefIconForeground.png"));
+        SetBuildIcons(target, AndroidPlatformIconKind.Legacy, ref restore, flat);
+        SetBuildIcons(target, AndroidPlatformIconKind.Round, ref restore, flat);
+    }
+#endif
+
+#if UNITY_IOS
+    private static void ApplyIosQaIcons(ref Action restore)
+    {
+        var artwork = QaIcon("ReefIcon.png");
+        var target = NamedBuildTarget.iOS;
+        SetBuildIcons(target, iOSPlatformIconKind.Application, ref restore, artwork);
+        SetBuildIcons(target, iOSPlatformIconKind.Marketing, ref restore, artwork);
+    }
+#endif
+
+    private static void SetBuildIcons(NamedBuildTarget target, PlatformIconKind kind,
+        ref Action restore, params Texture2D[] layers)
+    {
         var previous = PlayerSettings.GetPlatformIcons(target, kind);
         restore += () => PlayerSettings.SetPlatformIcons(target, kind, previous);
         var slots = PlayerSettings.GetPlatformIcons(target, kind);
@@ -187,7 +202,6 @@ public static class StatueBuild
             slot.SetTextures(layers);
         PlayerSettings.SetPlatformIcons(target, kind, slots);
     }
-#endif
 
     private static Texture2D QaIcon(string filename) =>
         AssetDatabase.LoadAssetAtPath<Texture2D>(QaIconDirectory + filename)
@@ -229,7 +243,7 @@ public static class StatueBuild
         string previousTeam = PlayerSettings.iOS.appleDeveloperTeamID;
         string previousProfile = PlayerSettings.iOS.iOSManualProvisioningProfileID;
         var previousXcodeConfig = EditorUserBuildSettings.iOSXcodeBuildConfig;
-        Texture2D[] previousIcons = null;
+        Action restoreIcons = null;
         try
         {
             PlayerSettings.SetApplicationIdentifier(target, identifier);
@@ -240,14 +254,10 @@ public static class StatueBuild
             PlayerSettings.iOS.iOSManualProvisioningProfileID = "";
             EditorUserBuildSettings.iOSXcodeBuildConfig = options == BuildOptions.Development
                 ? XcodeBuildConfig.Debug : XcodeBuildConfig.Release;
+#if UNITY_IOS
             if (identifier.StartsWith(QaIdPrefix, StringComparison.Ordinal))
-            {
-                previousIcons = PlayerSettings.GetIcons(target, IconKind.Application);
-                var icons = new Texture2D[PlayerSettings.GetIconSizes(target, IconKind.Application).Length];
-                var artwork = QaIcon("ReefIcon.png");
-                Array.Fill(icons, artwork);
-                PlayerSettings.SetIcons(target, icons, IconKind.Application);
-            }
+                ApplyIosQaIcons(ref restoreIcons);
+#endif
             Build(BuildTarget.iOS, path, options);
         }
         finally
@@ -259,8 +269,7 @@ public static class StatueBuild
             PlayerSettings.iOS.appleDeveloperTeamID = previousTeam;
             PlayerSettings.iOS.iOSManualProvisioningProfileID = previousProfile;
             EditorUserBuildSettings.iOSXcodeBuildConfig = previousXcodeConfig;
-            if (previousIcons != null)
-                PlayerSettings.SetIcons(target, previousIcons, IconKind.Application);
+            restoreIcons?.Invoke();
             AssetDatabase.SaveAssets();
         }
     }
