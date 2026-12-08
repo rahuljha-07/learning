@@ -59,8 +59,8 @@ public sealed class VisualEvidenceUnityTests
             while (!stream.enabled && Time.realtimeSinceStartup < deadline)
                 yield return null;
             Assert.That(stream.enabled, Is.True);
-            yield return new WaitForSecondsRealtime(.09f);
-            Capture(game, "02-pour");
+            yield return new WaitForSecondsRealtime(.16f);
+            Capture(game, "02-pour", stream);
             game.SendMessage("OnApplicationPause", true);
             game.SendMessage("OnApplicationPause", false);
             Set(game, "reducedMotion", true);
@@ -132,7 +132,7 @@ public sealed class VisualEvidenceUnityTests
     private static void HasText(WaterSortGame game, string text) =>
         Assert.That(game.GetComponentsInChildren<Text>().Select(item => item.text), Does.Contain(text));
 
-    private static void Capture(WaterSortGame game, string file)
+    private static void Capture(WaterSortGame game, string file, Graphic visibleEffect = null)
     {
         if (SystemInfo.graphicsDeviceType == GraphicsDeviceType.Null)
             return;
@@ -177,6 +177,8 @@ public sealed class VisualEvidenceUnityTests
             string output = Path.Combine(Application.dataPath, "../Builds/VisualEvidence");
             Directory.CreateDirectory(output);
             File.WriteAllBytes(Path.Combine(output, file + ".png"), texture.EncodeToPNG());
+            if (visibleEffect != null)
+                AssertEffectRenders(camera, texture, visibleEffect);
         }
         finally
         {
@@ -192,4 +194,29 @@ public sealed class VisualEvidenceUnityTests
             scaler.enabled = true;
         }
     }
+
+    private static void AssertEffectRenders(Camera camera, Texture2D texture, Graphic effect)
+    {
+        var withEffect = texture.GetPixels32();
+        effect.enabled = false;
+        try
+        {
+            Canvas.ForceUpdateCanvases();
+            camera.Render();
+            texture.ReadPixels(new Rect(0, 0, Width, Height), 0, 0, false);
+            texture.Apply();
+            var withoutEffect = texture.GetPixels32();
+            int changed = 0;
+            for (int i = 0; i < withEffect.Length; i++)
+            {
+                var a = withEffect[i];
+                var b = withoutEffect[i];
+                if (Math.Abs(a.r - b.r) + Math.Abs(a.g - b.g) + Math.Abs(a.b - b.b) > 35)
+                    changed++;
+            }
+            Assert.That(changed, Is.GreaterThan(20), "The pour stream did not change the rendered frame.");
+        }
+        finally { effect.enabled = true; }
+    }
+
 }

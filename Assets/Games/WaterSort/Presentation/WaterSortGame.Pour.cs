@@ -232,11 +232,14 @@ namespace Statue.WaterSort
             var streamNode = new GameObject("Water stream", typeof(RectTransform), typeof(PourStreamGraphic));
             var stream = streamNode.GetComponent<PourStreamGraphic>();
             Position(stream.rectTransform, root, 0, 0, 720, 1280);
+            stream.sprite = ReefArt.LiquidShade;
             stream.color = ColorFor(color);
+            stream.maskable = false;
             stream.raycastTarget = false;
             stream.enabled = false;
             int sourceOrder = source.Frame.GetSiblingIndex();
             source.Frame.SetAsLastSibling();
+            stream.transform.SetAsLastSibling();
             source.Number.SetActive(false);
             yield return UiMotion.Tween(.18f, t =>
                 source.Pose(Vector2.Lerp(start, approach, t) + Vector2.up * (22 * Mathf.Sin(t * Mathf.PI)), 0));
@@ -246,7 +249,8 @@ namespace Statue.WaterSort
                 source.Fill(sourceContents, sourceContents.Length, color);
             });
 
-            var lip = (Vector2)root.InverseTransformPoint(source.Frame.TransformPoint(Vector3.up * 91));
+            var lip = (Vector2)stream.rectTransform.InverseTransformPoint(
+                source.Frame.TransformPoint(Vector3.up * 91));
             feedback.PlayPour();
             stream.enabled = true;
             yield return UiMotion.Tween(.24f + .07f * amount, t =>
@@ -254,7 +258,8 @@ namespace Statue.WaterSort
                 float transferred = amount * t;
                 source.Fill(sourceContents, sourceContents.Length - transferred, color);
                 destination.Fill(destinationContents, destinationContents.Length + transferred, color);
-                var surface = goal + new Vector2(0, destination.SurfaceHeight);
+                var surface = (Vector2)stream.rectTransform.InverseTransformPoint(root.TransformPoint(
+                    goal + new Vector2(0, destination.SurfaceHeight)));
                 float strength = Mathf.Min(Mathf.Clamp01(t * 12), Mathf.Clamp01((1 - t) * 12));
                 stream.Flow(lip, surface, strength, t);
             });

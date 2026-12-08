@@ -86,25 +86,25 @@ namespace Statue.WaterSort
                 puzzleNotice = Label(message, 0, -267, 640, 70, 27, color: Mist);
             }
             DrawBoard(session.Current, solved ? 43 : 95);
-            undoButton = Button(T("puzzle.undo", "Undo"), -211, -375, 196, 96, Undo,
+            undoButton = Button(T("puzzle.undo", "Undo"), -211, -365, 196, 96, Undo,
                 enabled: !solved && session.MoveCount > 0, name: "Undo");
-            Button(T("puzzle.restart", "Restart"), 0, -375, 196, 96, () =>
+            Button(T("puzzle.restart", "Restart"), 0, -365, 196, 96, () =>
             {
                 CancelHint();
                 confirmRestart = true;
                 Draw();
             }, name: "Restart");
-            hintButton = Button(T("puzzle.hint", "Hint"), 211, -375, 196, 96, RequestHint,
+            hintButton = Button(T("puzzle.hint", "Hint"), 211, -365, 196, 96, RequestHint,
                 enabled: !solved && hintRequest == null, name: "Hint");
             if (solved && activeDay == null)
             {
                 bool finalLevel = index + 1 == catalog.levels.Length;
-                Button(finalLevel ? T("puzzle.replay", "Replay level") : T("puzzle.next", "Next level"), 0, -475, 375, 96,
+                Button(finalLevel ? T("puzzle.replay", "Replay level") : T("puzzle.next", "Next level"), 0, -470, 375, 96,
                     () => StartStory(finalLevel ? index : index + 1), primary: true, name: finalLevel ? "Replay level" : "Next level");
             }
             else if (activeDay != null)
             {
-                Button(T("daily.back_story", "Resume story"), 0, -475, 375, 96, ReturnToStory,
+                Button(T("daily.back_story", "Resume story"), 0, -470, 375, 96, ReturnToStory,
                     primary: true, name: "Resume story");
             }
 

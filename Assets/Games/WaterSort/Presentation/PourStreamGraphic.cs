@@ -3,7 +3,7 @@ using UnityEngine.UI;
 
 namespace Statue.WaterSort
 {
-    public sealed class PourStreamGraphic : MaskableGraphic
+    public sealed class PourStreamGraphic : Image
     {
         private const int Sections = 14;
         private Vector2 start;
@@ -66,6 +66,7 @@ namespace Statue.WaterSort
             int first = mesh.currentVertCount;
             var vertex = UIVertex.simpleVert;
             vertex.color = tint;
+            vertex.uv0 = new Vector4(.5f, .5f, 0, 0);
             vertex.position = a;
             mesh.AddVert(vertex);
             vertex.position = b;

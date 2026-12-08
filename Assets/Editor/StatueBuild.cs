@@ -106,7 +106,7 @@ public static class StatueBuild
             PlayerSettings.Android.bundleVersionCode = versionCode;
             PlayerSettings.Android.useCustomKeystore = false;
             EditorUserBuildSettings.exportAsGoogleAndroidProject = exportProject;
-            EditorUserBuildSettings.buildAppBundle = false;
+            EditorUserBuildSettings.buildAppBundle = exportProject;
             Build(BuildTarget.Android, path, exportProject ? BuildOptions.None : BuildOptions.Development);
         }
         finally

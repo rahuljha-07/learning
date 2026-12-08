@@ -123,6 +123,9 @@ namespace Statue.WaterSort
 
             var button = MakeButton(surface.rectTransform, action);
             button.targetGraphic = fill;
+            var shades = button.colors;
+            shades.disabledColor = new Color(.69f, .74f, .76f);
+            button.colors = shades;
             button.interactable = enabled;
 
             Label(value, 0, 0, width - 28, height - 10, 27, surface.rectTransform,

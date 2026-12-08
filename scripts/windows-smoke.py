@@ -10,6 +10,7 @@ from unity import PROJECT_ROOT, windows_path
 
 POWERSHELL_CAPTURE = r'''
 $ErrorActionPreference = 'Stop'
+$ProgressPreference = 'SilentlyContinue'
 Add-Type -AssemblyName System.Drawing
 Add-Type -ReferencedAssemblies System.Drawing -TypeDefinition @"
 using System;
@@ -83,9 +84,8 @@ $playerPath = Join-Path $smokeDirectory 'ProjectStatue.exe'
 $logPath = Join-Path $smokeDirectory "smoke-$runLabel.log"
 $imagePath = Join-Path $smokeDirectory "smoke-$runLabel.png"
 $quotedLogPath = '"' + $logPath + '"'
-$player = Start-Process -FilePath $playerPath -WorkingDirectory $smokeDirectory -PassThru -ArgumentList @(
-    '-screen-fullscreen', '0', '-screen-width', '450', '-screen-height', '800', '-logFile', $quotedLogPath
-)
+$timer = [System.Diagnostics.Stopwatch]::StartNew()
+$player = Start-Process -FilePath $playerPath -WorkingDirectory $smokeDirectory -PassThru -ArgumentList @('-logFile', $quotedLogPath)
 Write-Output "Windows player PID $($player.Id). Log: $logPath"
 
 try {
@@ -99,11 +99,14 @@ try {
     } while ([DateTime]::UtcNow -lt $deadline)
 
     if ($gameWindow -eq [IntPtr]::Zero) { throw 'Windows player did not show a window within twenty seconds.' }
+    Write-Output "Game window available after $($timer.ElapsedMilliseconds) ms."
     Start-Sleep -Seconds 5
     $player.Refresh()
     if ($player.HasExited) { throw "Windows player exited before capture ($($player.ExitCode))." }
     $dimensions = [StatueWindowCapture]::SaveClientFrame($player.MainWindowHandle, $imagePath)
+    $player.Refresh()
     Write-Output "Saved $dimensions game client frame to $imagePath"
+    Write-Output "Player working set $($player.WorkingSet64) bytes and private memory $($player.PrivateMemorySize64) bytes at capture."
 }
 finally {
     if (-not $player.HasExited) {
