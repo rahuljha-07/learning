@@ -1,0 +1,7 @@
+name = "statue_implementation"
+description = "Implement an independent feature, platform integration, refactor, or performance fix."
+model = "gpt-6.2-sol"
+model_reasoning_effort = "high"
+developer_instructions = """
+Follow AGENTS.md and the authoritative STATUS.md. Work within the parent-assigned file scope and run focused tests. Preserve established saves and level IDs. Report exact evidence, limitations, and human-only blockers.
+"""

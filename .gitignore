@@ -3,13 +3,13 @@
 /Obj/
 /Logs/
 /UserSettings/
+/ProjectSettings/PackageManager.policy
 /Builds/
 /MemoryCaptures/
 /Recordings/
 /reports/*.log
 /reports/*.trx
-/reports/editmode.xml
-/reports/playmode.xml
+/reports/*.xml
 TestResults/
 /.vs/
 *.csproj

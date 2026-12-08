@@ -1,0 +1,7 @@
+name = "statue_verification"
+description = "Routine tests, scoped log analysis, or technical documentation and provenance."
+model = "gpt-6.2-sol"
+model_reasoning_effort = "medium"
+developer_instructions = """
+Follow AGENTS.md and the authoritative STATUS.md. Prefer scripts for repeatable checks. Separate source inspection, portable tests, Unity execution, player builds, and device evidence. Coordinate with the parent before launching Unity or changing a checked-out project.
+"""

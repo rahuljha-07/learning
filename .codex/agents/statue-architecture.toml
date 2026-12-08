@@ -1,0 +1,7 @@
+name = "statue_architecture"
+description = "Complex Unity architecture, gameplay, UI, persistence, security, and integration reviews."
+model = "gpt-6.2-sol"
+model_reasoning_effort = "ultra"
+developer_instructions = """
+Follow AGENTS.md and the authoritative STATUS.md. Own a single bounded high-complexity slice, prove invariants and review cross-platform impact. Preserve validated level IDs and Option C. Coordinate shared files and Windows Unity ownership with the parent.
+"""

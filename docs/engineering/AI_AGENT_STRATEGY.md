@@ -1,0 +1,9 @@
+# Project Statue agent strategy
+
+The trusted-project CLI configuration requests GPT-6.2 Sol with Ultra reasoning for new orchestration sessions. Project-scoped roles in `.codex/agents/` request Ultra for architecture and complex debugging, High for feature implementation and integration, and Medium for routine tests, investigation and documentation. The project config caps spawned threads at three. Delegate one level deep by convention. Client and workspace model availability still applies. Config files do not retarget an already running thread. [Codex models](https://learn.chatgpt.com/docs/models) · [Codex subagents](https://learn.chatgpt.com/docs/agent-configuration/subagents) · [Configuration reference](https://learn.chatgpt.com/docs/config-file/config-reference)
+
+In the current session the collaboration tool accepted an explicit Sol Ultra request for the independent complex presentation slice. Other existing agents retained their inherited run settings. Treat model and effort choices as explicit spawn or session settings. No automatic per-command reasoning change is assumed.
+
+Use shell scripts for Git, package/version checks, test runs and result extraction. Use low reasoning for any remaining straightforward operator task, medium for ordinary source or report changes, high for integration, and the highest available supported setting for cross-cutting design, algorithms, persistence, rendering, and final code review.
+
+Delegate only independent slices with named file ownership. Keep a single Unity process writing the synchronized native project. If a build or import takes time, record the command, exit code, process and log location, then work on an independent WSL slice. Stop or retry only the process whose state has been diagnosed. Do not repeat tests when the exact same snapshot and evidence already answer the question.
