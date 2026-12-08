@@ -50,7 +50,7 @@ namespace Statue.WaterSort
         }
 
         private string Wallet() => T("wallet.coins", "{0} coins", progress.coins);
-        private void BackButton() => Button(T("common.back", "Back"), -208, -550, 236, 88, Back, name: "Back");
+        private void BackButton() => Button(T("common.back", "Back"), -208, -550, 236, 100, Back, name: "Back");
 
         private void DrawPuzzle()
         {
@@ -63,18 +63,20 @@ namespace Statue.WaterSort
                 DrawBoard(displayedBoard);
                 return;
             }
-            Button(T("settings.title", "Settings"), 228, 525, 198, 94, () => Navigate(ScreenPage.Settings), name: "Settings");
+            Button(T("settings.title", "Settings"), 228, 525, 198, 100, () => Navigate(ScreenPage.Settings), name: "Settings");
             if (confirmRestart)
             {
                 Card("Restart confirmation", 0, 50, 640, 310);
                 Label(T("puzzle.restart_confirm", "Restart this puzzle?"), 0, 110, 564, 70, 42);
                 Label(T("puzzle.restart_preserves", "Your collected rewards are kept."), 0, 40, 540, 50, 27, color: Mist);
-                Button(T("puzzle.keep_playing", "Keep playing"), -148, -58, 270, 91, Back, name: "Keep playing");
-                Button(T("puzzle.restart", "Restart"), 148, -58, 240, 91, RestartBoard, primary: true, name: "Restart");
+                Button(T("puzzle.keep_playing", "Keep playing"), -148, -58, 270, 100, Back, name: "Keep playing");
+                Button(T("puzzle.restart", "Restart"), 148, -58, 240, 100, RestartBoard, primary: true, name: "Restart");
                 return;
             }
 
             bool solved = session.Current.Solved;
+            bool twoRows = session.Current.Count > 4;
+            DrawPlayArea(solved, twoRows);
             if (solved)
             {
                 Card("Completion", 0, 340, 610, 130);
@@ -83,42 +85,42 @@ namespace Statue.WaterSort
             }
             else
             {
-                puzzleNotice = Label(message, 0, -267, 640, 70, 27, color: Mist);
+                puzzleNotice = Label(message, 0, twoRows ? -222 : -156, 590, 66, 28, color: Foam, name: "Puzzle prompt");
             }
-            DrawBoard(session.Current, solved ? 43 : 95);
-            undoButton = Button(T("puzzle.undo", "Undo"), -211, -365, 196, 96, Undo,
+            DrawBoard(session.Current, solved ? 43 : twoRows ? 95 : 55);
+            undoButton = Button(T("puzzle.undo", "Undo"), -211, -341, 196, 102, Undo,
                 enabled: !solved && session.MoveCount > 0, name: "Undo");
-            Button(T("puzzle.restart", "Restart"), 0, -365, 196, 96, () =>
+            Button(T("puzzle.restart", "Restart"), 0, -341, 196, 102, () =>
             {
                 CancelHint();
                 confirmRestart = true;
                 Draw();
             }, name: "Restart");
-            hintButton = Button(T("puzzle.hint", "Hint"), 211, -365, 196, 96, RequestHint,
+            hintButton = Button(T("puzzle.hint", "Hint"), 211, -341, 196, 102, RequestHint,
                 enabled: !solved && hintRequest == null, name: "Hint");
             if (solved && activeDay == null)
             {
                 bool finalLevel = index + 1 == catalog.levels.Length;
-                Button(finalLevel ? T("puzzle.replay", "Replay level") : T("puzzle.next", "Next level"), 0, -470, 375, 96,
+                Button(finalLevel ? T("puzzle.replay", "Replay level") : T("puzzle.next", "Next level"), 0, -451, 375, 102,
                     () => StartStory(finalLevel ? index : index + 1), primary: true, name: finalLevel ? "Replay level" : "Next level");
             }
             else if (activeDay != null)
             {
-                Button(T("daily.back_story", "Resume story"), 0, -470, 375, 96, ReturnToStory,
+                Button(T("daily.back_story", "Resume story"), 0, -451, 375, 102, ReturnToStory,
                     primary: true, name: "Resume story");
             }
 
-            Button(T("levels.title", "Levels"), -215, -572, 192, 96, () =>
+            Button(T("levels.title", "Levels"), -215, -572, 192, 102, () =>
             {
                 levelPage = progress.level / 20;
                 Navigate(ScreenPage.Levels);
             }, name: "Levels");
-            Button(T("daily.tab", "Daily"), 0, -572, 192, 96, () =>
+            Button(T("daily.tab", "Daily"), 0, -572, 192, 102, () =>
             {
                 dailyPage = 0;
                 Navigate(ScreenPage.Daily);
             }, name: "Daily");
-            Button(T("reef.tab", "Reef"), 215, -572, 192, 96, () => Navigate(ScreenPage.Reef), name: "Reef");
+            Button(T("reef.tab", "Reef"), 215, -572, 192, 102, () => Navigate(ScreenPage.Reef), name: "Reef");
         }
 
         private void RefreshPuzzleHud()
@@ -181,16 +183,16 @@ namespace Statue.WaterSort
                 bool complete = progression.IsDailyCompleted(progress, challenge.Day);
                 var attempt = progression.FindDailyAttempt(state, challenge.Day);
                 string action = complete ? T("daily.replay", "Replay") : attempt == null ? T("daily.play", "Play") : T("daily.resume", "Resume");
-                float y = 337 - row * 102;
-                Card("Day " + challenge.Day, 0, y, 635, 92);
+                float y = 337 - row * 111;
+                Card("Day " + challenge.Day, 0, y, 635, 106);
                 Label(challenge.Day, -144, y + 14, 295, 42, 31, alignment: TextAnchor.MiddleLeft);
                 Label(complete ? T("daily.solved", "Solved") : T("daily.coins", "{0} coins", WaterSortProgression.DailyRewardCoins),
                     -144, y - 20, 295, 35, 23, alignment: TextAnchor.MiddleLeft, color: Mist);
-                Button(action, 196, y, 215, 80, () => StartDaily(challenge), primary: !complete, name: "Play daily " + challenge.Day);
+                Button(action, 196, y, 215, 98, () => StartDaily(challenge), primary: !complete, name: "Play daily " + challenge.Day);
             }
-            Pager(dailyPage, pages, -312, delta => dailyPage += delta);
+            Pager(dailyPage, pages, -326, delta => dailyPage += delta);
             if (!string.IsNullOrEmpty(message))
-                Label(message, 0, -420, 620, 77, 25, color: Mist);
+                Label(message, 0, -435, 620, 76, 25, color: Mist);
             BackButton();
         }
 
@@ -209,13 +211,13 @@ namespace Statue.WaterSort
 
             DrawHeading(T("reef.title", "Restore the reef"), T("reef.summary", "{0}  |  {1} of {2} sites planted", Wallet(),
                 slots.Count(value => value != null), slots.Length));
-            Label(zone.Title, 0, 363, 335, 64, 31);
-            Button(T("reef.previous_zone", "Previous"), -238, 363, 151, 79, () => SwitchZone(-1),
+            Label(zone.Title, 0, 370, 335, 64, 31);
+            Button(T("reef.previous_zone", "Previous"), -238, 370, 151, 98, () => SwitchZone(-1),
                 enabled: reefZone > 0, name: "Previous zone");
-            Button(T("reef.next_zone", "Next"), 238, 363, 151, 79, () => SwitchZone(1),
+            Button(T("reef.next_zone", "Next"), 238, 370, 151, 98, () => SwitchZone(1),
                 enabled: reefZone + 1 < progression.Zones.Count, name: "Next zone");
             ReefScene(0, 108, 637, 410, slots, available ? slot => { reefSite = slot; message = ""; Draw(); } : null,
-                available ? reefSite : -1, reefZone);
+                available ? reefSite : -1, reefZone, zone.Sites.Select(value => value.Title).ToArray());
 
             if (!available)
             {
@@ -231,24 +233,24 @@ namespace Statue.WaterSort
                 string siteText = existing == null ? T("reef.open_site", "{0} is open", site.Title) :
                     T("reef.filled_site", "{0} holds {1}", site.Title, progression.Items.First(value => value.Sku == existing.sku).Title);
                 Label(siteText, 0, -132, 630, 60, 27, color: Mist);
-                Button(T("common.previous", "Previous"), -236, -228, 152, 81, () => CycleReefItem(-1), enabled: reefItem > 0,
+                Button(T("common.previous", "Previous"), -236, -228, 152, 98, () => CycleReefItem(-1), enabled: reefItem > 0,
                     name: "Previous owned piece");
                 Label(selectedItem.Title, 0, -228, 300, 60, 32);
-                Button(T("common.next", "Next"), 236, -228, 152, 81, () => CycleReefItem(1),
+                Button(T("common.next", "Next"), 236, -228, 152, 98, () => CycleReefItem(1),
                     enabled: reefItem + 1 < collection.Length, name: "Next owned piece");
                 if (existing == null)
-                    Button(T("reef.place", "Place at this site"), 0, -328, 420, 87,
+                    Button(T("reef.place", "Place at this site"), 0, -341, 420, 98,
                         () => PlaceReefItem(selectedItem.Sku, zone.Id, site.Id), primary: true, name: "Place at this site");
                 else
-                    Button(T("reef.remove", "Return piece to inventory"), 0, -328, 472, 87,
+                    Button(T("reef.remove", "Return piece to inventory"), 0, -341, 472, 98,
                         () => RemoveReefItem(existing.sku), name: "Return piece to inventory");
             }
 
             if (!string.IsNullOrEmpty(message))
-                Label(message, 0, -417, 620, 66, 25, color: Mist);
+                Label(message, 0, -436, 620, 66, 25, color: Mist);
             BackButton();
-            Button(T("shop.tab", "Reef shop"), 7, -550, 178, 88, () => Navigate(ScreenPage.Shop), primary: true, name: "Reef shop");
-            Button(T("achievements.tab", "Milestones"), 222, -550, 190, 88, () => Navigate(ScreenPage.Achievements), name: "Milestones");
+            Button(T("shop.tab", "Reef shop"), 7, -550, 178, 100, () => Navigate(ScreenPage.Shop), primary: true, name: "Reef shop");
+            Button(T("achievements.tab", "Milestones"), 222, -550, 190, 100, () => Navigate(ScreenPage.Achievements), name: "Milestones");
         }
 
         private void SwitchZone(int offset)
@@ -310,7 +312,7 @@ namespace Statue.WaterSort
                 Label(detail, -64, -23, 255, 43, 21, card, alignment: TextAnchor.MiddleLeft, color: Mist);
                 string action = owned ? T("shop.owned", "Owned") : unlocked
                     ? afford ? T("shop.buy", "Unlock") : T("shop.insufficient", "Need coins") : T("shop.locked", "Locked");
-                Button(action, 201, 0, 193, 91, () => BuyReefItem(item.Sku), primary: !owned && unlocked && afford,
+                Button(action, 201, 0, 193, 98, () => BuyReefItem(item.Sku), primary: !owned && unlocked && afford,
                     enabled: !owned && unlocked && afford, name: owned ? item.Sku + " restored" : item.Sku + " — " + item.Cost + " coins", parent: card);
             }
             Pager(shopPage, pages, -283, delta => shopPage += delta);
@@ -361,9 +363,9 @@ namespace Statue.WaterSort
         {
             if (pages <= 1)
                 return;
-            Button(T("common.previous", "Previous"), -222, y, 190, 84, () => { change(-1); Draw(); }, enabled: page > 0, name: "Previous page");
+            Button(T("common.previous", "Previous"), -222, y, 190, 98, () => { change(-1); Draw(); }, enabled: page > 0, name: "Previous page");
             Label(T("common.page", "{0} / {1}", page + 1, pages), 0, y, 192, 70, 27);
-            Button(T("common.next", "Next"), 222, y, 190, 84, () => { change(1); Draw(); }, enabled: page + 1 < pages, name: "Next page");
+            Button(T("common.next", "Next"), 222, y, 190, 98, () => { change(1); Draw(); }, enabled: page + 1 < pages, name: "Next page");
         }
 
         private void DrawSettings()
@@ -382,22 +384,27 @@ namespace Statue.WaterSort
             Toggle(T("settings.large_text", "Larger text"), "largeText", uiTextScale > 1, 160, 103,
                 value => uiTextScale = value ? 1.2f : 1);
 
-            Button(T("help.title", "Help"), -160, -94, 296, 92, () => Navigate(ScreenPage.Help), name: "Help");
-            Button(T("privacy.title", "Privacy"), 160, -94, 296, 92, () => Navigate(ScreenPage.Privacy), name: "Privacy");
-            Button(T("credits.title", "Credits"), -160, -207, 296, 92, () => Navigate(ScreenPage.Credits), name: "Credits");
-            Button(T("diagnostics.title", "Diagnostics"), 160, -207, 296, 92, () => Navigate(ScreenPage.Diagnostics), name: "Diagnostics");
+            Button(T("help.title", "Help"), -160, -94, 296, 100, () => Navigate(ScreenPage.Help), name: "Help");
+            Button(T("privacy.title", "Privacy"), 160, -94, 296, 100, () => Navigate(ScreenPage.Privacy), name: "Privacy");
+            Button(T("credits.title", "Credits"), -160, -211, 296, 100, () => Navigate(ScreenPage.Credits), name: "Credits");
+            Button(T("diagnostics.title", "Diagnostics"), 160, -211, 296, 100, () => Navigate(ScreenPage.Diagnostics), name: "Diagnostics");
             BackButton();
         }
 
         private void Toggle(string title, string key, bool current, float x, float y, Action<bool> set)
         {
             string value = current ? T("common.on", "On") : T("common.off", "Off");
-            Button(T("settings.toggle", "{0}\n{1}", title, value), x, y, 296, 99, () =>
+            var control = Button(null, x, y, 296, 100, () =>
             {
                 set(!current);
                 preferences.Write(key, !current);
                 Draw();
-            }, primary: current, name: key + " setting");
+            }, name: key + " setting");
+            var parent = (RectTransform)control.transform;
+            Label(title, -40, 0, 180, 82, 27, parent, alignment: TextAnchor.MiddleLeft);
+            Color statusTint = current ? SeaGlass : (Color)new Color32(47, 86, 99, 255);
+            var status = UiElements.RoundedPanel("Setting state", parent, 95, 0, 75, 43, statusTint);
+            Label(value, 0, 0, 68, 40, 23, status.rectTransform, color: current ? Ink : Foam).fontStyle = FontStyle.Bold;
         }
 
         private void DrawHelp() => Information(T("help.title", "Help"),

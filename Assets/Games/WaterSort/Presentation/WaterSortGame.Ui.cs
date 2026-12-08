@@ -128,8 +128,9 @@ namespace Statue.WaterSort
             button.colors = shades;
             button.interactable = enabled;
 
-            Label(value, 0, 0, width - 28, height - 10, 27, surface.rectTransform,
-                color: primary ? Ink : Foam).fontStyle = primary ? FontStyle.Bold : FontStyle.Normal;
+            if (!string.IsNullOrEmpty(value))
+                Label(value, 0, 0, width - 28, height - 10, 27, surface.rectTransform,
+                    color: primary ? Ink : Foam).fontStyle = primary ? FontStyle.Bold : FontStyle.Normal;
             return button;
         }
 
@@ -152,16 +153,30 @@ namespace Statue.WaterSort
                 Label(subtitle, -4, 458, 652, 55, 27, alignment: TextAnchor.MiddleLeft, color: Mist);
         }
 
+        private void DrawPlayArea(bool solved, bool twoRows)
+        {
+            float center = solved ? 9 : 65;
+            float height = twoRows && !solved ? 652 : 526;
+            var edge = UiElements.RoundedPanel("Puzzle play area", root, 0, center, 664, height,
+                new Color32(96, 184, 183, 75));
+            UiElements.RoundedPanel("Puzzle play surface", edge.rectTransform, 0, 0, 661, height - 3,
+                new Color32(9, 34, 47, 165));
+        }
+
         private RectTransform ReefScene(float x, float y, float width, float height,
-            IReadOnlyList<string> slots, Action<int> onSlot = null, int focusedSlot = -1, int zone = 0)
+            IReadOnlyList<string> slots, Action<int> onSlot, int focusedSlot, int zone,
+            IReadOnlyList<string> siteTitles)
         {
             var stage = Card("Restoration habitat", x, y, width, height);
             var art = UiElements.Image("Habitat", stage, 0, 0, width - 8, height - 8, Color.white, ReefArt.Habitat(zone));
             art.gameObject.AddComponent<Mask>().showMaskGraphic = true;
-            int count = slots?.Count ?? 0;
-            int columns = Mathf.Min(3, count);
-            float cellWidth = Mathf.Min(210, (width - 36) / Mathf.Max(1, columns));
-            float cellHeight = Mathf.Min(168, (height - 26) / Mathf.Max(1, Mathf.CeilToInt(count / (float)Mathf.Max(1, columns))));
+            int count = slots.Count;
+            int columns = Mathf.Clamp(count, 1, 3);
+            int rows = Mathf.Max(1, Mathf.CeilToInt(count / (float)columns));
+            float cellWidth = Mathf.Min(210, (width - 36) / columns);
+            float cellHeight = Mathf.Min(224, (height - 26) / rows);
+            float size = Mathf.Min(cellWidth - 12, cellHeight - 48);
+            float artCenter = cellHeight * .095f;
 
             for (int i = 0; i < count; i++)
             {
@@ -169,25 +184,31 @@ namespace Statue.WaterSort
                 int row = i / columns;
                 int rowCount = Mathf.Min(columns, count - row * columns);
                 float slotX = (i % columns - (rowCount - 1) * .5f) * cellWidth;
-                float slotY = count <= columns ? -height * .085f : (height - cellHeight) * .5f - 15 - row * cellHeight;
-                float size = Mathf.Min(cellWidth - 8, cellHeight);
+                float slotY = rows == 1 ? -height * .085f : (height - cellHeight) * .5f - 15 - row * cellHeight;
                 string item = slots[i];
                 bool empty = string.IsNullOrEmpty(item);
+                bool focused = focusedSlot == i;
                 var marker = UiElements.Image("Placement slot " + (i + 1), art.rectTransform, slotX, slotY,
-                    Mathf.Max(size, 90), Mathf.Max(size, 90), Color.clear);
-                Color inactive = empty ? new Color32(158, 228, 223, 157) : new Color32(98, 168, 174, 120);
-                Color markerColor = focusedSlot == i ? SeaGlass : inactive;
-                var ring = UiElements.Image("Placement ring", marker.rectTransform, 0, empty ? 0 : -size * .28f,
-                    size * (empty ? .48f : .80f), size * (empty ? .48f : .23f), markerColor, ReefArt.PlacementRing);
+                    cellWidth - 10, cellHeight, Color.clear);
+                Color inactive = empty ? new Color32(178, 232, 224, 229) : new Color32(122, 182, 185, 182);
+                Color markerColor = focused ? SeaGlass : inactive;
+                float ringY = empty ? artCenter : artCenter - size * .28f;
+                float ringWidth = size * (empty ? .50f : .82f);
+                float ringHeight = size * (empty ? .50f : .24f);
+                var ring = UiElements.Image("Placement ring", marker.rectTransform, 0, ringY,
+                    ringWidth, ringHeight, markerColor, ReefArt.PlacementRing);
                 if (onSlot != null)
                     MakeButton(marker.rectTransform, () => onSlot(slot)).targetGraphic = ring;
-                if (focusedSlot == i)
-                    UiElements.Image("Selected site outline", marker.rectTransform, 0, ring.rectTransform.anchoredPosition.y,
-                        ring.rectTransform.sizeDelta.x + 14, ring.rectTransform.sizeDelta.y + 14, SeaGlass, ReefArt.PlacementRing);
+                if (focused)
+                    UiElements.Image("Selected site outline", marker.rectTransform, 0, ringY,
+                        ringWidth + 14, ringHeight + 14, SeaGlass, ReefArt.PlacementRing);
                 if (empty)
-                    Label("+", 0, 0, 45, 45, 30, marker.rectTransform, color: markerColor);
+                    Label("+", 0, artCenter, 54, 54, 37, marker.rectTransform, color: markerColor).fontStyle = FontStyle.Bold;
                 else
-                    UiElements.Image(item, marker.rectTransform, 0, 4, size, size, Color.white, ReefArt.Item(item));
+                    UiElements.Image(item, marker.rectTransform, 0, artCenter, size, size, Color.white, ReefArt.Item(item));
+
+                Label(siteTitles[i], 0, 22 - cellHeight * .5f, cellWidth - 12, 42, 22, marker.rectTransform,
+                    color: focused ? SeaGlass : Foam, name: "Site name").fontStyle = focused ? FontStyle.Bold : FontStyle.Normal;
             }
 
             return stage;

@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Reflection;
@@ -7,6 +8,7 @@ using NUnit.Framework;
 using Statue.Core;
 using Statue.WaterSort;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.TestTools;
 using UnityEngine.UI;
 
@@ -118,6 +120,25 @@ public sealed class WaterSortPlayModeUnityTests
         Assert.That(ButtonNamed("Hint"), Is.SameAs(hintControl));
         Assert.That(hintControl.IsInteractable(), Is.True);
         Assert.That(File.Exists(savePath), Is.False);
+    }
+
+    [UnityTest]
+    public IEnumerator RaycastClicksReachTubeAndUndoButNotLockedPourControls()
+    {
+        SetGameField("reducedMotion", false);
+        yield return null;
+        PointAt("Tube 1", dispatch: true);
+        PointAt("Tube 3", dispatch: true);
+        Assert.That(File.Exists(savePath), Is.True);
+        Assert.That(PointAt("Restart", dispatch: false), Is.Null,
+            "A pointer over Restart must not reach it during a pour.");
+
+        game.SendMessage("OnApplicationPause", true);
+        game.SendMessage("OnApplicationPause", false);
+        yield return null;
+        PointAt("Undo", dispatch: true);
+        Assert.That(Colors(0), Is.EqualTo(new[] { "1", "1", "2", "2" }));
+        Assert.That(Colors(2), Is.Empty);
     }
 
     [UnityTest]
@@ -284,6 +305,30 @@ public sealed class WaterSortPlayModeUnityTests
         var button = ButtonNamed(name);
         Assert.That(button, Is.Not.Null, $"Expected the {name} button.");
         button.onClick.Invoke();
+    }
+
+    private GameObject PointAt(string name, bool dispatch)
+    {
+        var button = ButtonNamed(name);
+        Assert.That(button, Is.Not.Null, $"Expected the {name} control.");
+        var rect = (RectTransform)button.transform;
+        var system = EventSystem.current;
+        var pointer = new PointerEventData(system)
+        {
+            position = RectTransformUtility.WorldToScreenPoint(null, rect.TransformPoint(rect.rect.center)),
+            button = PointerEventData.InputButton.Left,
+            pointerId = 0
+        };
+        Canvas.ForceUpdateCanvases();
+        var hits = new List<RaycastResult>();
+        system.RaycastAll(pointer, hits);
+        var target = hits.Count == 0 ? null : ExecuteEvents.GetEventHandler<IPointerClickHandler>(hits[0].gameObject);
+        if (dispatch)
+        {
+            Assert.That(target, Is.SameAs(button.gameObject), $"No pointer hit reached {name}.");
+            Assert.That(ExecuteEvents.Execute(target, pointer, ExecuteEvents.pointerClickHandler), Is.True);
+        }
+        return target;
     }
 
     private string[] Colors(int tube)

@@ -48,6 +48,11 @@ public sealed class VisualEvidenceUnityTests
             var first = catalog.levels[0].solution[0];
             Click(game, "Tube " + (first.from + 1));
             HasText(game, "Tap an empty tube or one with the same top color.");
+            var playArea = game.GetComponentsInChildren<RectTransform>().Single(node => node.name == "Puzzle play area");
+            var prompt = game.GetComponentsInChildren<Text>().Single(label => label.name == "Puzzle prompt").rectTransform;
+            Assert.That(Bottom(prompt), Is.GreaterThan(Bottom(playArea)));
+            foreach (var name in new[] { "Tube 1", "Settings", "Undo", "Restart", "Hint", "Levels", "Daily", "Reef" })
+                HasReferenceTouchTarget(game, name);
             Capture(game, "01-puzzle");
             Click(game, "Tube " + (first.from + 1));
             Set(game, "reducedMotion", false);
@@ -66,6 +71,9 @@ public sealed class VisualEvidenceUnityTests
             Set(game, "reducedMotion", true);
             Solve(game, catalog.levels[0].solution.Skip(1));
             HasText(game, "Puzzle complete");
+            var next = (RectTransform)FindButton(game, "Next level").transform;
+            var daily = (RectTransform)FindButton(game, "Daily").transform;
+            Assert.That(Bottom(next) - Top(daily), Is.GreaterThanOrEqualTo(16f), "Completion and navigation targets need a separate gap.");
             Capture(game, "03-complete");
 
             Click(game, "Next level");
@@ -78,18 +86,25 @@ public sealed class VisualEvidenceUnityTests
             Click(game, "Back");
             Click(game, "Place at this site");
             HasText(game, "Sunlit Crest holds Branch Coral");
+            HasReferenceTouchTarget(game, "Placement slot 2");
+            var site = FindButton(game, "Placement slot 2");
+            Assert.That(site.GetComponentsInChildren<Text>().Select(label => label.text), Does.Contain("Pebble Bed"));
             Capture(game, "05-reef");
 
             Click(game, "Back");
             Click(game, "Daily");
             HasText(game, "2026-12-08");
+            HasReferenceTouchTarget(game, "Play daily 2026-12-08");
+            HasReferenceTouchTarget(game, "Back");
             Capture(game, "06-daily");
             Click(game, "Back");
 
             Set(game, "uiTextScale", 1.2f);
             Click(game, "Settings");
-            Assert.That(game.GetComponentsInChildren<Text>().Any(item =>
-                item.text.StartsWith("Larger text", StringComparison.Ordinal)), Is.True);
+            var largeText = FindButton(game, "largeText setting");
+            Assert.That(largeText.GetComponentsInChildren<Text>().Select(label => label.text),
+                Is.EquivalentTo(new[] { "Larger text", "On" }));
+            Assert.That(largeText.transform.Find("Setting state"), Is.Not.Null);
             Capture(game, "07-settings-large");
             Click(game, "Privacy");
             HasText(game, "Offline play");
@@ -114,11 +129,27 @@ public sealed class VisualEvidenceUnityTests
 
     private static void Click(WaterSortGame game, string name)
     {
-        var button = game.GetComponentsInChildren<Button>().SingleOrDefault(item => item.name == name);
-        Assert.That(button, Is.Not.Null, $"Missing '{name}'.");
+        var button = FindButton(game, name);
         Assert.That(button.IsInteractable(), Is.True, $"'{name}' is disabled.");
         button.onClick.Invoke();
     }
+
+    private static Button FindButton(WaterSortGame game, string name)
+    {
+        var button = game.GetComponentsInChildren<Button>().SingleOrDefault(item => item.name == name);
+        Assert.That(button, Is.Not.Null, $"Missing '{name}'.");
+        return button;
+    }
+
+    private static void HasReferenceTouchTarget(WaterSortGame game, string name)
+    {
+        var size = ((RectTransform)FindButton(game, name).transform).rect.size;
+        Assert.That(Mathf.Min(size.x, size.y), Is.GreaterThanOrEqualTo(96f), $"Small reference touch target '{name}'.");
+    }
+
+    private static float Bottom(RectTransform node) => node.anchoredPosition.y + node.rect.yMin;
+
+    private static float Top(RectTransform node) => node.anchoredPosition.y + node.rect.yMax;
 
     private static void Solve(WaterSortGame game, IEnumerable<Pour> recipe)
     {
