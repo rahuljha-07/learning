@@ -5,7 +5,7 @@ Source baseline `b2825cb` was clean and identical in WSL and Windows. The plan w
 | Plan area and IDs | Implementation and current hardening |
 |---|---|
 | Research and IP R01–R03 | Archive and original comparator work are recorded. Source and art provenance can be reviewed independently. Moderated comparison, trademark, ownership and founder/legal decisions remain human gates. |
-| Foundation F01–F04 | The pinned Editor, generated settings, package lock and shared code are in the synchronized repo. Android toolchain is newly verified. APK and non-development Gradle/AAB checks are in progress. Native iOS export and testing require a Mac. Option C adapters and mocks are covered by tests and build inventory. |
+| Foundation F01–F04 | The pinned Editor, generated settings, package lock and shared code are in the synchronized repo. Android toolchain is newly verified. APK and the private non-development AAB both passed. Windows Xcode project export uses iOS Build Support. Xcode compilation and iOS device testing require a Mac. Option C adapters and mocks are covered by tests and build inventory. |
 | Rules and content G01–G03/G06 | 100 accepted original layouts and stored solutions are preserved. Determinism, undo, restart, hint and idempotent wins have actual portable and Unity coverage. Device responsiveness and observed difficulty remain separate. |
 | UI and feedback G04/G05/Q03 | The eight prior screenshots showed a working stream, readable larger text, and opportunities for prompt proximity, disabled/control hierarchy, touch targets and reef discovery. The updated visual exercise checks those conditions with real Unity rendering. Device cutout, native touch, vibration, listening and accessibility assistive technologies remain separate. |
 | Progression and economy G07/E01/E02 | Played story, Daily, reef acquisition and placement in Unity. Added independent end-to-end story earnings for all nine collectibles and sites, Daily rotation and date-specific reward coverage. Human economy and retention hypotheses remain open. |
@@ -33,3 +33,28 @@ Preserved native evidence under `Builds/verification-baseline/Statue-dev-b2825cb
 - Native Edit Mode passed **63/63** at `bf61dad`. Both Unity suites had no failures or skips. Verification logs are `reports/play.log`, `reports/playmode.xml`, `reports/test.log` and `reports/editmode.xml` in the native checkout. The latest portable result was **61/61**. Python passed **15** content and **25** launcher, sync and package checks. All 100 story puzzles replayed and the catalog fingerprint is unchanged.
 - On recovery, the installed OpenJDK runtime, NDK clang and SDK AAPT2 all executed their version checks. The SDK's native ADB showed zero attached devices. Independently verified the retained first APK with the current verifier, including all six ELF libraries and 16 KB ZIP alignment.
 - Unity built the private non-development Gradle export at `bf61dad` in `Builds/AndroidBundleCheck/1-20261208-161850065`. The log confirms the catalog and Option C release guards. The export launcher has the temporary package ID and version and had no remaining signing reference. The first Gradle run reached release compilation and packaging, then stopped at release annotation extraction because offline mode lacked `com.android.tools.lint:lint-gradle:32.1.1`. The later retry uses normal dependency resolution on the same export. Two generated merged release manifests requested vibration and a private receiver permission only.
+
+
+## Verified hardened Android binaries
+
+All artifacts below were built from synchronized `bf61dad` before iOS-only changes. Results are stored in the native checkout. Retrying with normal dependency resolution recovered `:launcher:bundleRelease` from the missing lint dependency. This retained the same Gradle export, completed the release lint tasks and exited 0 in 1m 57s. Full logs are `reports/android-bundle-gradle-online.log`, `reports/android-apk-verification.log`, and `reports/android-aab-verification.log`.
+
+| Check | Development APK | Non-development QA AAB |
+|---|---|---|
+| Path | `Builds/Statue-dev.apk` | `Builds/AndroidBundleCheck/1-20261208-161850065/launcher/build/outputs/bundle/release/launcher-release.aab` |
+| Identity, version and ABI | `com.projectstatue.qa.watersort`, 0.1.0 (1), ARM64 | `com.projectstatue.qa.bundlecheck`, 0.1.0 (1), ARM64 |
+| Actual size | 21,280,396 bytes | 14,655,028 bytes |
+| SHA-256 | `16edc263cfa761a70e703ed55affe1790681c9a56cf17dffebcaca5754a64869` | `0ffb04cb587801f70f7974cef0286591d31bb3e6509c1b1bf3e4909164d6a8be` |
+| Manifest and signing | API 25 minimum, API 36 target, debuggable. SDK Android Debug certificate verified by apksigner v2. Development tooling requests internet permission. | API 25 minimum, API 36 target, non-debuggable and unsigned. Bundletool 1.18.3 validated the archive and manifest. Permissions are vibration and a package-private receiver only. |
+| 16 KB alignment | ZIP alignment passed and all six ARM64 ELF binaries checked. | Bundle config requests 16 KB ZIP alignment for generated APKs and all six ARM64 ELF binaries checked. |
+| Compiled content | Parsed IL2CPP metadata v39's image table. 27 managed images, with the four expected Statue assemblies. Checked test, monetization and analytics assemblies are absent. | Same 27-image check. Unity release and catalog guards passed at export. |
+| Launcher art | 12 adaptive PNG layers across Android densities, with opaque background and transparent foreground. | Same icon check from the packaged AAB. |
+
+The artifacts have approved internal identities. Device installation, touch, offline play, audio, haptics, process interruptions, cold startup, memory and thermal behavior still require runtime tests on an available Android target. The provisional public store workflow requires an approved identity and founder-controlled release signing.
+
+
+## iOS preparation on Windows
+
+Unity's pinned Windows release manifest lists the iOS Build Support module. The downloaded Windows installer matched the published size and integrity value, and Windows Authenticode verified Unity Technologies SF. PowerShell `Start-Process` exited 1 with “The operation was canceled by the user” after the elevation prompt. The `iOSSupport` folder is still absent. No installer or editor job remains active.
+
+The synchronized `fc86e89` source permits Windows and macOS Xcode project export, including a non-development private project check with a separate QA bundle identifier. The launcher regression exercised WSL path translation and iOS target dispatch. The final Python suite passed **26** launcher, sync and package verifier checks. No Xcode project or native iOS binary was produced. Windows export needs the module. Compilation, signing and installation need macOS/Xcode and the appropriate device. [Pinned Unity module listing](https://unity.com/releases/editor/whats-new/6000.3.30f1) · [Unity iOS build workflow](https://docs.unity.com/en-us/engine/6000.3/manual/platform-specific/iphone/ios-building-and-delivering/build-process)

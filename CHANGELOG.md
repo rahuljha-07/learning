@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-08 — Mobile packaging and hardening
+
+- Fixed torn journal-header recovery and covered Daily rotation, distinct dated rewards and all nine reef placements through story earnings.
+- Revised the mobile portrait layout, touch targets, reef site labels and settings controls. Captured eight updated screens and verified pointer routing and active-pour rendering in Unity.
+- Passed 63 Edit Mode, 18 Play Mode, 61 portable NUnit and 41 Python tests. Preserved the 100 accepted puzzle IDs and catalog hash.
+- Built and verified the hardened ARM64 APK and the unsigned private non-development AAB with original layered QA launcher art. Prepared Windows-capable iOS project export. Device testing and distribution remain pending.
+
 ## 2026-12-08 — Integrated game and native verification
 
 - Preserved the pre-upgrade baseline and synchronized the authoritative WSL repository with the Windows Unity checkout through local Git transfers. Pinned Unity 6000.3.30f1 with generated metadata and the package lock in Git.

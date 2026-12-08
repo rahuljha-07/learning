@@ -1,5 +1,5 @@
 # Authoritative project status — 2026-12-08
-**Release candidate development resumed.** The founder approved full Option C implementation, with moderated research and founder device play following the completed game. The integrated game passed the final Unity suites and Windows x64 smoke. The installed Android toolchain has been verified and the first Android development APK was built and inspected. The hardened Android build and unsigned AAB are in progress. VERIFIED applies only to the evidence listed. [Audit snapshot](reports/project-status-audit-2026-12-08.md) · [Decisions](DECISIONS.md)
+**Release candidate development resumed.** The founder approved full Option C implementation, with moderated research and founder device play following the completed game. The integrated game passed the final Unity suites and Windows x64 smoke. The installed Android toolchain has been verified and the hardened Android development APK and unsigned QA bundle were built and verified. The Windows iOS module installation was cancelled at UAC. VERIFIED applies only to the evidence listed. [Audit snapshot](reports/project-status-audit-2026-12-08.md) · [Decisions](DECISIONS.md)
 
 | ID | Priority | Task | Depends | Owner | Status | Acceptance / evidence |
 |---|---|---|---|---|---|---|
@@ -8,8 +8,8 @@
 | R03 | P0 | Founder IP/legal/brand clearance | R01 | Both | BLOCKED | Human/legal review required; no clearance claimed |
 | F01 | P0 | Unity import + package lock/meta | R01 | B | VERIFIED | Pinned Windows editor version probe and actual init exited 0. Scene, 43 meta files, portable settings and package lock captured back to WSL at `3b5c163`. [Evidence](reports/release-candidate-verification.md) |
 | F02 | P0 | Bootstrap scene + editor play | F01 | B | VERIFIED | Starter scene created and starter Play Mode ran 5/5 in the native checkout. Integrated visual/player smoke is separate. |
-| F03 | P0 | Both-platform dev smoke test | F02 | B | IN PROGRESS | Verified installed Android Build Support, SDK, NDK r27c and OpenJDK 17 for 6000.3.30f1. The first ARM64 QA APK built and passed package, signature and alignment checks at `b2825cb`. New Android builds and iOS physical checks remain separate. |
-| F04 | P1 | Shared interfaces + disabled ads/purchases | F01 | B | IMPLEMENTED — NOT VERIFIED | Unity Edit Mode and portable tests passed for disabled providers and Editor-only mock state. Windows standalone compilation guard and DLL inspection passed. Equivalent mobile build checks remain. |
+| F03 | P0 | Both-platform dev smoke test | F02 | B | BLOCKED | Final ARM64 APK and private unsigned non-development AAB built and passed inspection. Android ADB shows no device. Windows iOS Build Support remains absent after the elevation prompt was cancelled. Xcode compilation and device QA remain. |
+| F04 | P1 | Shared interfaces + disabled ads/purchases | F01 | B | VERIFIED | Portable and Unity tests validated disabled adapters and mock transactions. Windows and actual Android APK/AAB managed image checks passed. iOS release output is tracked with F03. |
 | G01 | P0 | Immutable puzzle domain and BFS | F01 | A | VERIFIED | Unity Edit Mode rules, solver and catalog replay passed. Independent Python/C# parity confirmed all 100 accepted puzzles. |
 | G02 | P0 | Original 100-level catalog + independent replay | — | A | VERIFIED | `python3 tools/levels.py` passed 100 stored solution replays with the original SHA-256. [Replay output](reports/content-validation.txt). |
 | G03 | P1 | Runtime basic UI, undo/restart/hint/shop | F02,G01 | A | VERIFIED | Integrated Unity Play Mode passed scene controls, restart, undo, hint, reward settlement, and currency/inventory cases. Device input remains Q02. |
@@ -24,7 +24,7 @@
 | Q01 | P0 | Unity Edit Mode test execution | F01 | Both | VERIFIED | Latest native Unity Edit Mode 63/63 at `bf61dad`, with no failures or skips. The journal recovery, Daily and full reef regressions passed. |
 | Q02 | P1 | Play Mode and device QA | G04,G05,G07,S02,E02 | Both | BLOCKED | Latest native Play Mode 18/18 at `c5f11dc`, including pointer raycast, render pixels and the improved portrait tour. Android ADB reports no device. The optional emulator installation requested SDK terms and was skipped without acceptance. iOS needs macOS/Xcode and a device. |
 | Q03 | P1 | Accessibility/localization/privacy | G04 | Both | BLOCKED | Text scale, high contrast numerals, settings, safe-area checks, English fallback and in-game privacy shipped in source. Device accessibility, translation review and privacy approval pending. |
-| Q04 | P1 | Performance and build safety | Q02 | B | BLOCKED | Final Windows non-development build, default portrait launch, release inventory and visible rendering passed. Mobile packaging is in progress. Representative-device profiling awaits devices. |
+| Q04 | P1 | Performance and build safety | Q02 | B | BLOCKED | Windows guard and default portrait launch passed. Actual Android APK and unsigned AAB permissions, compiled images and 16 KB alignment passed. Representative-device profiling and iOS build inspection remain. |
 | Q05 | P1 | Content CI | G02 | B | IMPLEMENTED — NOT VERIFIED | 15 content tests and all 100 stored replays passed locally. Remote CI awaits an approved repository. |
 | P01 | P2 | Real analytics/crash setup consent | Q03 | B | BLOCKED | Founder approval and privacy review required before remote telemetry. |
 | P02 | P2 | Store assets/signing/accounts | R03,Q04 | Both | BLOCKED | Founder accounts, release builds and current policy checks |
@@ -60,4 +60,4 @@
 
 ### Recovery checkpoint
 
-The [persistent recovery checkpoint](RECOVERY_CHECKPOINT.md) lists active work, source snapshots, artifacts, test evidence and exact next actions. The latest editor verification passed 63 Edit Mode and 18 Play Mode tests. F03/Q04 resumed with the hardened APK and the Gradle retry of the existing unsigned QA export.
+The [persistent recovery checkpoint](RECOVERY_CHECKPOINT.md) lists active work, source snapshots, artifacts, test evidence and exact next actions. The latest editor verification passed 63 Edit Mode and 18 Play Mode tests. F03/Q04 completed both private Android packages. The next step after installing iOS Build Support is to generate the Xcode project.
