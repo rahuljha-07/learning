@@ -1,5 +1,7 @@
 # First Unity play and Android build on Windows
 
+The founder approved resuming after the [December 8 audit](../../reports/project-status-audit-2026-12-08.md). Run Unity against committed snapshots of the authoritative WSL repository.
+
 ## Setup
 
 1. Open **Unity Hub** from Windows Start under your usual Windows account. Hub 4.0.2 is installed. Sign in yourself with a Unity ID and check **Settings > Licenses**. Unity Personal activates on sign-in for eligible users. For an organization license, have its administrator assign the seat. [Install Hub on another workstation](https://docs.unity.com/en-us/hub/install-hub-win-mac) · [Unity licensing](https://docs.unity.com/en-us/hub/manage-license)
@@ -14,9 +16,9 @@ Close any Editor window using this project before running batch commands. Run th
 statue_windows_home=$(wslpath -u "$(/mnt/c/Windows/System32/WindowsPowerShell/v1.0/powershell.exe -NoProfile -NonInteractive -Command '$env:USERPROFILE' | tr -d '\r')")
 cd "$statue_windows_home/source/water-sort"
 export UNITY_EDITOR='/mnt/c/Program Files/Unity/Hub/Editor/6000.3.30f1/Editor/Unity.exe'
-python3 scripts/unity.py version
-python3 scripts/unity.py init
-python3 scripts/unity.py test
+python3 scripts/unity.py version &&
+python3 scripts/unity.py init &&
+python3 scripts/unity.py test &&
 python3 scripts/unity.py play
 ```
 
@@ -44,10 +46,9 @@ $unity = 'C:\Program Files\Unity\Hub\Editor\6000.3.30f1\Editor\Unity.exe'
 $adb = Join-Path (Split-Path $unity) 'Data\PlaybackEngines\AndroidPlayer\SDK\platform-tools\adb.exe'
 $apk = Join-Path $env:USERPROFILE 'source\water-sort\Builds\Statue-dev.apk'
 & $adb devices -l
-& $adb install $apk
 ```
 
-Run the install command when a single intended phone is listed as `device`. For `unauthorized`, unlock the device and accept the prompt. If no device appears, check USB debugging, cable and any required Windows OEM driver. When several devices are listed, select one with `adb -s <serial> install`. Launch the game and repeat the level 1 flow on the phone. Also verify background and resume, relaunch after force-stop, audio settings and airplane-mode play. Record device model, OS, Unity version, APK hash and any failures in STATUS and the local test report. [Android device setup](https://developer.android.com/studio/run/device)
+When the intended phone is listed as `device`, run `& $adb -s '<serial from the device list>' install $apk`. For `unauthorized`, unlock the device and accept the prompt. If no device appears, check USB debugging, cable and any required Windows OEM driver. Launch the game and repeat the level 1 flow on the phone. Also verify background and resume, relaunch after force-stop, audio settings and airplane-mode play. Record device model, OS, Unity version, APK hash and any failures in STATUS and the local test report. [Android device setup](https://developer.android.com/studio/run/device)
 
 ## Gates after the first APK
 

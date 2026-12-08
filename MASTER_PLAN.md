@@ -1,6 +1,8 @@
 # Master plan — implementation through studio operations
 All effort ranges are preliminary founder-hours, not quotes. Two developers parallelize only independent work. Status IDs are authoritative in STATUS.md. Phase gates cannot be bypassed by code generation.
 
+The founder reviewed the [audit and execution plan](reports/project-status-audit-2026-12-08.md) and authorized development through a complete Option C release candidate. Build the provisional reef, onboarding, daily and progression systems in parallel with native Unity verification. Moderated research, founder play and physical-device acceptance follow implementation. The audit estimates about 150–340 active development and QA hours for Phases 1–4, with external waits and approvals tracked separately.
+
 | Phase | Tasks and deliverables | Owner | Effort assumption | Gate |
 |---|---|---|---|---|
 | 0 Concept/IP | Validate reef hook, competitor preference, name/patent/asset review, founder agreement | Both | 20–40 h | Players understand hook; human legal/work authorization review |
@@ -16,6 +18,6 @@ All effort ranges are preliminary founder-hours, not quotes. Two developers para
 
 First 7 days: environment + both-platform smoke + concept mock/qualitative test. Days 8–30: vertical slice and playtest, complete core content pipeline. Days 31–60: full feature set, art, tests, store preparation. Days 61–90: external testing and possible soft launch subject to approval; D30 cohorts require 30 days after installs. These dates are planning assumptions, not commitments. Do not spend on substantial UA without a measurement plan. Founder A owns puzzle/content/art interaction; founder B owns shared services/platform/test/release; both review UX, security, IP and business.
 
-The immediate foundation sequence is to activate the approved Unity 6000.3.30f1 LTS editor on Windows, import the native checkout, run Edit Mode tests, open and play the starter scene, run Play Mode tests and build and install the first development APK. Keep the macOS/Xcode iOS smoke test in Phase 1 and run it when that host and device are available. The browser comparison and moderation can proceed in parallel. [Windows runbook](docs/engineering/WINDOWS_FOUNDATION.md) · [Authoritative status](STATUS.md)
+After review, verify license use and import in the native checkout with Unity 6000.3.30f1 LTS. Bootstrap the scene, run Edit Mode and starter Play Mode tests, and play the actual Game view. Then build and install the first development APK after the Android module terms and hardware are in place. Keep the macOS/Xcode iOS smoke test in Phase 1 and run it when that host and device are available. Browser study moderation can proceed in parallel after approval. [Windows runbook](docs/engineering/WINDOWS_FOUNDATION.md) · [Authoritative status](STATUS.md)
 
 After the game is built: real devices -> legal review -> internal testing -> controlled external cohort -> refine -> monetization approval -> separate monetization test -> measure profitability -> scale or stop -> second game. See docs/business and docs/release.

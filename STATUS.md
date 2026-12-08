@@ -1,28 +1,28 @@
 # Authoritative project status — 2026-12-08
-Current milestone: local Git baseline, Windows checkout, approved Unity pin and Hub setup. Editor import, Unity tests, manual Play and first APK are the next acceptance checks. VERIFIED applies only to the evidence listed. Status values: NOT STARTED / IN PROGRESS / IMPLEMENTED — NOT VERIFIED / VERIFIED / BLOCKED / DEFERRED. A=gameplay founder; B=framework/platform founder; Both=shared.
+**Release candidate development resumed.** The founder approved full Option C implementation, with moderated research and founder device play following the completed game. F01 and the modular game production slices are underway. VERIFIED applies only to the evidence listed. [Audit snapshot](reports/project-status-audit-2026-12-08.md) · [Decisions](DECISIONS.md)
 
 | ID | Priority | Task | Depends | Owner | Status | Acceptance / evidence |
 |---|---|---|---|---|---|---|
 | R01 | P0 | Archive accessible research/context | — | Both | VERIFIED | Four exact uploaded prompts present; earlier completed reports unavailable |
 | R02 | P0 | Validate reef USP and alternative | R01 | Both | BLOCKED | [Nine-title desk audit and protocol](docs/research/COMPETITOR_ANALYSIS.md). Rifumi markets color sorting and reef restoration. Offline A/B passed seven Chromium and six Windows Edge cases. Moderated sessions and direct comparator play pending. [Browser setup](reports/reef-playtest-wsl-2026-12-08.md) |
 | R03 | P0 | Founder IP/legal/brand clearance | R01 | Both | BLOCKED | Human/legal review required; no clearance claimed |
-| F01 | P0 | Unity import + package lock/meta | R01 | B | BLOCKED | Unity Hub 4.0.2 installed on Windows and project pinned to approved 6000.3.30f1. Editor installation, activation and clean import with generated settings, lock and metadata still need evidence. [Preflight](reports/windows-foundation-2026-12-08.md) |
+| F01 | P0 | Unity import + package lock/meta | R01 | B | IN PROGRESS | Windows installation exited 0. Unity.exe metadata matched 6000.3.30f1_2fdaaa454674. Founder reported Personal activation December 8. First project license use, import, lockfile, settings and metadata await review and execution. [Preflight](reports/windows-foundation-2026-12-08.md) |
 | F02 | P0 | Bootstrap scene + editor play | F01 | B | BLOCKED | Bootstrap source retained and uGUI assembly reference corrected against upstream. Editor import, generated scene and Play Mode startup still pending. |
 | F03 | P0 | Both-platform dev smoke test | F02 | B | BLOCKED | Native Android module install returned exit 6 for SDK license acceptance. APK and device checks pending. iOS export and smoke additionally require macOS/Xcode/iOS Build Support and a device. [Windows runbook](docs/engineering/WINDOWS_FOUNDATION.md) |
 | F04 | P1 | Shared interfaces + disabled ads/purchases | F01 | B | IMPLEMENTED — NOT VERIFIED | Portable tests passed for disabled adapters. Mock source belongs to an Editor test assembly. Unity player exclusion still needs build inspection. |
 | G01 | P0 | Immutable puzzle domain and BFS | F01 | A | IMPLEMENTED — NOT VERIFIED | Portable NUnit passed puzzle rules, undo, solver replay and parity with all 100 Python paths and minimum pours. Unity import and editor execution tracked under F01/Q01. [Results](reports/portable-logic.txt). |
 | G02 | P0 | Original 100-level catalog + independent replay | — | A | VERIFIED | `python3 tools/levels.py` passed 100 stored solution replays with the original SHA-256. [Replay output](reports/content-validation.txt). |
 | G03 | P1 | Runtime basic UI, undo/restart/hint/shop | F02,G01 | A | IMPLEMENTED — NOT VERIFIED | Starter controls wired to transactional save, restart confirmation and async hint. Unity Play Mode and device runs pending. |
-| G04 | P1 | Responsive safe-area polished UI | G03,R02 | A | BLOCKED | Comparative research and playable Unity baseline pending. |
+| G04 | P1 | Responsive safe-area polished UI | G03 | A | IN PROGRESS | Production UI underway. Founder deferred the R02 study until the full implementation. |
 | G05 | P1 | Animated liquid, audio/haptic | G03 | A | IMPLEMENTED — NOT VERIFIED | Procedural travel, tilt and transfer, input lock and pause snap, synthesized audio, optional vibration and reduced-motion preferences. Six portable audio tests passed. Unity playback, visual review and device haptics pending. [Audio evidence](reports/reef-feedback.md). |
 | G06 | P1 | Hint worker and difficulty calibration | G01,G02 | A | IMPLEMENTED — NOT VERIFIED | Portable cancellation/budget tests and [machine calibration](reports/difficulty-calibration.md) passed. Unity responsiveness and observed player difficulty pending. |
-| G07 | P1 | Tutorial, daily archive, reef progression | G03,R02 | A | BLOCKED | Comparative research and playable Unity baseline pending. |
+| G07 | P1 | Tutorial, daily archive, reef progression | G03 | A | IN PROGRESS | Implementing provisional reef, onboarding and daily play without waiting for R02. |
 | E01 | P1 | Earnable coins and shop ownership | F04 | B | IMPLEMENTED — NOT VERIFIED | Portable tests passed for catalog purchase price, insufficient funds, invalid SKUs and idempotent earning. Unity shop flow pending. |
 | E02 | P1 | Economy balance, restore/failure mock tests | E01 | Both | IMPLEMENTED — NOT VERIFIED | Portable mock tests passed for pending, failure, cancel, replay, SKU mismatch and in-memory restore. Release prebuild guard added. Unity guard execution, player assembly inspection and human balance pending. |
 | S01 | P1 | Basic progress storage | F01 | B | IMPLEMENTED — NOT VERIFIED | Portable file persistence and legacy data tests passed. Unity JSON adapter tests added and await Editor. |
 | S02 | P1 | Atomic/recoverable session saves + migration | S01,G01 | B | IMPLEMENTED — NOT VERIFIED | Portable tests passed for move replay/undo, checksum recovery, partial write, stale writer, future-version preservation and reward transaction. Unity/device interruption remains pending. |
-| Q01 | P0 | Unity Edit Mode test execution | F01 | Both | BLOCKED | No licensed editor; no Unity Edit Mode XML. Portable C# tests run separately. |
-| Q02 | P1 | Play Mode and device QA | G04,G05,G07,S02,E02 | Both | BLOCKED | Five Unity Play Mode cases added. Editor launcher exited before launch. Device evidence and gated features pending. |
+| Q01 | P0 | Unity Edit Mode test execution | F01 | Both | BLOCKED | First project import still pending. No Unity Edit Mode XML. Portable C# tests run separately. |
+| Q02 | P1 | Play Mode and device QA | G04,G05,G07,S02,E02 | Both | BLOCKED | Five starter Unity Play Mode cases exist. No Unity Play Mode XML or device evidence. Full-suite coverage also needs the gated features. |
 | Q03 | P1 | Accessibility/localization/privacy | G04 | Both | BLOCKED | Local data map updated. Text scaling, safe areas, target-device accessibility and disclosures require UI/device work and review. |
 | Q04 | P1 | Performance and build safety | Q02 | B | BLOCKED | Static release guard and source audit recorded. Representative device profiling and release player inspection pending. |
 | Q05 | P1 | Content CI | G02 | B | IMPLEMENTED — NOT VERIFIED | Workflow commands passed locally. Eleven validator tests, eleven under Python -O, 100 solution replays. [Unit test log](reports/content-unit-tests.txt). Remote workflow unrun. |
@@ -46,6 +46,14 @@ Current milestone: local Git baseline, Windows checkout, approved Unity pin and 
 - Staged and audited 117 files for the local baseline `dc9ae5fa7a08`. Git found no staged whitespace errors. The content audit found no matches for the checked credential signatures and excluded private signing files, caches, build output and raw test reports.
 - With founder approval, created a separate checkout at `%USERPROFILE%\source\water-sort` and updated the project pin to `6000.3.30f1` after the baseline. Both checkouts use local Git with no configured remote. Verified the original catalog fingerprint in each checkout.
 - Verified the signed Unity Hub 4.0.2 x64 package, installed it for the Windows user and launched Hub. The initial native tool audit found no Editor or Android components. [Environment and installation evidence](reports/windows-foundation-2026-12-08.md)
+- Founder confirmed Unity Personal activation on December 8. The pinned Windows Editor installer resumed after the separate 6.6 installation released the queue. The Android modules still require SDK terms acceptance.
 - A clean baseline extraction passed 38 portable C# tests, 11 Python content tests, 9 Python launcher tests and all 100 stored puzzle replays. The launcher can compare the Editor version to the pin and translate paths for native Unity from WSL. [Verification scope](reports/windows-foundation-2026-12-08.md)
 
-Complete F01 using the activated 6000.3.30f1 Editor in the native checkout. Follow the [Windows runbook](docs/engineering/WINDOWS_FOUNDATION.md) for F02, Q01, starter Play Mode checks and the first Android APK. R02 can proceed independently when moderated participants and a retail comparison device are available. R03 remains a founder/legal gate.
+### 2026-12-08 audit checkpoint
+
+- Audit entry found only three existing uncommitted documentation edits in WSL and a clean Windows checkout at the same commit. The queued import wrapper was cancelled before it opened Unity. The native Editor installer completed independently. No project compile, scene generation, Unity test run, APK, Xcode export or device test occurred during the audit.
+- The content and four procedural provenance fingerprints were rechecked. Both Git checkouts retain local commit `401ab5e` and zero remotes. The audit documentation is uncommitted in WSL for founder review.
+
+### Release candidate authorization
+
+- Founder reviewed the audit and lifted the hold. First complete F01 on the synchronized Windows snapshot, then apply the same evidence process to the complete game. R02 remains pending until the implemented experience can be tested by participants. R03 remains a founder/legal gate.

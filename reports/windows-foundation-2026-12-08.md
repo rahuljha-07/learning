@@ -18,6 +18,8 @@
 - The installed Hub contains an embedded CLI. A direct PowerShell launch of its executable from the protected MSIX directory failed with `Access is denied`. This path did not start an Editor installer.
 - Verified the checksum and Windows signature of the vendor's standalone Unity CLI 1.3.0. The native `unity --non-interactive install 6000.3.30f1 -m android --cm` command resolved the Android child modules and returned exit 6 because they require license acceptance. A founder can review and accept those terms in Hub. The command used no EULA acceptance flag.
 - Retried with `unity --non-interactive install 6000.3.30f1` to install the approved Editor separately. The CLI started downloading the Windows x64 editor. Completion, activation and import need separate verification.
+- The founder reported Unity Personal activation on December 8. The pinned package finished downloading, waited for the separate 6000.6.12f1 installation, then started extraction. PowerShell observed `UnitySetup64-6000.3.30f1` running. The native checkout still specified 6000.3.30f1 and the pinned editor's Android SDK and ADB paths were absent.
+- At 01:03 EST the audit confirmed `Install complete`, installer exit 0, and Windows executable product version `6000.3.30f1_2fdaaa454674`. Per the founder's audit-only instruction, the queued WSL launcher was cancelled before opening Unity and returned 143. The Windows installer was allowed to finish. Only Hub and the licensing client remained among the checked Unity processes. The native checkout still had no Unity logs/XML, scene, package lock, `.meta` or mobile artifact. [Audit and review hold](project-status-audit-2026-12-08.md)
 
 ## Local Git baseline
 

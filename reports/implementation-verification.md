@@ -14,4 +14,4 @@ The portable NUnit suite executed the original puzzle tests, all 100 stored repl
 
 The final source and inventory check parsed eight JSON config files, verified four procedural provenance hashes, compared the catalog against the starter byte-for-byte and confirmed the starter's files remained present. The runtime dependency manifest and source review found no live monetization or network service adapters. The mock fixture sits in the Editor test assembly. Actual release player contents and prebuild guard execution remain open.
 
-The supplied directory has no Git metadata. `git status --short --branch` returned exit 128. There are no commits, pushes or remote CI results for this milestone. [Authoritative status](../STATUS.md)
+At the December 7 snapshot, the supplied directory had no Git metadata. `git status --short --branch` returned exit 128. The local Git baseline and native checkout were prepared December 8. Remote CI remains unrun. [Windows foundation evidence](windows-foundation-2026-12-08.md) · [Authoritative status](../STATUS.md)
