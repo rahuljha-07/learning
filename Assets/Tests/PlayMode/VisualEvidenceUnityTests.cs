@@ -6,6 +6,7 @@ using System.Linq;
 using System.Reflection;
 using NUnit.Framework;
 using Statue.Core;
+using Statue.UI;
 using Statue.WaterSort;
 using UnityEngine;
 using UnityEngine.Rendering;
@@ -16,9 +17,15 @@ public sealed class VisualEvidenceUnityTests
 {
     private const int Width = 450;
     private const int Height = 800;
+    private static readonly (string Name, Vector2 Display, Rect SafeArea)[] SimulatedViewports =
+    {
+        ("compact", new Vector2(320, 568), new Rect(0, 10, 320, 538)),
+        ("asymmetric cutout", new Vector2(1080, 2400), new Rect(26, 96, 1054, 2152)),
+        ("tablet", new Vector2(768, 1024), new Rect(0, 24, 768, 976))
+    };
 
     [Serializable] private sealed class Catalog { public Level[] levels; }
-    [Serializable] private sealed class Level { public Pour[] solution; }
+    [Serializable] private sealed class Level { public string id; public Pour[] solution; }
     [Serializable] private sealed class Pour { public int from; public int to; }
 
     [UnityTest]
@@ -28,20 +35,15 @@ public sealed class VisualEvidenceUnityTests
         Directory.CreateDirectory(directory);
         int frameRate = Application.targetFrameRate;
         ScreenOrientation orientation = Screen.orientation;
-        var player = new GameObject("Visual evidence player");
-        player.SetActive(false);
-        var game = player.AddComponent<WaterSortGame>();
+        var player = CreateIsolatedPlayer(Path.Combine(directory, "progress.json"), out var game);
         try
         {
-            Set(game, "store", new LocalProgress(Path.Combine(directory, "progress.json")));
             Set(game, "utcNow", new Func<DateTimeOffset>(() => new DateTimeOffset(2026, 12, 8, 12, 0, 0, TimeSpan.Zero)));
             player.SetActive(true);
             yield return null;
             Set(game, "reducedMotion", true);
             Set(game, "uiTextScale", 1f);
-            game.GetComponentInChildren<ReefFeedback>().SoundEnabled = false;
-            game.GetComponentInChildren<ReefFeedback>().HapticsEnabled = false;
-            game.GetComponentInChildren<ReefMusic>().MusicEnabled = false;
+            Mute(game);
             yield return new WaitForSecondsRealtime(.23f);
 
             var catalog = JsonUtility.FromJson<Catalog>(Resources.Load<TextAsset>("levels").text);
@@ -53,6 +55,7 @@ public sealed class VisualEvidenceUnityTests
             Assert.That(Bottom(prompt), Is.GreaterThan(Bottom(playArea)));
             foreach (var name in new[] { "Tube 1", "Settings", "Undo", "Restart", "Hint", "Levels", "Daily", "Reef" })
                 HasReferenceTouchTarget(game, name);
+            AssertControlsFitSimulatedViewports(game, "Puzzle");
             Capture(game, "01-puzzle");
             Click(game, "Tube " + (first.from + 1));
             Set(game, "reducedMotion", false);
@@ -74,6 +77,7 @@ public sealed class VisualEvidenceUnityTests
             var next = (RectTransform)FindButton(game, "Next level").transform;
             var daily = (RectTransform)FindButton(game, "Daily").transform;
             Assert.That(Bottom(next) - Top(daily), Is.GreaterThanOrEqualTo(16f), "Completion and navigation targets need a separate gap.");
+            AssertControlsFitSimulatedViewports(game, "Completion");
             Capture(game, "03-complete");
 
             Click(game, "Next level");
@@ -81,6 +85,7 @@ public sealed class VisualEvidenceUnityTests
             Click(game, "Reef");
             Click(game, "Reef shop");
             HasText(game, "Reef collection");
+            AssertControlsFitSimulatedViewports(game, "Collection");
             Capture(game, "04-collection");
             Click(game, "coral — 20 coins");
             Click(game, "Back");
@@ -89,6 +94,7 @@ public sealed class VisualEvidenceUnityTests
             HasReferenceTouchTarget(game, "Placement slot 2");
             var site = FindButton(game, "Placement slot 2");
             Assert.That(site.GetComponentsInChildren<Text>().Select(label => label.text), Does.Contain("Pebble Bed"));
+            AssertControlsFitSimulatedViewports(game, "Reef");
             Capture(game, "05-reef");
 
             Click(game, "Back");
@@ -98,6 +104,12 @@ public sealed class VisualEvidenceUnityTests
             HasReferenceTouchTarget(game, "Back");
             Capture(game, "06-daily");
             Click(game, "Back");
+            Set(game, "utcNow", new Func<DateTimeOffset>(() => new DateTimeOffset(2026, 12, 18, 12, 0, 0, TimeSpan.Zero)));
+            Click(game, "Daily");
+            Assert.That(game.GetComponentsInChildren<Button>().Count(button =>
+                button.name.StartsWith("Play daily ", StringComparison.Ordinal)), Is.EqualTo(6));
+            AssertControlsFitSimulatedViewports(game, "Full Daily archive page");
+            Click(game, "Back");
 
             Set(game, "uiTextScale", 1.2f);
             Click(game, "Settings");
@@ -105,6 +117,7 @@ public sealed class VisualEvidenceUnityTests
             Assert.That(largeText.GetComponentsInChildren<Text>().Select(label => label.text),
                 Is.EquivalentTo(new[] { "Larger text", "On" }));
             Assert.That(largeText.transform.Find("Setting state"), Is.Not.Null);
+            AssertControlsFitSimulatedViewports(game, "Larger text settings");
             Capture(game, "07-settings-large");
             Click(game, "Privacy");
             HasText(game, "Offline play");
@@ -118,6 +131,72 @@ public sealed class VisualEvidenceUnityTests
                 Screen.orientation = orientation;
             Directory.Delete(directory, recursive: true);
         }
+    }
+
+    [UnityTest]
+    public IEnumerator RecreatingGameDuringWinningPourRestoresCompletedBoardAndReward()
+    {
+        string directory = Path.Combine(Path.GetTempPath(), "statue-winning-pour-" + Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(directory);
+        string savePath = Path.Combine(directory, "progress.json");
+        int frameRate = Application.targetFrameRate;
+        ScreenOrientation orientation = Screen.orientation;
+        var player = CreateIsolatedPlayer(savePath, out var game);
+        try
+        {
+            player.SetActive(true);
+            yield return null;
+            Mute(game);
+            Set(game, "reducedMotion", true);
+            var catalog = JsonUtility.FromJson<Catalog>(Resources.Load<TextAsset>("levels").text);
+            var first = catalog.levels[0];
+            Solve(game, first.solution.Take(first.solution.Length - 1));
+            Set(game, "reducedMotion", false);
+            Solve(game, first.solution.Skip(first.solution.Length - 1));
+            Assert.That(FindButton(game, "Restart").IsInteractable(), Is.False);
+            Assert.That(game.GetComponentsInChildren<Text>().Any(label => label.text == "Puzzle complete"), Is.False);
+            var committed = new LocalProgress(savePath).Load();
+            Assert.That(committed.coins, Is.EqualTo(10));
+            Assert.That(committed.rewards, Is.EqualTo(new[] { "level:" + first.id }));
+
+            UnityEngine.Object.Destroy(player);
+            yield return null;
+            player = CreateIsolatedPlayer(savePath, out game);
+            player.SetActive(true);
+            yield return null;
+            Mute(game);
+            HasText(game, "Puzzle complete");
+            HasText(game, "The reward for this puzzle has been collected.");
+            Assert.That(FindButton(game, "Next level").IsInteractable(), Is.True);
+            var restored = new LocalProgress(savePath).Load();
+            Assert.That(restored.coins, Is.EqualTo(committed.coins));
+            Assert.That(restored.rewards, Is.EqualTo(committed.rewards));
+        }
+        finally
+        {
+            UnityEngine.Object.Destroy(player);
+            Application.targetFrameRate = frameRate;
+            if (Screen.orientation != orientation)
+                Screen.orientation = orientation;
+            Directory.Delete(directory, recursive: true);
+        }
+    }
+
+    private static GameObject CreateIsolatedPlayer(string savePath, out WaterSortGame game)
+    {
+        var player = new GameObject("Isolated Water Sort player");
+        player.SetActive(false);
+        game = player.AddComponent<WaterSortGame>();
+        Set(game, "store", new LocalProgress(savePath));
+        return player;
+    }
+
+    private static void Mute(WaterSortGame game)
+    {
+        var feedback = game.GetComponentInChildren<ReefFeedback>();
+        feedback.SoundEnabled = false;
+        feedback.HapticsEnabled = false;
+        game.GetComponentInChildren<ReefMusic>().MusicEnabled = false;
     }
 
     private static void Set<T>(WaterSortGame game, string name, T value)
@@ -150,6 +229,39 @@ public sealed class VisualEvidenceUnityTests
     private static float Bottom(RectTransform node) => node.anchoredPosition.y + node.rect.yMin;
 
     private static float Top(RectTransform node) => node.anchoredPosition.y + node.rect.yMax;
+
+    private static void AssertControlsFitSimulatedViewports(WaterSortGame game, string screen)
+    {
+        Canvas.ForceUpdateCanvases();
+        var stage = (RectTransform)game.GetComponentInChildren<PortraitStage>().transform.Find("Safe portrait stage");
+        var controls = stage.GetComponentsInChildren<Button>();
+        var corners = new Vector3[4];
+        var stageBounds = stage.rect;
+
+        foreach (var viewport in SimulatedViewports)
+        {
+            var fitted = PortraitStage.PlaceInsideSafeArea(viewport.SafeArea, viewport.Display, stageBounds.size);
+            float scale = fitted.width / stageBounds.width;
+            var placed = new (string Name, Rect Bounds)[controls.Length];
+            for (int i = 0; i < controls.Length; i++)
+            {
+                var control = (RectTransform)controls[i].transform;
+                control.GetWorldCorners(corners);
+                var minimum = fitted.min + ((Vector2)stage.InverseTransformPoint(corners[0]) - stageBounds.min) * scale;
+                var maximum = fitted.min + ((Vector2)stage.InverseTransformPoint(corners[2]) - stageBounds.min) * scale;
+                var bounds = Rect.MinMaxRect(minimum.x, minimum.y, maximum.x, maximum.y);
+                string context = $"{screen} in the {viewport.Name} viewport";
+                Assert.That(bounds.xMin, Is.GreaterThanOrEqualTo(viewport.SafeArea.xMin - .1f), context + ": " + control.name);
+                Assert.That(bounds.yMin, Is.GreaterThanOrEqualTo(viewport.SafeArea.yMin - .1f), context + ": " + control.name);
+                Assert.That(bounds.xMax, Is.LessThanOrEqualTo(viewport.SafeArea.xMax + .1f), context + ": " + control.name);
+                Assert.That(bounds.yMax, Is.LessThanOrEqualTo(viewport.SafeArea.yMax + .1f), context + ": " + control.name);
+                for (int prior = 0; prior < i; prior++)
+                    Assert.That(bounds.Overlaps(placed[prior].Bounds), Is.False,
+                        $"{context}: '{control.name}' overlaps '{placed[prior].Name}'.");
+                placed[i] = (control.name, bounds);
+            }
+        }
+    }
 
     private static void Solve(WaterSortGame game, IEnumerable<Pour> recipe)
     {
