@@ -1,0 +1,16 @@
+test_boolean_move_index_fails (tools.test_levels.CatalogValidationTests) ... ok
+test_color_renaming_audit_preserves_layout (tools.test_levels.CatalogValidationTests) ... ok
+test_complete_solution (tools.test_levels.CatalogValidationTests) ... ok
+test_duplicate_id_fails (tools.test_levels.CatalogValidationTests) ... ok
+test_empty_catalog_fails (tools.test_levels.CatalogValidationTests) ... ok
+test_move_after_solved_fails (tools.test_levels.CatalogValidationTests) ... ok
+test_negative_move_index_fails (tools.test_levels.CatalogValidationTests) ... ok
+test_non_positive_color_fails (tools.test_levels.CatalogValidationTests) ... ok
+test_out_of_range_move_index_fails (tools.test_levels.CatalogValidationTests) ... ok
+test_permuted_tube_layout_fails (tools.test_levels.CatalogValidationTests) ... ok
+test_solution_length_must_match_metadata (tools.test_levels.CatalogValidationTests) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.004s
+
+OK

@@ -1,0 +1,2 @@
+# Game selection
+Founder decision: Water Sort first. Candidate differentiation: player-directed reef restoration earned through sorting. Alternatives: minimalist relaxation, distinct satisfying liquid presentation, collection, daily mastery, alternative layouts. Reef candidate chosen provisionally for visible long-term progress; no verified uniqueness or proven retention. R02 must verify competitor overlap and test preference; if weak, simplify or change hook before full content production.

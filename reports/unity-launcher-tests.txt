@@ -1,0 +1,12 @@
+test_empty_failed_and_malformed_xml_are_rejected (test_unity_launcher.UnityLauncherTests) ... ok
+test_existing_init_and_build_actions_keep_their_editor_methods (test_unity_launcher.UnityLauncherTests) ... ok
+test_ios_on_linux_is_rejected_before_launch (test_unity_launcher.UnityLauncherTests) ... ok
+test_missing_or_relative_editor_is_rejected_before_launch (test_unity_launcher.UnityLauncherTests) ... ok
+test_stale_xml_cannot_pass_a_run_without_results (test_unity_launcher.UnityLauncherTests) ... ok
+test_test_actions_use_separate_reports_and_unity_test_flags (test_unity_launcher.UnityLauncherTests) ... ok
+test_unity_exit_code_is_preserved (test_unity_launcher.UnityLauncherTests) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.039s
+
+OK

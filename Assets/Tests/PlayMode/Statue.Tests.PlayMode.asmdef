@@ -1,0 +1,12 @@
+{
+  "name": "Statue.Tests.PlayMode",
+  "references": [
+    "Statue.Core",
+    "Statue.WaterSort.Presentation",
+    "UnityEngine.UI"
+  ],
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ],
+  "autoReferenced": false
+}

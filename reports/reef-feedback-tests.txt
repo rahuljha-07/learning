@@ -1,0 +1,8 @@
+  Determining projects to restore...
+  Restored <temporary-audio-test-root>/Statue.Logic.Tests.csproj (in 497 ms).
+  Statue.Logic.Tests -> <temporary-audio-test-root>/bin/Debug/net10.0/Statue.Logic.Tests.dll
+Test run for <temporary-audio-test-root>/bin/Debug/net10.0/Statue.Logic.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+Results File: reports/reef-feedback.trx
+
+Passed!  - Failed:     0, Passed:     6, Skipped:     0, Total:     6, Duration: 71 ms - Statue.Logic.Tests.dll (net10.0)

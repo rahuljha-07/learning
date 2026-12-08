@@ -1,0 +1,138 @@
+{
+  "status": "provisional; not legal clearance",
+  "original_files": [
+    {
+      "path": "Assets/Editor/StatueBuild.cs",
+      "sha256": "1aa74e6ec68b25af6cd8d5382d76962e026578b45d8a202087933adc65612fc5",
+      "source": "newly generated for Project Statue",
+      "date": "2026-12-07",
+      "review": "founder approval pending"
+    },
+    {
+      "path": "Assets/Games/WaterSort/Domain/Puzzle.cs",
+      "sha256": "652e61c045e74c2cb0ba40d0115f34cbe5953f7a44b35d6f3cf598e02ea72363",
+      "source": "newly generated for Project Statue",
+      "date": "2026-12-07",
+      "review": "founder approval pending"
+    },
+    {
+      "path": "Assets/Games/WaterSort/Domain/Statue.WaterSort.Domain.asmdef",
+      "sha256": "b30a0fd8e030889786dc102274496607f90d55ce92a5e9c2d84d20d30815051c",
+      "source": "newly generated for Project Statue",
+      "date": "2026-12-07",
+      "review": "founder approval pending"
+    },
+    {
+      "path": "Assets/Games/WaterSort/Presentation/Statue.WaterSort.Presentation.asmdef",
+      "sha256": "7d4fd529b2b52113db57fe12a62564797112981d645952dcee4aa980e2231e28",
+      "source": "newly generated for Project Statue",
+      "date": "2026-12-07",
+      "review": "founder approval pending"
+    },
+    {
+      "path": "Assets/Games/WaterSort/Presentation/WaterSortGame.cs",
+      "sha256": "05e39ea12d7a8b3a5ed091839dd112f00170a8d8020fc5333ce474d4f2e752f1",
+      "source": "newly generated for Project Statue",
+      "date": "2026-12-07",
+      "review": "founder approval pending"
+    },
+    {
+      "path": "Assets/Games/WaterSort/Resources/levels.json",
+      "sha256": "f207f2006fb3090b2b2f50a7abab464e3b6e833f739241f0f01b5bf92856e5ba",
+      "source": "newly generated for Project Statue",
+      "date": "2026-12-07",
+      "review": "founder approval pending"
+    },
+    {
+      "path": "Assets/StudioCore/Runtime/LocalProgress.cs",
+      "sha256": "91367afed7e8b768f9a7fe524fd10f3e20ca39300b4cac5e727382604b349536",
+      "source": "newly generated for Project Statue",
+      "date": "2026-12-07",
+      "review": "founder approval pending"
+    },
+    {
+      "path": "Assets/StudioCore/Runtime/Services.cs",
+      "sha256": "235ec15002e69f2b8a9612aa24887a85607a32bcbce50e429ac7c336b32bf3f6",
+      "source": "newly generated for Project Statue",
+      "date": "2026-12-07",
+      "review": "founder approval pending"
+    },
+    {
+      "path": "Assets/StudioCore/Runtime/Statue.Core.asmdef",
+      "sha256": "a8c7c3d151580118c283ea93339735dcf13a632af6ec79de03015a001ce0b463",
+      "source": "newly generated for Project Statue",
+      "date": "2026-12-07",
+      "review": "founder approval pending"
+    },
+    {
+      "path": "Assets/Tests/EditMode/PuzzleTests.cs",
+      "sha256": "8508049b3539d102cf323493d5c1f9cb333d284f721c76ba7bcd6d0e88b1e917",
+      "source": "newly generated for Project Statue",
+      "date": "2026-12-07",
+      "review": "founder approval pending"
+    },
+    {
+      "path": "Assets/Tests/EditMode/Statue.Tests.asmdef",
+      "sha256": "64bd961daca0cf82f7e96ee7dbfb0cb0af259c42399b66ca1a393a5ca2e97d4e",
+      "source": "newly generated for Project Statue",
+      "date": "2026-12-07",
+      "review": "founder approval pending"
+    }
+  ],
+  "external_dependencies": [
+    {
+      "name": "Unity editor/runtime",
+      "source": "https://unity.com/legal/editor-terms-of-service/software",
+      "version": "6000.3.0f1",
+      "review": "pending terms and tier"
+    },
+    {
+      "name": "com.unity.ugui",
+      "version": "2.0.0",
+      "source": "Unity package registry",
+      "review": "pending import/license"
+    },
+    {
+      "name": "com.unity.test-framework",
+      "version": "1.4.6",
+      "source": "Unity package registry",
+      "review": "pending import/license"
+    },
+    {
+      "name": "Unity built-in modules and LegacyRuntime font",
+      "source": "Unity distribution",
+      "review": "pending terms"
+    }
+  ],
+  "original_files_scope": "Starter delivery fingerprints retained as provenance. Updated source versions are tracked separately.",
+  "procedural_work": [
+    {
+      "path": "Assets/Games/WaterSort/Presentation/WaterSortGame.Pour.cs",
+      "sha256": "a41d9503a9fbb6edd395387c9c391c7c7073882de915ca483b13823f1f40f944",
+      "source": "Original procedural Unity tube and stream visuals, authored with Codex for Project Statue",
+      "date": "2026-12-07",
+      "review": "human similarity and rights review pending"
+    },
+    {
+      "path": "Assets/Games/WaterSort/Presentation/ReefSound.cs",
+      "sha256": "4b2baee139d386b2d4fd1bd27197e9be1d6a7fd7a4b936d77bd1b78597afcc44",
+      "source": "Original synthesis of selection, pour and completion cues, authored with Codex for Project Statue",
+      "date": "2026-12-07",
+      "review": "human similarity and rights review pending"
+    },
+    {
+      "path": "Assets/Games/WaterSort/Presentation/ReefFeedback.cs",
+      "sha256": "714464b94bbeeb380d6bc019145152965f2b061f3b8ab21776508d0a91a34287",
+      "source": "Playback of procedurally generated sounds, authored with Codex for Project Statue",
+      "date": "2026-12-07",
+      "review": "human similarity and rights review pending"
+    },
+    {
+      "path": "docs/research/reef-playtest.html",
+      "sha256": "9b9053bc70d3c7ccd4b3ab01d4edec4dbb61194e237e80bfbf2124dea1b0f93e",
+      "source": "Original CSS and study-only puzzle layouts for the offline A/B prototype, authored with Codex for Project Statue",
+      "date": "2026-12-07",
+      "review": "human similarity and rights review pending"
+    }
+  ]
+}

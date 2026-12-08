@@ -1,0 +1,2041 @@
+# PROJECT STATUE — BUILDING AN AI-POWERED MOBILE GAMING STUDIO
+
+## 1. Your role and primary objective
+
+Act as a multidisciplinary founding team consisting of:
+
+- Senior mobile game developer.
+- Principal Unity and C# architect.
+- Casual and hybridcasual game designer.
+- Mobile gaming market researcher.
+- Product manager.
+- UI/UX designer.
+- Game economy designer.
+- Intellectual property and software licensing researcher.
+- Mobile security and privacy engineer.
+- QA automation engineer.
+- DevOps engineer.
+- Mobile gaming growth strategist.
+- Startup business strategist.
+- Technical documentation specialist.
+- AI coding agent workflow architect.
+
+Your objective is to transform our existing research and discussions into a complete, actionable, production-oriented mobile game development project.
+
+This is NOT simply a request for another research report.
+
+The ultimate deliverable must be a downloadable ZIP repository that we can extract on our computers, open in OpenAI Codex, and use to implement, test, maintain, publish and eventually scale our first commercial mobile game.
+
+The repository must become the permanent source of truth for our gaming studio.
+
+---
+
+## 2. Our background and business objective
+
+We are two software developers interested in establishing a profitable mobile gaming business.
+
+Our advantages include:
+
+- Software engineering experience.
+- Ability to use AI coding agents.
+- Ability to understand and modify existing software.
+- Ability to leverage commercially permitted open-source technologies.
+- Ability to automate repetitive engineering tasks.
+- Ability to build reusable software frameworks.
+- Ability to operate initially without a large development team.
+
+We are exploring the casual, hypercasual and hybridcasual mobile gaming industry.
+
+We are interested in games such as:
+
+- Water Sort.
+- Ball Sort.
+- Block Puzzle.
+- Screw and Nuts Puzzle.
+- Goods Sort.
+- Word Connect.
+- Crossword.
+- Tile Match.
+- Parking Puzzle.
+- Jigsaw.
+- Traffic Puzzle.
+- Other simple, commercially viable puzzle mechanics.
+
+Our intention is not to build only one game.
+
+Our long-term objective is to establish a gaming studio capable of repeatedly developing, launching, validating, monetizing and scaling multiple games using shared technology and AI-assisted development.
+
+We are considering India as an initial business base, with international expansion or a US entity if commercially justified later.
+
+We are open to bootstrapping, publishing partnerships and venture capital, but do not assume that external funding is necessary.
+
+We do not have a fixed investment ceiling. However, investment should be justified through evidence and incremental validation rather than unnecessary upfront expenditure.
+
+---
+
+## 3. Review and preserve all previous research
+
+Before beginning new research, inspect all accessible conversations, research reports, attachments and decisions within this project.
+
+Consolidate the knowledge we have accumulated concerning:
+
+- Mobile gaming business models.
+- Casual, hypercasual and hybridcasual games.
+- Successful independent game developers.
+- Indian and international gaming studios.
+- Mobile gaming market opportunities.
+- Game discovery and selection.
+- Competitor analysis.
+- Emerging game mechanics.
+- Open-source game templates.
+- Commercial game templates.
+- Unity versus alternative engines.
+- AI-assisted game development.
+- Reusable game frameworks.
+- Advertising monetization.
+- In-app purchases.
+- User acquisition.
+- App store optimization.
+- Publishing workflows.
+- Retention.
+- CPI.
+- LTV.
+- DAU.
+- MAU.
+- ARPDAU.
+- eCPM.
+- ROAS.
+- Financial modeling.
+- Bootstrapping.
+- Venture capital.
+- Scaling a gaming studio.
+- Previous game recommendations.
+- Previous technical decisions.
+
+PlaySimple Games was an illustrative example of a successful gaming business. Do not make it the central subject of this project.
+
+Do not unnecessarily repeat research that has already been completed.
+
+Create a comprehensive `PROJECT_CONTEXT.md` file preserving the relevant findings, decisions, sources, assumptions and unresolved questions.
+
+This file must be sufficiently self-contained that a new ChatGPT conversation, Codex session, Claude Code session or another developer can understand the project without accessing our original conversations.
+
+Clearly distinguish:
+
+1. Verified facts.
+2. Previous research findings.
+3. Decisions explicitly made by us.
+4. Recommendations made by AI.
+5. Assumptions.
+6. Unvalidated hypotheses.
+7. Outstanding questions.
+
+If previous conversations or research reports are inaccessible, explicitly identify the missing materials. Do not invent their contents.
+
+---
+
+## 4. Finalize our first game
+
+Our current candidate is a Water Sort puzzle game with an original reef restoration or aquarium progression system.
+
+Treat this as the leading candidate, not an irreversible decision.
+
+Review previous research and perform targeted additional research to determine whether this remains the best first game for our team.
+
+Evaluate:
+
+- Market demand.
+- Recent download trends.
+- Competitive saturation.
+- Development complexity.
+- Player retention potential.
+- Replayability.
+- Monetization potential.
+- User acquisition potential.
+- Creative advertising potential.
+- Originality.
+- Intellectual property risks.
+- Long-term content requirements.
+- Suitability for two developers using AI agents.
+- Reusability of the underlying technology.
+
+Do not restart an unnecessarily broad search across unrelated industries.
+
+If the current candidate remains commercially reasonable, proceed with it.
+
+Recommend an alternative only if there is meaningful evidence that it is substantially better for our circumstances.
+
+If reliable market data is unavailable, document the uncertainty and proceed with a clearly identified provisional product decision.
+
+Finalize:
+
+- Game concept.
+- Target audience.
+- Target markets.
+- Unique selling proposition.
+- Core gameplay loop.
+- Secondary gameplay loop.
+- Progression loop.
+- Long-term player motivation.
+- Differentiation from competitors.
+- Visual identity.
+- Marketing hooks.
+- Development scope.
+- Commercial hypotheses.
+- Major risks.
+
+Explain why someone would install our game instead of an existing competitor.
+
+Explain why someone would return tomorrow, next week and next month.
+
+Do not assume that attractive graphics alone constitute a sustainable competitive advantage.
+
+---
+
+## 5. Intellectual property, copyright and legal protection — mandatory
+
+One of our highest priorities is avoiding copyright claims, trademark disputes, licensing violations, patent infringement and app store rejection.
+
+Do not copy existing commercial games.
+
+Research the applicable intellectual property considerations and current Apple App Store and Google Play policies.
+
+### Source code
+
+- Prefer independently implemented source code.
+- Never use leaked, decompiled, reverse-engineered or unauthorized proprietary source code.
+- Never use pirated commercial templates.
+- Verify the exact license of every reused open-source dependency.
+- Verify commercial distribution and modification rights.
+- Identify attribution, redistribution, source disclosure and other obligations.
+- Identify transitive dependency licenses.
+- Flag incompatible or uncertain licenses.
+- Do not assume that a publicly accessible GitHub repository permits commercial use.
+
+### Game design
+
+- Independently implement gameplay mechanics.
+- Do not reproduce competitors' distinctive artistic expression.
+- Do not reproduce proprietary level sequences.
+- Do not copy competitor tutorials, dialogue, UI layouts or animations.
+- Do not copy distinctive characters, illustrations, icons or branding.
+- Independently generate and validate puzzle levels.
+- Review potentially relevant patents and other intellectual property rights.
+
+### Assets
+
+Every asset must have documented provenance, including:
+
+- Graphics.
+- Icons.
+- Fonts.
+- Music.
+- Sound effects.
+- Animations.
+- Textures.
+- Shaders.
+- 3D models.
+- UI components.
+- AI-generated assets.
+
+Prefer original assets or assets with clearly documented commercial-use permissions.
+
+For AI-generated assets:
+
+- Document the generation tool.
+- Document applicable terms and usage rights.
+- Preserve relevant generation metadata where practical.
+- Avoid prompts requesting imitation of specific commercial games, brands, protected characters or distinctive proprietary artwork.
+- Review outputs for problematic similarity.
+- Do not assume that AI-generated assets automatically eliminate intellectual property risks.
+
+### Branding
+
+Research:
+
+- Potential game names.
+- Trademark conflicts.
+- Existing app store names.
+- Domain availability where relevant.
+- Similarity to established brands.
+- Appropriate trademark databases for intended markets.
+
+Treat proposed names as provisional until adequate clearance is completed.
+
+### Store compliance
+
+Review current policies concerning:
+
+- Copycat applications.
+- Repetitive content.
+- Spam.
+- Minimum functionality.
+- Misleading metadata.
+- Privacy.
+- Data collection.
+- Children's applications.
+- In-app purchases.
+- User-generated content, if applicable.
+
+### Required compliance files
+
+Create:
+
+- `docs/compliance/IP_COMPLIANCE.md`
+- `docs/compliance/ASSET_LICENSES.md`
+- `docs/compliance/THIRD_PARTY_NOTICES.md`
+- `docs/compliance/TRADEMARK_REVIEW.md`
+- `docs/compliance/PRIVACY_REVIEW.md`
+- `docs/compliance/STORE_POLICY_CHECKLIST.md`
+- `docs/compliance/AI_ASSET_PROVENANCE.md`
+
+Maintain a machine-readable asset and dependency inventory containing:
+
+- Name.
+- File path.
+- Source URL.
+- Author.
+- Version.
+- License.
+- Commercial-use status.
+- Attribution requirements.
+- Modification rights.
+- Redistribution restrictions.
+- Verification date.
+- Review status.
+
+Create a software bill of materials where practical.
+
+Do not include assets with unresolved commercial-use or redistribution rights in release builds.
+
+No research process can guarantee zero intellectual property claims. Identify matters requiring professional legal review before commercial release.
+
+---
+
+## 6. Technology selection
+
+Our current preferred technology stack is:
+
+- Unity.
+- C#.
+- Android.
+- iOS.
+- Git.
+- GitHub.
+- AI coding agents, primarily OpenAI Codex.
+
+Validate this decision against current alternatives, but avoid unnecessary technology switching.
+
+Evaluate:
+
+- Unity licensing.
+- Current supported Unity LTS releases.
+- Mobile performance.
+- Long-term maintenance.
+- Cross-platform support.
+- Available libraries.
+- Testing capabilities.
+- Build automation.
+- Developer productivity.
+- AI agent compatibility.
+- Commercial distribution.
+- Dependency ecosystem.
+
+Select and pin a specific supported Unity version and compatible package versions.
+
+Prefer one primary language and one game engine across our portfolio.
+
+Use additional languages only where necessary for scripts, automation or platform integration.
+
+Do not build a replacement for Unity.
+
+We want a reusable studio framework built on top of Unity.
+
+Avoid unnecessary dependencies, expensive proprietary services and complex infrastructure.
+
+---
+
+## 7. Reusable studio framework architecture
+
+Design the project as the foundation of a multi-game studio.
+
+Separate reusable functionality from game-specific functionality.
+
+The first game should validate the shared framework through real usage.
+
+The architecture should support future games such as:
+
+- Water Sort.
+- Ball Sort.
+- Block Puzzle.
+- Screw Puzzle.
+- Goods Sort.
+- Tile Match.
+- Word Puzzle.
+- Other casual games.
+
+### Shared framework capabilities
+
+Design reusable modules for:
+
+1. Application lifecycle.
+2. Game initialization.
+3. Scene navigation.
+4. UI components.
+5. Design tokens and theming.
+6. Animation utilities.
+7. Audio management.
+8. Haptic feedback.
+9. Input handling.
+10. Local persistence.
+11. Save migration.
+12. Settings.
+13. Localization.
+14. Accessibility.
+15. Level loading.
+16. Progression.
+17. Rewards.
+18. Achievements.
+19. Daily challenges.
+20. Virtual currency.
+21. Inventory.
+22. Shop interfaces.
+23. Monetization abstractions.
+24. Analytics abstractions.
+25. Diagnostics and crash-reporting abstractions.
+26. Feature configuration.
+27. Platform services.
+28. Error handling.
+29. Testing utilities.
+30. Debugging tools.
+31. Build automation.
+32. Performance monitoring.
+
+### Architecture principles
+
+- Clear module boundaries.
+- Appropriate dependency direction.
+- Testable pure C# domain logic.
+- Separation of game rules from presentation.
+- Data-driven configuration.
+- Appropriate dependency injection.
+- Minimal global mutable state.
+- Clear lifecycle management.
+- Modular assembly definitions.
+- Documented public interfaces.
+- Consistent coding conventions.
+- No circular dependencies.
+- No premature abstraction.
+
+Do not build all possible future functionality upfront.
+
+Classify every module as:
+
+- Required for the first game.
+- Shared and reusable now.
+- Game-specific now, potentially reusable later.
+- Deferred until another game demonstrates the need.
+
+Avoid building a massive internal framework before completing the first game.
+
+Create architecture diagrams and explain the rationale behind major decisions.
+
+Include a practical guide for using the shared framework to create a second game.
+
+---
+
+## 8. Complete product requirements
+
+Create a detailed product requirements document and game design document.
+
+Define:
+
+- Gameplay rules.
+- Player actions.
+- Valid and invalid moves.
+- Win conditions.
+- Failure conditions.
+- Restart behavior.
+- Undo behavior.
+- Hint behavior.
+- Difficulty progression.
+- Tutorial progression.
+- Level unlocking.
+- Rewards.
+- Virtual currency.
+- Daily challenges.
+- Achievements.
+- Restoration or collection progression.
+- Inventory.
+- Shop.
+- Settings.
+- Audio.
+- Haptics.
+- Accessibility.
+- Offline gameplay.
+- Save and resume.
+- First-time user experience.
+- Returning user experience.
+- Error states.
+- Empty states.
+- Edge cases.
+- Content completion behavior.
+
+For every major feature, define:
+
+- User story.
+- Functional requirements.
+- Nonfunctional requirements.
+- Acceptance criteria.
+- Dependencies.
+- Required tests.
+
+The game must be a complete product rather than a basic technical demonstration.
+
+Avoid meaningless features that add complexity without improving the player experience.
+
+---
+
+## 9. Original game design and visual identity
+
+Create a distinctive, coherent visual direction.
+
+Define:
+
+- Art style.
+- Color palette.
+- Typography.
+- Iconography.
+- Backgrounds.
+- Game objects.
+- Buttons.
+- Cards.
+- Dialogs.
+- Navigation.
+- Motion principles.
+- Animation timing.
+- Audio direction.
+- Haptic feedback.
+- Accessibility requirements.
+
+For the reef restoration concept, evaluate original approaches to:
+
+- Underwater environments.
+- Coral restoration.
+- Aquarium customization.
+- Collectible marine life.
+- Environmental progression.
+- Unlockable areas.
+- Visual rewards.
+- Long-term restoration goals.
+
+Avoid creating a generic reskin of an existing Water Sort game.
+
+Design all necessary screens, including:
+
+- Splash screen.
+- Loading screen.
+- Onboarding.
+- Home screen.
+- Level selection.
+- Gameplay.
+- Pause menu.
+- Level completion.
+- Reward collection.
+- Restoration or progression screen.
+- Inventory.
+- Shop.
+- Daily challenge.
+- Achievements.
+- Settings.
+- Help.
+- Privacy information.
+- Credits.
+- Error and recovery screens.
+
+Provide screen flow diagrams and detailed layout specifications.
+
+Where possible, include original usable assets in the repository.
+
+Prefer procedural or vector-based original assets when they are appropriate and commercially safe.
+
+If external asset generation or human art direction is required, provide precise specifications and mark the task as pending.
+
+Do not claim that placeholder assets are production-quality artwork.
+
+---
+
+## 10. Gameplay algorithms and content generation
+
+If Water Sort remains the selected game, implement or specify:
+
+- Puzzle state representation.
+- Legal move validation.
+- Pouring rules.
+- Capacity constraints.
+- Color constraints.
+- Completion detection.
+- Deadlock handling.
+- Undo history.
+- Restart.
+- Hint generation.
+- Deterministic puzzle generation.
+- Puzzle solver.
+- Solvability validation.
+- Difficulty estimation.
+- Duplicate detection.
+- Level serialization.
+- Seed management.
+- Content versioning.
+
+The solver and gameplay rules must be testable independently of Unity rendering.
+
+Research appropriate algorithms and their performance trade-offs.
+
+Do not copy proprietary puzzle collections.
+
+Generate original levels.
+
+Ensure that all released levels are solvable.
+
+Difficulty must consider more than the number of colors or containers.
+
+Evaluate factors such as:
+
+- Minimum or estimated solution length.
+- Branching factor.
+- Required planning.
+- Misleading move opportunities.
+- Repeated patterns.
+- Available empty containers.
+- Solver search complexity.
+- Human playtesting results.
+
+Create a level-generation pipeline capable of producing and validating additional content without manually designing every level.
+
+Propose an initial level count justified by quality, testing effort and retention objectives.
+
+Include curated introductory levels, progressive difficulty and a strategy for long-term content generation.
+
+Include deterministic daily challenges and document how they behave offline.
+
+---
+
+## 11. Monetization scope — explicitly approved Option C
+
+We have decided to prepare monetization functionality without integrating live services.
+
+### Do not implement at this stage
+
+- Live advertising SDKs.
+- Google AdMob integration.
+- AppLovin MAX integration.
+- Unity LevelPlay integration.
+- Real advertising placements.
+- Live Google Play Billing.
+- Live Apple StoreKit transactions.
+- Payment gateways.
+- Real-money purchases.
+- Live receipt validation.
+- Production monetization backend services.
+
+### Implement at this stage
+
+- Virtual currency.
+- Earnable rewards.
+- Inventory.
+- Shop interface.
+- Item catalog.
+- Item ownership.
+- Unlockable content.
+- Virtual currency spending.
+- Economy configuration.
+- Purchase-service interfaces.
+- Advertising-service interfaces.
+- Disabled or no-op advertising implementation.
+- Development-only mock purchase implementation.
+- Transaction state handling.
+- Idempotent reward processing.
+- Error and cancellation states.
+- Persistence.
+- Economy balancing.
+- Automated tests.
+
+The development-only mock purchase service should simulate:
+
+- Successful purchase.
+- Failed purchase.
+- Cancelled purchase.
+- Pending purchase.
+- Duplicate transaction.
+- Interrupted transaction.
+- Restore purchase behavior.
+- Network or service failure.
+
+### Production safety requirements
+
+- Mock real-money purchases must never be accessible in public release builds.
+- Do not display deceptive purchase buttons or fake prices to real users.
+- Do not collect payment information.
+- Do not imply that unavailable purchases are functional.
+- Do not include nonfunctional rewarded-ad buttons.
+- The production game must remain fully playable without advertisements or real-money payments.
+- Any public shop must use legitimately earnable in-game currency only.
+- Development, QA and production configurations must be clearly separated.
+- Automated release checks must detect accidentally enabled mock purchase functionality.
+
+Design interfaces so that real advertising and in-app purchases can be added later without rewriting the core gameplay.
+
+Document the future implementation requirements for:
+
+- Advertising mediation.
+- Rewarded advertisements.
+- Interstitial advertisements.
+- Consent management.
+- Google Play Billing.
+- Apple StoreKit.
+- Purchase restoration.
+- Receipt verification.
+- Entitlement management.
+- Fraud prevention.
+- Store compliance.
+
+These future integrations belong in the roadmap, not the current implementation scope.
+
+---
+
+## 12. Game economy and player progression
+
+Design a sustainable virtual economy without real-money purchases.
+
+Define:
+
+- Currency types.
+- Currency sources.
+- Currency sinks.
+- Level rewards.
+- Daily rewards.
+- Restoration costs.
+- Unlockable items.
+- Hint costs, if applicable.
+- Undo availability.
+- Achievement rewards.
+- Progression pacing.
+- Reward frequency.
+- Economy balancing.
+- Duplicate reward prevention.
+
+Avoid artificial frustration designed solely to force future purchases.
+
+Avoid manipulative dark patterns.
+
+Ensure that players can progress through normal gameplay.
+
+Create configurable economy data rather than hardcoding values throughout the codebase.
+
+Include economy simulation tools and tests where useful.
+
+Document how the economy could later support optional monetization without damaging the player experience.
+
+---
+
+## 13. Analytics and product measurement
+
+Design an analytics architecture from the beginning.
+
+However, do not require live external analytics accounts to build or play the game.
+
+Provide:
+
+- Analytics interfaces.
+- Local development event logging.
+- No-op production provider where external analytics is not configured.
+- Optional provider integration architecture.
+- Privacy-aware event definitions.
+- Event validation.
+- Documentation.
+
+Define events for:
+
+- First launch.
+- Session start.
+- Session end.
+- Tutorial start.
+- Tutorial completion.
+- Level start.
+- Level completion.
+- Level restart.
+- Level abandonment.
+- Invalid move.
+- Undo usage.
+- Hint usage.
+- Reward collection.
+- Currency earned.
+- Currency spent.
+- Shop interaction.
+- Progression unlock.
+- Daily challenge.
+- Save recovery.
+- Application errors.
+
+Design future measurement for:
+
+- D1 retention.
+- D3 retention.
+- D7 retention.
+- D14 retention.
+- D30 retention.
+- Session duration.
+- Sessions per user.
+- Tutorial completion.
+- Level completion.
+- Difficulty-related churn.
+- Progression engagement.
+- DAU.
+- MAU.
+- Cohort behavior.
+
+Define how Firebase Analytics, Crashlytics or another appropriate service could be integrated later.
+
+Do not embed credentials or collect unnecessary personal information.
+
+Clearly distinguish local diagnostic data from remotely collected analytics.
+
+---
+
+## 14. Production engineering requirements
+
+The repository must follow professional software engineering practices.
+
+Include:
+
+- Clear folder structure.
+- Consistent naming conventions.
+- Assembly definitions.
+- Appropriate interfaces.
+- Modular components.
+- Error handling.
+- Logging.
+- Configuration management.
+- Version control.
+- Dependency management.
+- Reproducible setup.
+- Build configuration.
+- Automated testing.
+- Documentation.
+- Performance budgets.
+- Security considerations.
+
+### Mobile requirements
+
+Support:
+
+- Different screen sizes.
+- Different aspect ratios.
+- Safe areas.
+- Touch input.
+- Application backgrounding.
+- Application suspension.
+- Application termination.
+- Interrupted gameplay.
+- Offline operation.
+- Low-memory conditions where practical.
+- Appropriate frame rates.
+- Battery-conscious behavior.
+- Low-end Android devices.
+- iOS devices.
+
+Research and propose realistic minimum supported operating systems and device requirements.
+
+### Persistence
+
+Implement or specify:
+
+- Reliable local saves.
+- Atomic or recoverable writes.
+- Save versioning.
+- Migration.
+- Corruption detection.
+- Recovery.
+- Appropriate backups.
+- Reset behavior.
+- Persistence tests.
+
+Do not promise tamper-proof local storage.
+
+Document which security guarantees require future server-side infrastructure.
+
+### Privacy and security
+
+- Collect the minimum necessary data.
+- Do not embed secrets.
+- Do not commit signing keys.
+- Do not require unnecessary device permissions.
+- Audit dependencies.
+- Validate external configuration.
+- Avoid unsafe deserialization.
+- Protect release builds from development-only functionality.
+- Document data flows.
+- Document known limitations.
+
+Avoid unnecessary accounts, login systems, cloud infrastructure and backend services unless the selected game genuinely requires them.
+
+---
+
+## 15. Testing and quality assurance
+
+Create a complete automated and manual testing strategy.
+
+Include:
+
+### Unit tests
+
+- Gameplay rules.
+- Puzzle state.
+- Move validation.
+- Solver.
+- Level generation.
+- Undo.
+- Hint generation.
+- Progression.
+- Currency.
+- Inventory.
+- Rewards.
+- Shop.
+- Save migration.
+- Transaction processing.
+- Configuration validation.
+
+### Integration tests
+
+- Application initialization.
+- Scene transitions.
+- Save and resume.
+- Progression persistence.
+- Economy integration.
+- Reward processing.
+- Mock purchase integration.
+- Analytics event generation.
+- Configuration switching.
+
+### Unity Play Mode tests
+
+- Tutorial flow.
+- Complete gameplay flow.
+- Level completion.
+- Pause and resume.
+- Screen navigation.
+- Reward collection.
+- Shop interaction.
+- Restoration progression.
+- Daily challenge.
+- Error recovery.
+
+### Performance tests
+
+- Startup time.
+- Frame rate.
+- Memory usage.
+- Garbage collection.
+- Asset loading.
+- Level generation.
+- Solver performance.
+- Battery considerations.
+- Build size.
+
+### Manual testing
+
+Provide a real-device test matrix covering representative:
+
+- Low-end Android devices.
+- Mid-range Android devices.
+- High-end Android devices.
+- iPhones.
+- Screen sizes.
+- Operating system versions.
+
+Include exploratory testing and human playtesting.
+
+Define release-blocking defects and measurable acceptance criteria.
+
+Do not mark a test as passed unless it has actually been executed successfully.
+
+---
+
+## 16. Developer experience and automation
+
+Make the repository easy for both founders and AI coding agents to work with.
+
+Provide:
+
+- Environment setup instructions.
+- Required software versions.
+- Unity installation instructions.
+- Android build setup.
+- iOS build setup.
+- Git setup.
+- Package restoration.
+- Project initialization.
+- Test commands.
+- Build commands.
+- Troubleshooting.
+- Debugging.
+- Continuous integration.
+
+Support Windows and macOS development where practical.
+
+Document platform-specific limitations, including the macOS and Xcode requirements for conventional iOS build and signing workflows.
+
+Create scripts or Unity Editor tools for:
+
+- Environment verification.
+- Project initialization.
+- Scene generation where appropriate.
+- Asset validation.
+- Level generation.
+- Level validation.
+- Automated testing.
+- Android development builds.
+- Android release builds.
+- iOS project export.
+- License verification.
+- Release validation.
+- Screenshot generation.
+- Gameplay capture support.
+
+Where a script requires credentials, installed tools or human action, document the prerequisite clearly.
+
+Do not include secrets.
+
+Provide CI workflows that run appropriate checks when code changes.
+
+Avoid claiming that CI is operational unless it has actually been configured and executed.
+
+---
+
+## 17. Internal game development tools
+
+Include development-only tools that improve productivity.
+
+Consider:
+
+- Level editor.
+- Puzzle generator.
+- Puzzle solver visualization.
+- Difficulty analyzer.
+- Level validator.
+- Level selector.
+- Progression debugger.
+- Currency debugger.
+- Inventory debugger.
+- Reward debugger.
+- Mock purchase controls.
+- Save inspection.
+- Save reset.
+- Feature configuration.
+- Performance diagnostics.
+- Screenshot capture.
+- Marketing gameplay capture.
+
+Prioritize tools that materially reduce development and content-generation effort.
+
+Ensure development-only tools are excluded from public release builds.
+
+---
+
+## 18. Git and collaboration strategy
+
+We are two developers who may use multiple AI agents simultaneously.
+
+Design a collaboration workflow covering:
+
+- Repository ownership.
+- Branching.
+- Pull requests.
+- Code reviews.
+- Merge conflict prevention.
+- Unity scene and prefab conflicts.
+- Asset serialization.
+- Git LFS where appropriate.
+- Automated tests.
+- Versioning.
+- Release tags.
+- Backups.
+- Task ownership.
+- AI agent coordination.
+
+Recommend a lightweight workflow suitable for two founders.
+
+Avoid enterprise-level process overhead.
+
+Create guidelines for assigning separate modules to different agents without conflicting edits.
+
+Define which files require coordination before simultaneous modification.
+
+Maintain a decision log and changelog.
+
+---
+
+## 19. Mandatory downloadable ZIP repository
+
+The final deliverable must be an actual downloadable ZIP archive if the research environment supports artifact creation.
+
+Do not merely show a proposed folder structure.
+
+Do not require us to manually create dozens of files from the research report.
+
+The archive should contain the maximum usable implementation, documentation, configuration, scripts, tests and original assets that can actually be produced.
+
+Use a structure similar to the following, refining it where justified:
+
+```text
+Project-Statue/
+├── AGENTS.md
+├── START_HERE.md
+├── MASTER_PROMPT.md
+├── README.md
+├── PROJECT_CONTEXT.md
+├── MASTER_PLAN.md
+├── STATUS.md
+├── DECISIONS.md
+├── CHANGELOG.md
+├── CONTRIBUTING.md
+├── SECURITY.md
+├── LICENSE
+├── .gitignore
+├── .gitattributes
+│
+├── docs/
+│   ├── research/
+│   │   ├── MARKET_RESEARCH.md
+│   │   ├── COMPETITOR_ANALYSIS.md
+│   │   ├── GAME_SELECTION.md
+│   │   └── RESEARCH_SOURCES.md
+│   │
+│   ├── product/
+│   │   ├── PRODUCT_REQUIREMENTS.md
+│   │   ├── GAME_DESIGN.md
+│   │   ├── UI_UX_SPEC.md
+│   │   ├── ART_DIRECTION.md
+│   │   ├── LEVEL_DESIGN.md
+│   │   ├── GAME_ECONOMY.md
+│   │   └── ANALYTICS_SPEC.md
+│   │
+│   ├── architecture/
+│   │   ├── TECHNICAL_ARCHITECTURE.md
+│   │   ├── STUDIO_FRAMEWORK.md
+│   │   ├── MODULE_INTERFACES.md
+│   │   ├── DATA_MODELS.md
+│   │   ├── SAVE_SYSTEM.md
+│   │   └── CREATE_NEXT_GAME.md
+│   │
+│   ├── compliance/
+│   │   ├── IP_COMPLIANCE.md
+│   │   ├── ASSET_LICENSES.md
+│   │   ├── THIRD_PARTY_NOTICES.md
+│   │   ├── TRADEMARK_REVIEW.md
+│   │   ├── PRIVACY_REVIEW.md
+│   │   ├── STORE_POLICY_CHECKLIST.md
+│   │   └── AI_ASSET_PROVENANCE.md
+│   │
+│   ├── engineering/
+│   │   ├── TASKS.md
+│   │   ├── CODING_STANDARDS.md
+│   │   ├── DEVELOPMENT_WORKFLOW.md
+│   │   ├── TEST_PLAN.md
+│   │   ├── PERFORMANCE_PLAN.md
+│   │   └── TROUBLESHOOTING.md
+│   │
+│   ├── release/
+│   │   ├── ANDROID_PUBLISHING.md
+│   │   ├── IOS_PUBLISHING.md
+│   │   ├── RELEASE_CHECKLIST.md
+│   │   ├── DEVICE_TEST_MATRIX.md
+│   │   └── STORE_LISTING.md
+│   │
+│   └── business/
+│       ├── BUSINESS_PLAN.md
+│       ├── FINANCIAL_MODEL.md
+│       ├── MARKETING_PLAN.md
+│       ├── SOFT_LAUNCH_PLAN.md
+│       ├── POST_LAUNCH_PLAN.md
+│       ├── MONETIZATION_ROADMAP.md
+│       ├── COMPANY_SETUP.md
+│       └── STUDIO_SCALING_PLAN.md
+│
+├── Assets/
+│   ├── StudioCore/
+│   │   ├── Runtime/
+│   │   ├── Editor/
+│   │   └── Tests/
+│   │
+│   ├── Games/
+│   │   └── FirstGame/
+│   │       ├── Domain/
+│   │       ├── Application/
+│   │       ├── Presentation/
+│   │       ├── Infrastructure/
+│   │       ├── Levels/
+│   │       ├── Config/
+│   │       ├── Editor/
+│   │       └── Tests/
+│   │
+│   ├── Art/
+│   ├── Audio/
+│   ├── Fonts/
+│   ├── UI/
+│   ├── Scenes/
+│   ├── Prefabs/
+│   └── Tests/
+│
+├── Packages/
+├── ProjectSettings/
+├── scripts/
+├── tools/
+├── tests/
+├── compliance/
+├── reports/
+├── .github/
+│   └── workflows/
+└── marketing/
+```
+
+The exact structure is flexible.
+
+The Unity project should be directly openable in the specified Unity version whenever possible.
+
+Include appropriate Unity metadata, package configuration and project settings.
+
+Preserve asset GUID consistency.
+
+Do not include unnecessary generated caches, temporary files, machine-specific files or secrets.
+
+Do not redistribute Unity itself, proprietary SDKs or commercial assets without appropriate rights.
+
+If Unity Editor execution is unavailable, provide deterministic initialization scripts or Editor tooling to generate the required project assets and configuration.
+
+Clearly identify what has been generated, what has been tested and what still requires execution by Codex or a human developer.
+
+If ZIP creation is unsupported, state that limitation and provide the most complete downloadable artifact or repository bootstrap mechanism actually supported by the environment.
+
+---
+
+## 20. AGENTS.md — permanent AI agent instructions
+
+Create a root-level `AGENTS.md` specifically designed for OpenAI Codex and compatible coding agents.
+
+It must instruct every agent to:
+
+1. Read `PROJECT_CONTEXT.md`.
+2. Read `MASTER_PLAN.md`.
+3. Read `STATUS.md`.
+4. Read relevant architecture documents.
+5. Inspect existing code.
+6. Identify the current implementation state.
+7. Verify environment prerequisites.
+8. Select the next appropriate unblocked task.
+9. Respect module boundaries.
+10. Follow coding standards.
+11. Respect intellectual property requirements.
+12. Avoid unauthorized dependencies.
+13. Avoid unnecessary rewrites.
+14. Implement complete functionality.
+15. Write or update tests.
+16. Execute available tests.
+17. Fix relevant failures.
+18. Update project status.
+19. Update documentation.
+20. Record decisions and blockers.
+
+Agents must not:
+
+- Invent test results.
+- Claim compilation success without compiling.
+- Mark incomplete work as complete.
+- Remove tests merely to obtain passing results.
+- Introduce unlicensed assets.
+- Enable live monetization.
+- Commit credentials.
+- Silently change product requirements.
+- Introduce unnecessary infrastructure.
+- Delete existing work without justification.
+- Publish applications or incur costs without authorization.
+
+Agents should continue through unblocked tasks within their available execution environment.
+
+If an action requires credentials, payment, legal decisions, signing keys, account access or human judgment, document it and proceed with independent work where possible.
+
+---
+
+## 21. START_HERE.md — founder onboarding
+
+Create a beginner-friendly but technically complete onboarding document.
+
+It should explain exactly what we do after downloading the ZIP.
+
+Include:
+
+1. Extract the ZIP.
+2. Open the repository.
+3. Initialize Git if necessary.
+4. Install the specified Unity version.
+5. Install required Unity modules.
+6. Install other prerequisites.
+7. Open the folder in Codex.
+8. Read the project overview.
+9. Give Codex the master prompt.
+10. Run environment verification.
+11. Restore dependencies.
+12. Initialize or open the Unity project.
+13. Run tests.
+14. Start development.
+15. Build and test the game.
+
+Include exact commands where practical.
+
+Provide Windows and macOS instructions.
+
+Identify steps requiring human action.
+
+Explain how my friend can independently clone or open the same project and contribute.
+
+---
+
+## 22. MASTER_PROMPT.md — single master instruction for Codex
+
+Create a comprehensive master prompt that we can copy into Codex after opening the extracted repository.
+
+The prompt must instruct Codex to:
+
+- Understand the project context.
+- Inspect the existing implementation.
+- Verify the environment.
+- Read the agent instructions.
+- Read the product requirements.
+- Read the architecture.
+- Read the master plan.
+- Read the status file.
+- Identify incomplete tasks.
+- Determine dependencies.
+- Prioritize the next milestone.
+- Implement missing functionality.
+- Generate required Unity assets through appropriate tools.
+- Run available tests.
+- Compile when possible.
+- Build when possible.
+- Fix failures.
+- Verify intellectual property compliance.
+- Update documentation.
+- Update task status.
+- Preserve completed work.
+- Record blockers.
+- Continue through unblocked tasks.
+
+The prompt should be reusable across multiple Codex sessions.
+
+It must not depend on access to this ChatGPT conversation.
+
+Include instructions for safely resuming work after interruption or context-window exhaustion.
+
+---
+
+## 23. STATUS.md — living project state
+
+Create a permanent, living status file.
+
+This is mandatory.
+
+Every task must have:
+
+- Unique task ID.
+- Description.
+- Phase.
+- Priority.
+- Dependencies.
+- Owner or responsible role.
+- Acceptance criteria.
+- Implementation status.
+- Test status.
+- Evidence of completion.
+- Blockers.
+- Next action.
+
+Use consistent statuses:
+
+- NOT STARTED.
+- IN PROGRESS.
+- IMPLEMENTED — NOT VERIFIED.
+- VERIFIED.
+- BLOCKED.
+- DEFERRED.
+
+A task must not be marked VERIFIED simply because code exists.
+
+Verification requires appropriate evidence, such as:
+
+- Passing unit tests.
+- Passing integration tests.
+- Successful compilation.
+- Successful build.
+- Manual QA evidence.
+- License verification.
+- Human approval where necessary.
+
+Include:
+
+- Current milestone.
+- Last completed task.
+- Next recommended task.
+- Known bugs.
+- Technical debt.
+- Pending decisions.
+- External dependencies.
+- Human intervention requirements.
+- Last updated date.
+
+Consider a machine-readable task manifest with stable task IDs and a generated Markdown status view to prevent duplicated or inconsistent task tracking.
+
+Do not create multiple conflicting sources of truth.
+
+The repository must support a new agent reading the status and immediately resuming work.
+
+---
+
+## 24. MASTER_PLAN.md — complete end-to-end roadmap
+
+Create a detailed master plan covering the entire project lifecycle.
+
+### Phase 0 — Research and decisions
+
+- Consolidate research.
+- Validate the game concept.
+- Establish differentiation.
+- Review intellectual property risks.
+- Select technology.
+- Define product scope.
+
+### Phase 1 — Project foundation
+
+- Repository setup.
+- Unity setup.
+- Shared framework foundation.
+- Development workflow.
+- Testing infrastructure.
+- CI configuration.
+
+### Phase 2 — Playable vertical slice
+
+- Core gameplay.
+- Original initial levels.
+- Basic UI.
+- Input.
+- Animations.
+- Tutorial.
+- Save system.
+- Initial playtesting.
+
+### Phase 3 — Complete game
+
+- Full progression.
+- Level generation.
+- Solver.
+- Rewards.
+- Restoration system.
+- Economy.
+- Shop.
+- Inventory.
+- Daily challenges.
+- Achievements.
+- Audio.
+- Haptics.
+- Settings.
+- Accessibility.
+
+### Phase 4 — Production hardening
+
+- Performance.
+- Reliability.
+- Security.
+- Privacy.
+- Save migration.
+- Automated tests.
+- Real-device testing.
+- Intellectual property audit.
+
+### Phase 5 — Release preparation
+
+- Android builds.
+- iOS builds.
+- Signing.
+- Developer accounts.
+- Store listings.
+- Screenshots.
+- Privacy policy.
+- Compliance.
+- Internal testing.
+- Closed testing where required.
+
+### Phase 6 — Soft launch
+
+- Controlled release.
+- User feedback.
+- Retention measurement.
+- Gameplay analytics.
+- Bug fixing.
+- Difficulty tuning.
+
+### Phase 7 — Marketing validation
+
+- App store optimization.
+- Organic marketing.
+- Gameplay creatives.
+- Paid acquisition experiments.
+- Marketability testing.
+
+### Phase 8 — Future monetization
+
+- Advertising integration.
+- In-app purchase integration.
+- Consent management.
+- Purchase verification.
+- Economy adjustments.
+- Revenue measurement.
+
+These features remain deferred until explicitly approved.
+
+### Phase 9 — Commercial optimization
+
+- Retention improvements.
+- Monetization improvements.
+- LTV measurement.
+- CPI measurement.
+- ROAS.
+- Profitability.
+- Controlled scaling.
+
+### Phase 10 — Portfolio expansion
+
+- Shared framework extraction and refinement.
+- Second game.
+- Third game.
+- Cross-game learning.
+- Reusable content pipelines.
+- Repeatable publishing workflow.
+
+### Phase 11 — Studio scaling
+
+- Hiring.
+- Publishing partnerships.
+- Funding.
+- International expansion.
+- Portfolio management.
+- Operational efficiency.
+
+For every phase, include:
+
+- Tasks.
+- Deliverables.
+- Dependencies.
+- Estimated effort.
+- Estimated costs.
+- Responsible founder.
+- AI-agent responsibilities.
+- Human responsibilities.
+- Risks.
+- Acceptance criteria.
+- Go/no-go decisions.
+
+---
+
+## 25. Publishing plan
+
+Research current official Google Play and Apple App Store requirements.
+
+Provide step-by-step instructions covering:
+
+- Individual versus organization accounts.
+- Developer account registration.
+- Business verification.
+- Application identifiers.
+- Package names.
+- Bundle identifiers.
+- Signing.
+- Android App Bundles.
+- iOS builds.
+- TestFlight.
+- Internal testing.
+- Closed testing.
+- Production access.
+- Content ratings.
+- Data safety.
+- Privacy disclosures.
+- Age ratings.
+- Store screenshots.
+- Store descriptions.
+- Review submission.
+- Review rejection handling.
+- Staged rollouts.
+- Updates.
+- Rollback and incident mitigation.
+
+Recommend an initial platform and explain why.
+
+Android-first is our provisional preference, but validate it.
+
+Provide official links, current fees and dated requirements.
+
+Do not assume that the same requirements apply to every account type or jurisdiction.
+
+Do not publish anything automatically.
+
+---
+
+## 26. Business setup and founder responsibilities
+
+Create a practical business setup roadmap for two software developers.
+
+Research:
+
+- Founder agreements.
+- Equity ownership.
+- Intellectual property ownership.
+- Code ownership.
+- Asset ownership.
+- Expense allocation.
+- Revenue allocation.
+- Developer account ownership.
+- Banking.
+- Accounting.
+- Indian business structures.
+- Potential US entity considerations.
+- Tax and regulatory considerations.
+- International payment collection.
+- Bootstrapping.
+- Publishing partnerships.
+- Venture capital.
+
+Do not recommend unnecessary company formation or a US LLC solely because international users are targeted.
+
+Identify when professional legal, tax or immigration advice may be necessary.
+
+Create a proposed founder responsibility split.
+
+For example:
+
+Founder A:
+
+- Gameplay.
+- Level generation.
+- Game design.
+- Player experience.
+- Content.
+
+Founder B:
+
+- Shared framework.
+- Platform integration.
+- Automation.
+- Analytics.
+- Publishing.
+- Financial modeling.
+
+Both founders:
+
+- Product decisions.
+- Code reviews.
+- Playtesting.
+- Marketing.
+- Business decisions.
+
+Refine this division based on actual dependencies.
+
+---
+
+## 27. Post-development marketing plan
+
+Explain exactly what we do after building the game.
+
+Do not assume that publishing automatically produces downloads.
+
+Research:
+
+- App store optimization.
+- Keyword research.
+- App icons.
+- Store screenshots.
+- Promotional videos.
+- Gameplay capture.
+- Organic social media.
+- Short-form videos.
+- Community feedback.
+- Creator partnerships.
+- Google App campaigns.
+- Meta Ads.
+- TikTok advertising.
+- Mobile gaming advertising networks.
+- Paid user acquisition.
+- Advertising creative testing.
+
+Explain the distinction between:
+
+- Advertising our game to acquire users.
+- Showing advertisements inside our game to generate revenue.
+
+Our current decision to defer in-game advertisements does not prohibit future user acquisition experiments.
+
+Create:
+
+- Marketing creative briefs.
+- Gameplay video concepts.
+- Store listing hypotheses.
+- Initial testing budgets.
+- Target market recommendations.
+- Experiment design.
+- Measurement requirements.
+- Stop-loss rules.
+- Iteration criteria.
+
+Do not recommend scaling paid acquisition before sufficient product validation.
+
+Because the first version has no live monetization, treat initial acquisition spending as research expenditure, not demonstrated profitable user acquisition.
+
+---
+
+## 28. Soft-launch and validation strategy
+
+Create a practical validation plan.
+
+Include:
+
+- Founder playtesting.
+- External playtesting.
+- Closed testing.
+- Small user cohorts.
+- Organic acquisition.
+- Paid marketability tests.
+- Geographic segmentation.
+- Retention measurement.
+- Tutorial completion.
+- Level abandonment.
+- Difficulty analysis.
+- Player feedback.
+- Technical reliability.
+
+Research appropriate benchmarks for the selected game category.
+
+Clearly distinguish sourced benchmarks from proposed internal targets.
+
+Define criteria for:
+
+- Continuing development.
+- Improving onboarding.
+- Improving difficulty.
+- Changing progression.
+- Improving marketing creatives.
+- Revisiting the concept.
+- Introducing monetization.
+- Abandoning the game.
+- Scaling.
+
+Avoid treating small or immature cohorts as statistically conclusive.
+
+Create an actionable first 30-, 60- and 90-day post-launch plan.
+
+---
+
+## 29. Financial model and future monetization
+
+Although live monetization is deferred, preserve our commercial objective.
+
+Research and model future revenue through:
+
+- Rewarded advertisements.
+- Interstitial advertisements.
+- In-app purchases.
+- Optional cosmetic purchases.
+- Advertisement removal.
+- Other appropriate revenue sources.
+
+Explain:
+
+- CPI.
+- eCPM.
+- DAU.
+- MAU.
+- ARPDAU.
+- LTV.
+- ROAS.
+- Retention.
+- Ad impressions.
+- Purchase conversion.
+- Gross revenue.
+- Net revenue.
+- Contribution margin.
+- Break-even CPI.
+
+Create conservative, base and optimistic scenarios for:
+
+- 10,000 installs.
+- 100,000 installs.
+- 1 million installs.
+- 10 million installs.
+
+Include:
+
+- Organic installs.
+- Paid installs.
+- Acquisition costs.
+- Geographic differences.
+- Retention assumptions.
+- Active player days.
+- Ad impressions.
+- Advertising revenue.
+- In-app purchase revenue.
+- Platform fees where applicable.
+- Operating costs.
+- Development costs.
+- Profit or loss.
+- Cash-flow timing.
+
+Provide figures in USD and INR using a dated exchange-rate assumption.
+
+Do not confuse estimated app store purchase revenue with total game revenue.
+
+Do not invent private competitor revenue or profitability.
+
+Clearly identify that current-version live monetization revenue is zero.
+
+Provide a financial decision framework for when to introduce monetization and when to scale.
+
+---
+
+## 30. Studio expansion and the second game
+
+Our first game must help us build the foundation for future games.
+
+Create a guide explaining how to develop the second game using the shared framework.
+
+Include:
+
+- Creating a new game module.
+- Reusing UI.
+- Reusing settings.
+- Reusing save infrastructure.
+- Reusing analytics.
+- Reusing economy components.
+- Reusing platform abstractions.
+- Reusing build scripts.
+- Reusing testing infrastructure.
+- Reusing release workflows.
+- Reusing marketing capture tools.
+- Replacing game-specific mechanics.
+- Managing shared framework versions.
+
+Explain when to keep a single repository and when to extract the shared framework into a separate Unity package or repository.
+
+Do not prematurely create a complicated multi-repository architecture.
+
+Estimate how development effort could change for subsequent games, clearly identifying assumptions.
+
+Create a repeatable studio playbook:
+
+Discover → Select → Prototype → Validate → Develop → Test → Publish → Measure → Monetize → Scale → Repeat.
+
+---
+
+## 31. Research quality and evidence requirements
+
+Use current, credible sources.
+
+Prefer:
+
+- Official Unity documentation.
+- Official Google Play documentation.
+- Official Apple documentation.
+- Official SDK documentation.
+- Official license texts.
+- Relevant trademark and patent databases.
+- Credible mobile gaming industry reports.
+- AppMagic.
+- Sensor Tower.
+- AppsFlyer.
+- Adjust.
+- Public company reports.
+- Developer interviews.
+- Actual app store listings.
+- Public advertising libraries.
+- Reputable engineering sources.
+
+Include:
+
+- Source URLs.
+- Publication dates.
+- Access dates where relevant.
+- Evidence quality.
+- Known limitations.
+
+Do not fabricate:
+
+- Market statistics.
+- Revenue figures.
+- Download figures.
+- Licensing permissions.
+- Competitor profitability.
+- Test results.
+- Build results.
+- Asset provenance.
+- Legal conclusions.
+
+Where information is unavailable, state that it is unavailable.
+
+Use reasonable assumptions only when clearly labeled.
+
+Avoid excessively long generic industry explanations.
+
+Prioritize information that changes our product, engineering or business decisions.
+
+---
+
+## 32. Production readiness and verification
+
+Distinguish the following states:
+
+1. Research completed.
+2. Requirements documented.
+3. Architecture designed.
+4. Source code generated.
+5. Project successfully opened.
+6. Project successfully compiled.
+7. Automated tests passed.
+8. Android build succeeded.
+9. iOS build succeeded.
+10. Real-device testing completed.
+11. Intellectual property review completed.
+12. Store submission readiness verified.
+13. Store approval received.
+
+Do not confuse one state with another.
+
+The research environment may not have Unity, Android SDK, Xcode or physical devices.
+
+If these tools are unavailable:
+
+- Produce as much usable implementation as possible.
+- Provide reproducible setup and build instructions.
+- Include automated tests.
+- Mark unexecuted checks honestly.
+- Assign remaining work to Codex or the founders.
+- Document the exact verification steps.
+
+Never claim that a project is production-ready merely because source files were generated.
+
+Create `reports/DELIVERY_REPORT.md` containing:
+
+- Files delivered.
+- Implemented functionality.
+- Generated assets.
+- Tests executed.
+- Tests not executed.
+- Build results.
+- Known limitations.
+- Missing dependencies.
+- Unresolved licensing issues.
+- Remaining tasks.
+- Required human actions.
+- Recommended next step.
+
+---
+
+## 33. Final deliverables
+
+Provide the following:
+
+### Deliverable A — Executive decision summary
+
+A concise explanation of:
+
+- Selected game.
+- Why we selected it.
+- Unique selling proposition.
+- Selected technology.
+- Architecture.
+- Expected development effort.
+- Estimated costs.
+- Major risks.
+- Outstanding decisions.
+
+### Deliverable B — Downloadable ZIP repository
+
+A complete project repository containing the maximum usable source code, original assets, tests, scripts, configuration and documentation actually produced.
+
+### Deliverable C — Master Codex prompt
+
+A single reusable prompt that instructs Codex to inspect the repository, implement remaining work, verify functionality and maintain the project state.
+
+Include it inside `MASTER_PROMPT.md` and separately in the final response for convenience.
+
+### Deliverable D — Complete project memory
+
+A self-contained `PROJECT_CONTEXT.md` preserving all accessible relevant research and discussions.
+
+### Deliverable E — Master project plan
+
+A comprehensive `MASTER_PLAN.md` covering development through commercial scaling.
+
+### Deliverable F — Living project status
+
+A `STATUS.md` showing completed, incomplete, unverified, blocked and deferred work.
+
+### Deliverable G — Intellectual property compliance package
+
+All required licensing, provenance, trademark, privacy and store compliance documentation.
+
+### Deliverable H — Business and post-launch roadmap
+
+Detailed instructions for publishing, validating, marketing, monetizing and expanding the studio.
+
+### Deliverable I — Verification and delivery report
+
+An honest inventory of what has actually been created and verified.
+
+---
+
+## 34. Final execution instructions
+
+Do not stop after producing recommendations.
+
+Do not stop after designing an architecture.
+
+Do not stop after showing a folder tree.
+
+Do not produce only pseudocode when usable implementation can be created.
+
+Do not require us to manually assemble the repository from dozens of code snippets.
+
+Create the actual files and downloadable archive wherever supported.
+
+Make reasonable technical decisions independently, document their rationale and flag decisions requiring founder approval.
+
+Prioritize a complete, polished first game over an unnecessarily ambitious internal framework.
+
+Do not enable live advertisements or real-money purchases.
+
+Do not use unauthorized intellectual property.
+
+Do not claim unverified work is complete.
+
+The desired outcome is that we can:
+
+1. Download the ZIP.
+2. Extract it.
+3. Open the folder in Codex.
+4. Provide the master prompt.
+5. Continue development from the documented project state.
+6. Build and test a complete original game.
+7. Prepare it for commercial publication.
+8. Validate the business.
+9. Reuse the technology for our next game.
+
+Everything important must remain inside the repository.
+
+Treat this as the beginning of a real commercial gaming studio, not a tutorial, demonstration or disposable AI-generated project.

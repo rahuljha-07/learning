@@ -1,0 +1,2 @@
+# Asset license record
+The starter bundles original procedural UI, levels, synthesized audio cues and local study visuals. It includes no external artwork, recorded sound, font files or asset templates. Unity's built-in font, runtime and packages carry their own terms. Record the resolved dependency licenses, lockfile and notices after Unity import. Final reef artwork, human similarity review and source ownership clearance remain pending. [Source inventory](../../compliance/inventory.json) · [Dependency notices](THIRD_PARTY_NOTICES.md)

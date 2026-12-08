@@ -1,0 +1,13 @@
+{
+  "name": "Statue.Tests",
+  "references": [
+    "Statue.Core",
+    "Statue.WaterSort.Domain"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ]
+}

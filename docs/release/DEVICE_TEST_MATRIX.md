@@ -1,0 +1,2 @@
+# Device QA matrix
+Record exact model/OS/build/date/tester: low-end Android 2–4GB RAM, mid-range Android, modern high-end Android, small-screen iPhone, notched iPhone, tablet if supported. Test install/start, touch and safe areas, solve/undo/hint, background/kill/restart, offline, save recovery, audio/haptic toggles, reduced motion, daily/reef/shop, accessibility, 30-minute thermal/performance session. Record actual pass/fail and evidence. No physical device tests performed in this delivery.

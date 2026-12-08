@@ -1,0 +1,8254 @@
+{
+  "version": 1,
+  "seed": 20261207,
+  "levels": [
+    {
+      "capacity": 4,
+      "tubes": [
+        {
+          "colors": [
+            1,
+            1,
+            2,
+            2
+          ]
+        },
+        {
+          "colors": [
+            1,
+            1,
+            2,
+            2
+          ]
+        },
+        {
+          "colors": []
+        },
+        {
+          "colors": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 0,
+          "to": 2
+        },
+        {
+          "from": 1,
+          "to": 2
+        },
+        {
+          "from": 0,
+          "to": 1
+        }
+      ],
+      "minimum_pours": 3,
+      "id": "v1-0001"
+    },
+    {
+      "capacity": 4,
+      "tubes": [
+        {
+          "colors": [
+            1,
+            2,
+            2,
+            2
+          ]
+        },
+        {
+          "colors": [
+            2,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "colors": []
+        },
+        {
+          "colors": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 0,
+          "to": 2
+        },
+        {
+          "from": 1,
+          "to": 0
+        },
+        {
+          "from": 1,
+          "to": 2
+        }
+      ],
+      "minimum_pours": 3,
+      "id": "v1-0002"
+    },
+    {
+      "capacity": 4,
+      "tubes": [
+        {
+          "colors": [
+            1,
+            1,
+            2,
+            2
+          ]
+        },
+        {
+          "colors": [
+            2,
+            1,
+            1,
+            2
+          ]
+        },
+        {
+          "colors": []
+        },
+        {
+          "colors": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 0,
+          "to": 2
+        },
+        {
+          "from": 1,
+          "to": 2
+        },
+        {
+          "from": 1,
+          "to": 0
+        },
+        {
+          "from": 1,
+          "to": 2
+        }
+      ],
+      "minimum_pours": 4,
+      "id": "v1-0003"
+    },
+    {
+      "capacity": 4,
+      "tubes": [
+        {
+          "colors": [
+            1,
+            1,
+            2,
+            1
+          ]
+        },
+        {
+          "colors": [
+            1,
+            2,
+            2,
+            2
+          ]
+        },
+        {
+          "colors": []
+        },
+        {
+          "colors": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 1,
+          "to": 2
+        },
+        {
+          "from": 0,
+          "to": 1
+        },
+        {
+          "from": 0,
+          "to": 2
+        },
+        {
+          "from": 0,
+          "to": 1
+        }
+      ],
+      "minimum_pours": 4,
+      "id": "v1-0004"
+    },
+    {
+      "capacity": 4,
+      "tubes": [
+        {
+          "colors": [
+            2,
+            1,
+            2,
+            2
+          ]
+        },
+        {
+          "colors": [
+            1,
+            1,
+            2,
+            1
+          ]
+        },
+        {
+          "colors": []
+        },
+        {
+          "colors": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 0,
+          "to": 2
+        },
+        {
+          "from": 1,
+          "to": 0
+        },
+        {
+          "from": 1,
+          "to": 2
+        },
+        {
+          "from": 0,
+          "to": 1
+        },
+        {
+          "from": 0,
+          "to": 2
+        }
+      ],
+      "minimum_pours": 5,
+      "id": "v1-0005"
+    },
+    {
+      "capacity": 4,
+      "tubes": [
+        {
+          "colors": [
+            2,
+            1,
+            2,
+            2
+          ]
+        },
+        {
+          "colors": [
+            1,
+            2,
+            1,
+            1
+          ]
+        },
+        {
+          "colors": []
+        },
+        {
+          "colors": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 0,
+          "to": 2
+        },
+        {
+          "from": 1,
+          "to": 0
+        },
+        {
+          "from": 1,
+          "to": 2
+        },
+        {
+          "from": 0,
+          "to": 1
+        },
+        {
+          "from": 0,
+          "to": 2
+        }
+      ],
+      "minimum_pours": 5,
+      "id": "v1-0006"
+    },
+    {
+      "capacity": 4,
+      "tubes": [
+        {
+          "colors": [
+            2,
+            2,
+            1,
+            2
+          ]
+        },
+        {
+          "colors": [
+            1,
+            1,
+            2,
+            1
+          ]
+        },
+        {
+          "colors": []
+        },
+        {
+          "colors": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 0,
+          "to": 2
+        },
+        {
+          "from": 1,
+          "to": 0
+        },
+        {
+          "from": 1,
+          "to": 2
+        },
+        {
+          "from": 0,
+          "to": 1
+        },
+        {
+          "from": 0,
+          "to": 2
+        }
+      ],
+      "minimum_pours": 5,
+      "id": "v1-0007"
+    },
+    {
+      "capacity": 4,
+      "tubes": [
+        {
+          "colors": [
+            2,
+            1,
+            2,
+            1
+          ]
+        },
+        {
+          "colors": [
+            1,
+            2,
+            2,
+            1
+          ]
+        },
+        {
+          "colors": []
+        },
+        {
+          "colors": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 0,
+          "to": 2
+        },
+        {
+          "from": 1,
+          "to": 2
+        },
+        {
+          "from": 0,
+          "to": 1
+        },
+        {
+          "from": 0,
+          "to": 2
+        },
+        {
+          "from": 1,
+          "to": 0
+        },
+        {
+          "from": 1,
+          "to": 2
+        }
+      ],
+      "minimum_pours": 6,
+      "id": "v1-0008"
+    },
+    {
+      "capacity": 4,
+      "tubes": [
+        {
+          "colors": [
+            1,
+            2,
+            1,
+            2
+          ]
+        },
+        {
+          "colors": [
+            2,
+            1,
+            1,
+            2
+          ]
+        },
+        {
+          "colors": []
+        },
+        {
+          "colors": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 0,
+          "to": 2
+        },
+        {
+          "from": 1,
+          "to": 2
+        },
+        {
+          "from": 0,
+          "to": 1
+        },
+        {
+          "from": 0,
+          "to": 2
+        },
+        {
+          "from": 1,
+          "to": 0
+        },
+        {
+          "from": 1,
+          "to": 2
+        }
+      ],
+      "minimum_pours": 6,
+      "id": "v1-0009"
+    },
+    {
+      "capacity": 4,
+      "tubes": [
+        {
+          "colors": [
+            1,
+            2,
+            2,
+            1
+          ]
+        },
+        {
+          "colors": [
+            1,
+            2,
+            1,
+            2
+          ]
+        },
+        {
+          "colors": []
+        },
+        {
+          "colors": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 1,
+          "to": 2
+        },
+        {
+          "from": 0,
+          "to": 1
+        },
+        {
+          "from": 0,
+          "to": 2
+        },
+        {
+          "from": 1,
+          "to": 0
+        },
+        {
+          "from": 1,
+          "to": 2
+        },
+        {
+          "from": 0,
+          "to": 1
+        }
+      ],
+      "minimum_pours": 6,
+      "id": "v1-0010"
+    },
+    {
+      "capacity": 4,
+      "tubes": [
+        {
+          "colors": [
+            3,
+            2,
+            1,
+            1
+          ]
+        },
+        {
+          "colors": [
+            3,
+            1,
+            1,
+            2
+          ]
+        },
+        {
+          "colors": [
+            2,
+            2,
+            3,
+            3
+          ]
+        },
+        {
+          "colors": []
+        },
+        {
+          "colors": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 0,
+          "to": 3
+        },
+        {
+          "from": 1,
+          "to": 0
+        },
+        {
+          "from": 1,
+          "to": 3
+        },
+        {
+          "from": 2,
+          "to": 1
+        },
+        {
+          "from": 0,
+          "to": 2
+        },
+        {
+          "from": 0,
+          "to": 1
+        }
+      ],
+      "minimum_pours": 6,
+      "id": "v1-0011"
+    },
+    {
+      "capacity": 4,
+      "tubes": [
+        {
+          "colors": [
+            1,
+            3,
+            3,
+            2
+          ]
+        },
+        {
+          "colors": [
+            1,
+            2,
+            2,
+            2
+          ]
+        },
+        {
+          "colors": [
+            1,
+            1,
+            3,
+            3
+          ]
+        },
+        {
+          "colors": []
+        },
+        {
+          "colors": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 0,
+          "to": 3
+        },
+        {
+          "from": 0,
+          "to": 4
+        },
+        {
+          "from": 1,
+          "to": 3
+        },
+        {
+          "from": 0,
+          "to": 1
+        },
+        {
+          "from": 2,
+          "to": 4
+        },
+        {
+          "from": 1,
+          "to": 2
+        }
+      ],
+      "minimum_pours": 6,
+      "id": "v1-0012"
+    },
+    {
+      "capacity": 4,
+      "tubes": [
+        {
+          "colors": [
+            3,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "colors": [
+            2,
+            2,
+            1,
+            3
+          ]
+        },
+        {
+          "colors": [
+            2,
+            3,
+            3,
+            2
+          ]
+        },
+        {
+          "colors": []
+        },
+        {
+          "colors": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 0,
+          "to": 3
+        },
+        {
+          "from": 1,
+          "to": 0
+        },
+        {
+          "from": 1,
+          "to": 3
+        },
+        {
+          "from": 2,
+          "to": 1
+        },
+        {
+          "from": 2,
+          "to": 0
+        },
+        {
+          "from": 1,
+          "to": 2
+        }
+      ],
+      "minimum_pours": 6,
+      "id": "v1-0013"
+    },
+    {
+      "capacity": 4,
+      "tubes": [
+        {
+          "colors": [
+            2,
+            2,
+            3,
+            1
+          ]
+        },
+        {
+          "colors": [
+            1,
+            2,
+            2,
+            3
+          ]
+        },
+        {
+          "colors": [
+            3,
+            1,
+            1,
+            3
+          ]
+        },
+        {
+          "colors": []
+        },
+        {
+          "colors": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 0,
+          "to": 3
+        },
+        {
+          "from": 2,
+          "to": 0
+        },
+        {
+          "from": 2,
+          "to": 3
+        },
+        {
+          "from": 0,
+          "to": 2
+        },
+        {
+          "from": 1,
+          "to": 2
+        },
+        {
+          "from": 1,
+          "to": 0
+        },
+        {
+          "from": 1,
+          "to": 3
+        }
+      ],
+      "minimum_pours": 7,
+      "id": "v1-0014"
+    },
+    {
+      "capacity": 4,
+      "tubes": [
+        {
+          "colors": [
+            3,
+            2,
+            3,
+            3
+          ]
+        },
+        {
+          "colors": [
+            1,
+            2,
+            2,
+            2
+          ]
+        },
+        {
+          "colors": [
+            1,
+            1,
+            3,
+            1
+          ]
+        },
+        {
+          "colors": []
+        },
+        {
+          "colors": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 0,
+          "to": 3
+        },
+        {
+          "from": 0,
+          "to": 4
+        },
+        {
+          "from": 0,
+          "to": 3
+        },
+        {
+          "from": 1,
+          "to": 4
+        },
+        {
+          "from": 2,
+          "to": 1
+        },
+        {
+          "from": 2,
+          "to": 3
+        },
+        {
+          "from": 1,
+          "to": 2
+        }
+      ],
+      "minimum_pours": 7,
+      "id": "v1-0015"
+    },
+    {
+      "capacity": 4,
+      "tubes": [
+        {
+          "colors": [
+            2,
+            3,
+            3,
+            2
+          ]
+        },
+        {
+          "colors": [
+            2,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "colors": [
+            3,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "colors": []
+        },
+        {
+          "colors": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 1,
+          "to": 3
+        },
+        {
+          "from": 0,
+          "to": 1
+        },
+        {
+          "from": 2,
+          "to": 0
+        },
+        {
+          "from": 2,
+          "to": 1
+        },
+        {
+          "from": 2,
+          "to": 3
+        },
+        {
+          "from": 0,
+          "to": 2
+        },
+        {
+          "from": 0,
+          "to": 1
+        }
+      ],
+      "minimum_pours": 7,
+      "id": "v1-0016"
+    },
+    {
+      "capacity": 4,
+      "tubes": [
+        {
+          "colors": [
+            2,
+            2,
+            3,
+            3
+          ]
+        },
+        {
+          "colors": [
+            3,
+            1,
+            1,
+            2
+          ]
+        },
+        {
+          "colors": [
+            1,
+            2,
+            1,
+            3
+          ]
+        },
+        {
+          "colors": []
+        },
+        {
+          "colors": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 0,
+          "to": 3
+        },
+        {
+          "from": 1,
+          "to": 0
+        },
+        {
+          "from": 2,
+          "to": 3
+        },
+        {
+          "from": 2,
+          "to": 1
+        },
+        {
+          "from": 2,
+          "to": 0
+        },
+        {
+          "from": 1,
+          "to": 2
+        },
+        {
+          "from": 1,
+          "to": 3
+        }
+      ],
+      "minimum_pours": 7,
+      "id": "v1-0017"
+    },
+    {
+      "capacity": 4,
+      "tubes": [
+        {
+          "colors": [
+            2,
+            1,
+            1,
+            3
+          ]
+        },
+        {
+          "colors": [
+            2,
+            2,
+            3,
+            3
+          ]
+        },
+        {
+          "colors": [
+            2,
+            3,
+            1,
+            1
+          ]
+        },
+        {
+          "colors": []
+        },
+        {
+          "colors": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 0,
+          "to": 3
+        },
+        {
+          "from": 0,
+          "to": 4
+        },
+        {
+          "from": 1,
+          "to": 3
+        },
+        {
+          "from": 0,
+          "to": 1
+        },
+        {
+          "from": 2,
+          "to": 4
+        },
+        {
+          "from": 2,
+          "to": 3
+        },
+        {
+          "from": 1,
+          "to": 2
+        }
+      ],
+      "minimum_pours": 7,
+      "id": "v1-0018"
+    },
+    {
+      "capacity": 4,
+      "tubes": [
+        {
+          "colors": [
+            1,
+            1,
+            3,
+            2
+          ]
+        },
+        {
+          "colors": [
+            3,
+            2,
+            1,
+            3
+          ]
+        },
+        {
+          "colors": [
+            2,
+            2,
+            3,
+            1
+          ]
+        },
+        {
+          "colors": []
+        },
+        {
+          "colors": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 1,
+          "to": 3
+        },
+        {
+          "from": 2,
+          "to": 1
+        },
+        {
+          "from": 2,
+          "to": 3
+        },
+        {
+          "from": 0,
+          "to": 2
+        },
+        {
+          "from": 0,
+          "to": 3
+        },
+        {
+          "from": 1,
+          "to": 0
+        },
+        {
+          "from": 1,
+          "to": 2
+        },
+        {
+          "from": 1,
+          "to": 3
+        }
+      ],
+      "minimum_pours": 8,
+      "id": "v1-0019"
+    },
+    {
+      "capacity": 4,
+      "tubes": [
+        {
+          "colors": [
+            1,
+            3,
+            3,
+            2
+          ]
+        },
+        {
+          "colors": [
+            3,
+            2,
+            2,
+            1
+          ]
+        },
+        {
+          "colors": [
+            1,
+            3,
+            1,
+            2
+          ]
+        },
+        {
+          "colors": []
+        },
+        {
+          "colors": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 0,
+          "to": 3
+        },
+        {
+          "from": 2,
+          "to": 3
+        },
+        {
+          "from": 1,
+          "to": 2
+        },
+        {
+          "from": 1,
+          "to": 3
+        },
+        {
+          "from": 0,
+          "to": 1
+        },
+        {
+          "from": 2,
+          "to": 0
+        },
+        {
+          "from": 2,
+          "to": 1
+        },
+        {
+          "from": 0,
+          "to": 2
+        }
+      ],
+      "minimum_pours": 8,
+      "id": "v1-0020"
+    },
+    {
+      "capacity": 4,
+      "tubes": [
+        {
+          "colors": [
+            1,
+            2,
+            3,
+            2
+          ]
+        },
+        {
+          "colors": [
+            3,
+            2,
+            1,
+            1
+          ]
+        },
+        {
+          "colors": [
+            2,
+            3,
+            3,
+            1
+          ]
+        },
+        {
+          "colors": []
+        },
+        {
+          "colors": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 1,
+          "to": 3
+        },
+        {
+          "from": 0,
+          "to": 1
+        },
+        {
+          "from": 2,
+          "to": 3
+        },
+        {
+          "from": 0,
+          "to": 2
+        },
+        {
+          "from": 1,
+          "to": 0
+        },
+        {
+          "from": 2,
+          "to": 1
+        },
+        {
+          "from": 0,
+          "to": 2
+        },
+        {
+          "from": 0,
+          "to": 3
+        }
+      ],
+      "minimum_pours": 8,
+      "id": "v1-0021"
+    },
+    {
+      "capacity": 4,
+      "tubes": [
+        {
+          "colors": [
+            3,
+            1,
+            2,
+            1
+          ]
+        },
+        {
+          "colors": [
+            2,
+            3,
+            3,
+            3
+          ]
+        },
+        {
+          "colors": [
+            1,
+            2,
+            1,
+            2
+          ]
+        },
+        {
+          "colors": []
+        },
+        {
+          "colors": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 0,
+          "to": 3
+        },
+        {
+          "from": 2,
+          "to": 0
+        },
+        {
+          "from": 2,
+          "to": 3
+        },
+        {
+          "from": 0,
+          "to": 2
+        },
+        {
+          "from": 0,
+          "to": 3
+        },
+        {
+          "from": 1,
+          "to": 0
+        },
+        {
+          "from": 2,
+          "to": 1
+        },
+        {
+          "from": 2,
+          "to": 3
+        }
+      ],
+      "minimum_pours": 8,
+      "id": "v1-0022"
+    },
+    {
+      "capacity": 4,
+      "tubes": [
+        {
+          "colors": [
+            2,
+            1,
+            1,
+            3
+          ]
+        },
+        {
+          "colors": [
+            3,
+            2,
+            3,
+            3
+          ]
+        },
+        {
+          "colors": [
+            1,
+            2,
+            1,
+            2
+          ]
+        },
+        {
+          "colors": []
+        },
+        {
+          "colors": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 0,
+          "to": 3
+        },
+        {
+          "from": 1,
+          "to": 3
+        },
+        {
+          "from": 2,
+          "to": 1
+        },
+        {
+          "from": 2,
+          "to": 0
+        },
+        {
+          "from": 2,
+          "to": 1
+        },
+        {
+          "from": 0,
+          "to": 2
+        },
+        {
+          "from": 1,
+          "to": 0
+        },
+        {
+          "from": 1,
+          "to": 3
+        }
+      ],
+      "minimum_pours": 8,
+      "id": "v1-0023"
+    },
+    {
+      "capacity": 4,
+      "tubes": [
+        {
+          "colors": [
+            2,
+            1,
+            3,
+            3
+          ]
+        },
+        {
+          "colors": [
+            1,
+            2,
+            2,
+            1
+          ]
+        },
+        {
+          "colors": [
+            3,
+            2,
+            3,
+            1
+          ]
+        },
+        {
+          "colors": []
+        },
+        {
+          "colors": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 0,
+          "to": 3
+        },
+        {
+          "from": 1,
+          "to": 0
+        },
+        {
+          "from": 2,
+          "to": 0
+        },
+        {
+          "from": 2,
+          "to": 3
+        },
+        {
+          "from": 1,
+          "to": 2
+        },
+        {
+          "from": 0,
+          "to": 1
+        },
+        {
+          "from": 2,
+          "to": 0
+        },
+        {
+          "from": 2,
+          "to": 3
+        }
+      ],
+      "minimum_pours": 8,
+      "id": "v1-0024"
+    },
+    {
+      "capacity": 4,
+      "tubes": [
+        {
+          "colors": [
+            2,
+            3,
+            1,
+            3
+          ]
+        },
+        {
+          "colors": [
+            1,
+            2,
+            2,
+            1
+          ]
+        },
+        {
+          "colors": [
+            3,
+            3,
+            1,
+            2
+          ]
+        },
+        {
+          "colors": []
+        },
+        {
+          "colors": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 1,
+          "to": 3
+        },
+        {
+          "from": 2,
+          "to": 1
+        },
+        {
+          "from": 2,
+          "to": 3
+        },
+        {
+          "from": 0,
+          "to": 2
+        },
+        {
+          "from": 0,
+          "to": 3
+        },
+        {
+          "from": 0,
+          "to": 2
+        },
+        {
+          "from": 1,
+          "to": 0
+        },
+        {
+          "from": 1,
+          "to": 3
+        }
+      ],
+      "minimum_pours": 8,
+      "id": "v1-0025"
+    },
+    {
+      "capacity": 4,
+      "tubes": [
+        {
+          "colors": [
+            2,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "colors": [
+            3,
+            2,
+            3,
+            2
+          ]
+        },
+        {
+          "colors": [
+            1,
+            3,
+            2,
+            3
+          ]
+        },
+        {
+          "colors": []
+        },
+        {
+          "colors": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 0,
+          "to": 3
+        },
+        {
+          "from": 1,
+          "to": 0
+        },
+        {
+          "from": 2,
+          "to": 1
+        },
+        {
+          "from": 2,
+          "to": 0
+        },
+        {
+          "from": 1,
+          "to": 2
+        },
+        {
+          "from": 1,
+          "to": 0
+        },
+        {
+          "from": 2,
+          "to": 1
+        },
+        {
+          "from": 2,
+          "to": 3
+        }
+      ],
+      "minimum_pours": 8,
+      "id": "v1-0026"
+    },
+    {
+      "capacity": 4,
+      "tubes": [
+        {
+          "colors": [
+            1,
+            3,
+            2,
+            1
+          ]
+        },
+        {
+          "colors": [
+            2,
+            1,
+            3,
+            3
+          ]
+        },
+        {
+          "colors": [
+            1,
+            2,
+            2,
+            3
+          ]
+        },
+        {
+          "colors": []
+        },
+        {
+          "colors": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 1,
+          "to": 3
+        },
+        {
+          "from": 0,
+          "to": 1
+        },
+        {
+          "from": 2,
+          "to": 3
+        },
+        {
+          "from": 0,
+          "to": 2
+        },
+        {
+          "from": 0,
+          "to": 3
+        },
+        {
+          "from": 1,
+          "to": 0
+        },
+        {
+          "from": 2,
+          "to": 1
+        },
+        {
+          "from": 0,
+          "to": 2
+        }
+      ],
+      "minimum_pours": 8,
+      "id": "v1-0027"
+    },
+    {
+      "capacity": 4,
+      "tubes": [
+        {
+          "colors": [
+            3,
+            1,
+            2,
+            2
+          ]
+        },
+        {
+          "colors": [
+            1,
+            1,
+            3,
+            2
+          ]
+        },
+        {
+          "colors": [
+            3,
+            2,
+            3,
+            1
+          ]
+        },
+        {
+          "colors": []
+        },
+        {
+          "colors": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 0,
+          "to": 3
+        },
+        {
+          "from": 1,
+          "to": 3
+        },
+        {
+          "from": 2,
+          "to": 0
+        },
+        {
+          "from": 1,
+          "to": 2
+        },
+        {
+          "from": 0,
+          "to": 1
+        },
+        {
+          "from": 2,
+          "to": 0
+        },
+        {
+          "from": 2,
+          "to": 3
+        },
+        {
+          "from": 0,
+          "to": 2
+        }
+      ],
+      "minimum_pours": 8,
+      "id": "v1-0028"
+    },
+    {
+      "capacity": 4,
+      "tubes": [
+        {
+          "colors": [
+            2,
+            1,
+            3,
+            3
+          ]
+        },
+        {
+          "colors": [
+            2,
+            3,
+            1,
+            2
+          ]
+        },
+        {
+          "colors": [
+            2,
+            1,
+            1,
+            3
+          ]
+        },
+        {
+          "colors": []
+        },
+        {
+          "colors": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 0,
+          "to": 3
+        },
+        {
+          "from": 0,
+          "to": 4
+        },
+        {
+          "from": 1,
+          "to": 0
+        },
+        {
+          "from": 1,
+          "to": 4
+        },
+        {
+          "from": 1,
+          "to": 3
+        },
+        {
+          "from": 0,
+          "to": 1
+        },
+        {
+          "from": 2,
+          "to": 3
+        },
+        {
+          "from": 2,
+          "to": 4
+        },
+        {
+          "from": 1,
+          "to": 2
+        }
+      ],
+      "minimum_pours": 9,
+      "id": "v1-0029"
+    },
+    {
+      "capacity": 4,
+      "tubes": [
+        {
+          "colors": [
+            1,
+            3,
+            3,
+            2
+          ]
+        },
+        {
+          "colors": [
+            2,
+            1,
+            1,
+            3
+          ]
+        },
+        {
+          "colors": [
+            1,
+            2,
+            3,
+            2
+          ]
+        },
+        {
+          "colors": []
+        },
+        {
+          "colors": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 0,
+          "to": 3
+        },
+        {
+          "from": 0,
+          "to": 4
+        },
+        {
+          "from": 1,
+          "to": 4
+        },
+        {
+          "from": 0,
+          "to": 1
+        },
+        {
+          "from": 2,
+          "to": 3
+        },
+        {
+          "from": 2,
+          "to": 4
+        },
+        {
+          "from": 2,
+          "to": 3
+        },
+        {
+          "from": 1,
+          "to": 2
+        },
+        {
+          "from": 1,
+          "to": 3
+        }
+      ],
+      "minimum_pours": 9,
+      "id": "v1-0030"
+    },
+    {
+      "capacity": 4,
+      "tubes": [
+        {
+          "colors": [
+            3,
+            1,
+            1,
+            3
+          ]
+        },
+        {
+          "colors": [
+            2,
+            3,
+            2,
+            1
+          ]
+        },
+        {
+          "colors": [
+            2,
+            3,
+            1,
+            2
+          ]
+        },
+        {
+          "colors": []
+        },
+        {
+          "colors": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 1,
+          "to": 3
+        },
+        {
+          "from": 2,
+          "to": 1
+        },
+        {
+          "from": 2,
+          "to": 3
+        },
+        {
+          "from": 0,
+          "to": 2
+        },
+        {
+          "from": 0,
+          "to": 3
+        },
+        {
+          "from": 2,
+          "to": 0
+        },
+        {
+          "from": 1,
+          "to": 2
+        },
+        {
+          "from": 1,
+          "to": 0
+        },
+        {
+          "from": 1,
+          "to": 2
+        }
+      ],
+      "minimum_pours": 9,
+      "id": "v1-0031"
+    },
+    {
+      "capacity": 4,
+      "tubes": [
+        {
+          "colors": [
+            3,
+            1,
+            1,
+            3
+          ]
+        },
+        {
+          "colors": [
+            2,
+            1,
+            2,
+            2
+          ]
+        },
+        {
+          "colors": [
+            2,
+            3,
+            1,
+            3
+          ]
+        },
+        {
+          "colors": []
+        },
+        {
+          "colors": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 0,
+          "to": 3
+        },
+        {
+          "from": 0,
+          "to": 4
+        },
+        {
+          "from": 0,
+          "to": 3
+        },
+        {
+          "from": 2,
+          "to": 3
+        },
+        {
+          "from": 2,
+          "to": 4
+        },
+        {
+          "from": 2,
+          "to": 3
+        },
+        {
+          "from": 1,
+          "to": 2
+        },
+        {
+          "from": 1,
+          "to": 4
+        },
+        {
+          "from": 1,
+          "to": 2
+        }
+      ],
+      "minimum_pours": 9,
+      "id": "v1-0032"
+    },
+    {
+      "capacity": 4,
+      "tubes": [
+        {
+          "colors": [
+            2,
+            3,
+            3,
+            2
+          ]
+        },
+        {
+          "colors": [
+            1,
+            1,
+            3,
+            2
+          ]
+        },
+        {
+          "colors": [
+            1,
+            2,
+            3,
+            1
+          ]
+        },
+        {
+          "colors": []
+        },
+        {
+          "colors": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 0,
+          "to": 3
+        },
+        {
+          "from": 0,
+          "to": 4
+        },
+        {
+          "from": 0,
+          "to": 3
+        },
+        {
+          "from": 1,
+          "to": 3
+        },
+        {
+          "from": 1,
+          "to": 4
+        },
+        {
+          "from": 2,
+          "to": 1
+        },
+        {
+          "from": 2,
+          "to": 4
+        },
+        {
+          "from": 2,
+          "to": 3
+        },
+        {
+          "from": 1,
+          "to": 2
+        }
+      ],
+      "minimum_pours": 9,
+      "id": "v1-0033"
+    },
+    {
+      "capacity": 4,
+      "tubes": [
+        {
+          "colors": [
+            3,
+            1,
+            2,
+            1
+          ]
+        },
+        {
+          "colors": [
+            1,
+            3,
+            2,
+            2
+          ]
+        },
+        {
+          "colors": [
+            3,
+            2,
+            3,
+            1
+          ]
+        },
+        {
+          "colors": []
+        },
+        {
+          "colors": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 0,
+          "to": 3
+        },
+        {
+          "from": 0,
+          "to": 4
+        },
+        {
+          "from": 0,
+          "to": 3
+        },
+        {
+          "from": 1,
+          "to": 4
+        },
+        {
+          "from": 0,
+          "to": 1
+        },
+        {
+          "from": 2,
+          "to": 3
+        },
+        {
+          "from": 2,
+          "to": 1
+        },
+        {
+          "from": 2,
+          "to": 4
+        },
+        {
+          "from": 1,
+          "to": 2
+        },
+        {
+          "from": 1,
+          "to": 3
+        }
+      ],
+      "minimum_pours": 10,
+      "id": "v1-0034"
+    },
+    {
+      "capacity": 4,
+      "tubes": [
+        {
+          "colors": [
+            3,
+            2,
+            1,
+            3
+          ]
+        },
+        {
+          "colors": [
+            1,
+            2,
+            1,
+            3
+          ]
+        },
+        {
+          "colors": [
+            1,
+            2,
+            2,
+            3
+          ]
+        },
+        {
+          "colors": []
+        },
+        {
+          "colors": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 0,
+          "to": 3
+        },
+        {
+          "from": 1,
+          "to": 3
+        },
+        {
+          "from": 0,
+          "to": 1
+        },
+        {
+          "from": 0,
+          "to": 4
+        },
+        {
+          "from": 0,
+          "to": 3
+        },
+        {
+          "from": 2,
+          "to": 3
+        },
+        {
+          "from": 2,
+          "to": 4
+        },
+        {
+          "from": 1,
+          "to": 2
+        },
+        {
+          "from": 1,
+          "to": 4
+        },
+        {
+          "from": 1,
+          "to": 2
+        }
+      ],
+      "minimum_pours": 10,
+      "id": "v1-0035"
+    },
+    {
+      "capacity": 4,
+      "tubes": [
+        {
+          "colors": [
+            1,
+            3,
+            2,
+            1
+          ]
+        },
+        {
+          "colors": [
+            1,
+            2,
+            2,
+            3
+          ]
+        },
+        {
+          "colors": [
+            3,
+            2,
+            1,
+            3
+          ]
+        },
+        {
+          "colors": []
+        },
+        {
+          "colors": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 0,
+          "to": 3
+        },
+        {
+          "from": 0,
+          "to": 4
+        },
+        {
+          "from": 1,
+          "to": 0
+        },
+        {
+          "from": 1,
+          "to": 4
+        },
+        {
+          "from": 1,
+          "to": 3
+        },
+        {
+          "from": 2,
+          "to": 0
+        },
+        {
+          "from": 2,
+          "to": 3
+        },
+        {
+          "from": 2,
+          "to": 4
+        },
+        {
+          "from": 0,
+          "to": 2
+        },
+        {
+          "from": 0,
+          "to": 3
+        }
+      ],
+      "minimum_pours": 10,
+      "id": "v1-0036"
+    },
+    {
+      "capacity": 4,
+      "tubes": [
+        {
+          "colors": [
+            2,
+            3,
+            1,
+            3
+          ]
+        },
+        {
+          "colors": [
+            2,
+            1,
+            1,
+            3
+          ]
+        },
+        {
+          "colors": [
+            2,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "colors": []
+        },
+        {
+          "colors": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 0,
+          "to": 3
+        },
+        {
+          "from": 0,
+          "to": 4
+        },
+        {
+          "from": 0,
+          "to": 3
+        },
+        {
+          "from": 1,
+          "to": 3
+        },
+        {
+          "from": 1,
+          "to": 4
+        },
+        {
+          "from": 0,
+          "to": 1
+        },
+        {
+          "from": 2,
+          "to": 3
+        },
+        {
+          "from": 2,
+          "to": 1
+        },
+        {
+          "from": 2,
+          "to": 4
+        },
+        {
+          "from": 1,
+          "to": 2
+        }
+      ],
+      "minimum_pours": 10,
+      "id": "v1-0037"
+    },
+    {
+      "capacity": 4,
+      "tubes": [
+        {
+          "colors": [
+            1,
+            3,
+            1,
+            3
+          ]
+        },
+        {
+          "colors": [
+            2,
+            1,
+            3,
+            2
+          ]
+        },
+        {
+          "colors": [
+            2,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "colors": []
+        },
+        {
+          "colors": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 0,
+          "to": 3
+        },
+        {
+          "from": 2,
+          "to": 3
+        },
+        {
+          "from": 1,
+          "to": 2
+        },
+        {
+          "from": 1,
+          "to": 3
+        },
+        {
+          "from": 0,
+          "to": 1
+        },
+        {
+          "from": 0,
+          "to": 3
+        },
+        {
+          "from": 1,
+          "to": 0
+        },
+        {
+          "from": 2,
+          "to": 1
+        },
+        {
+          "from": 2,
+          "to": 0
+        },
+        {
+          "from": 1,
+          "to": 2
+        }
+      ],
+      "minimum_pours": 10,
+      "id": "v1-0038"
+    },
+    {
+      "capacity": 4,
+      "tubes": [
+        {
+          "colors": [
+            3,
+            1,
+            2,
+            1
+          ]
+        },
+        {
+          "colors": [
+            2,
+            1,
+            3,
+            2
+          ]
+        },
+        {
+          "colors": [
+            2,
+            1,
+            3,
+            3
+          ]
+        },
+        {
+          "colors": []
+        },
+        {
+          "colors": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 0,
+          "to": 3
+        },
+        {
+          "from": 0,
+          "to": 4
+        },
+        {
+          "from": 0,
+          "to": 3
+        },
+        {
+          "from": 1,
+          "to": 4
+        },
+        {
+          "from": 1,
+          "to": 0
+        },
+        {
+          "from": 1,
+          "to": 3
+        },
+        {
+          "from": 1,
+          "to": 4
+        },
+        {
+          "from": 2,
+          "to": 0
+        },
+        {
+          "from": 2,
+          "to": 3
+        },
+        {
+          "from": 2,
+          "to": 4
+        }
+      ],
+      "minimum_pours": 10,
+      "id": "v1-0039"
+    },
+    {
+      "capacity": 4,
+      "tubes": [
+        {
+          "colors": [
+            2,
+            3,
+            3,
+            1
+          ]
+        },
+        {
+          "colors": [
+            1,
+            2,
+            1,
+            3
+          ]
+        },
+        {
+          "colors": [
+            2,
+            3,
+            1,
+            2
+          ]
+        },
+        {
+          "colors": []
+        },
+        {
+          "colors": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 0,
+          "to": 3
+        },
+        {
+          "from": 0,
+          "to": 4
+        },
+        {
+          "from": 1,
+          "to": 4
+        },
+        {
+          "from": 1,
+          "to": 3
+        },
+        {
+          "from": 0,
+          "to": 1
+        },
+        {
+          "from": 2,
+          "to": 1
+        },
+        {
+          "from": 2,
+          "to": 3
+        },
+        {
+          "from": 2,
+          "to": 4
+        },
+        {
+          "from": 1,
+          "to": 2
+        },
+        {
+          "from": 1,
+          "to": 3
+        }
+      ],
+      "minimum_pours": 10,
+      "id": "v1-0040"
+    },
+    {
+      "capacity": 4,
+      "tubes": [
+        {
+          "colors": [
+            1,
+            3,
+            4,
+            1
+          ]
+        },
+        {
+          "colors": [
+            4,
+            4,
+            4,
+            3
+          ]
+        },
+        {
+          "colors": [
+            3,
+            1,
+            3,
+            1
+          ]
+        },
+        {
+          "colors": [
+            2,
+            2,
+            2,
+            2
+          ]
+        },
+        {
+          "colors": []
+        },
+        {
+          "colors": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 0,
+          "to": 4
+        },
+        {
+          "from": 2,
+          "to": 4
+        },
+        {
+          "from": 1,
+          "to": 2
+        },
+        {
+          "from": 0,
+          "to": 1
+        },
+        {
+          "from": 2,
+          "to": 0
+        },
+        {
+          "from": 2,
+          "to": 4
+        },
+        {
+          "from": 0,
+          "to": 2
+        },
+        {
+          "from": 0,
+          "to": 4
+        }
+      ],
+      "minimum_pours": 8,
+      "id": "v1-0041"
+    },
+    {
+      "capacity": 4,
+      "tubes": [
+        {
+          "colors": [
+            4,
+            4,
+            2,
+            4
+          ]
+        },
+        {
+          "colors": [
+            1,
+            1,
+            3,
+            2
+          ]
+        },
+        {
+          "colors": [
+            4,
+            1,
+            1,
+            3
+          ]
+        },
+        {
+          "colors": [
+            2,
+            2,
+            3,
+            3
+          ]
+        },
+        {
+          "colors": []
+        },
+        {
+          "colors": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 2,
+          "to": 4
+        },
+        {
+          "from": 3,
+          "to": 4
+        },
+        {
+          "from": 1,
+          "to": 3
+        },
+        {
+          "from": 1,
+          "to": 4
+        },
+        {
+          "from": 2,
+          "to": 1
+        },
+        {
+          "from": 0,
+          "to": 2
+        },
+        {
+          "from": 0,
+          "to": 3
+        },
+        {
+          "from": 0,
+          "to": 2
+        }
+      ],
+      "minimum_pours": 8,
+      "id": "v1-0042"
+    },
+    {
+      "capacity": 4,
+      "tubes": [
+        {
+          "colors": [
+            3,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "colors": [
+            4,
+            2,
+            2,
+            2
+          ]
+        },
+        {
+          "colors": [
+            3,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "colors": [
+            3,
+            4,
+            4,
+            2
+          ]
+        },
+        {
+          "colors": []
+        },
+        {
+          "colors": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 0,
+          "to": 4
+        },
+        {
+          "from": 1,
+          "to": 5
+        },
+        {
+          "from": 2,
+          "to": 1
+        },
+        {
+          "from": 0,
+          "to": 2
+        },
+        {
+          "from": 3,
+          "to": 5
+        },
+        {
+          "from": 3,
+          "to": 1
+        },
+        {
+          "from": 2,
+          "to": 3
+        },
+        {
+          "from": 2,
+          "to": 4
+        },
+        {
+          "from": 2,
+          "to": 3
+        }
+      ],
+      "minimum_pours": 9,
+      "id": "v1-0043"
+    },
+    {
+      "capacity": 4,
+      "tubes": [
+        {
+          "colors": [
+            4,
+            3,
+            1,
+            1
+          ]
+        },
+        {
+          "colors": [
+            1,
+            4,
+            4,
+            2
+          ]
+        },
+        {
+          "colors": [
+            2,
+            2,
+            1,
+            4
+          ]
+        },
+        {
+          "colors": [
+            3,
+            3,
+            2,
+            3
+          ]
+        },
+        {
+          "colors": []
+        },
+        {
+          "colors": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 0,
+          "to": 4
+        },
+        {
+          "from": 3,
+          "to": 0
+        },
+        {
+          "from": 1,
+          "to": 3
+        },
+        {
+          "from": 2,
+          "to": 1
+        },
+        {
+          "from": 2,
+          "to": 4
+        },
+        {
+          "from": 3,
+          "to": 2
+        },
+        {
+          "from": 0,
+          "to": 3
+        },
+        {
+          "from": 1,
+          "to": 0
+        },
+        {
+          "from": 1,
+          "to": 4
+        }
+      ],
+      "minimum_pours": 9,
+      "id": "v1-0044"
+    },
+    {
+      "capacity": 4,
+      "tubes": [
+        {
+          "colors": [
+            3,
+            2,
+            3,
+            3
+          ]
+        },
+        {
+          "colors": [
+            2,
+            2,
+            1,
+            1
+          ]
+        },
+        {
+          "colors": [
+            4,
+            2,
+            4,
+            3
+          ]
+        },
+        {
+          "colors": [
+            1,
+            4,
+            4,
+            1
+          ]
+        },
+        {
+          "colors": []
+        },
+        {
+          "colors": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 0,
+          "to": 4
+        },
+        {
+          "from": 1,
+          "to": 5
+        },
+        {
+          "from": 0,
+          "to": 1
+        },
+        {
+          "from": 0,
+          "to": 4
+        },
+        {
+          "from": 2,
+          "to": 4
+        },
+        {
+          "from": 3,
+          "to": 5
+        },
+        {
+          "from": 2,
+          "to": 3
+        },
+        {
+          "from": 2,
+          "to": 1
+        },
+        {
+          "from": 3,
+          "to": 2
+        },
+        {
+          "from": 3,
+          "to": 5
+        }
+      ],
+      "minimum_pours": 10,
+      "id": "v1-0045"
+    },
+    {
+      "capacity": 4,
+      "tubes": [
+        {
+          "colors": [
+            4,
+            1,
+            3,
+            1
+          ]
+        },
+        {
+          "colors": [
+            4,
+            1,
+            1,
+            4
+          ]
+        },
+        {
+          "colors": [
+            3,
+            3,
+            2,
+            2
+          ]
+        },
+        {
+          "colors": [
+            3,
+            2,
+            2,
+            4
+          ]
+        },
+        {
+          "colors": []
+        },
+        {
+          "colors": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 0,
+          "to": 4
+        },
+        {
+          "from": 2,
+          "to": 5
+        },
+        {
+          "from": 0,
+          "to": 2
+        },
+        {
+          "from": 0,
+          "to": 4
+        },
+        {
+          "from": 1,
+          "to": 0
+        },
+        {
+          "from": 1,
+          "to": 4
+        },
+        {
+          "from": 0,
+          "to": 1
+        },
+        {
+          "from": 3,
+          "to": 1
+        },
+        {
+          "from": 3,
+          "to": 5
+        },
+        {
+          "from": 2,
+          "to": 3
+        }
+      ],
+      "minimum_pours": 10,
+      "id": "v1-0046"
+    },
+    {
+      "capacity": 4,
+      "tubes": [
+        {
+          "colors": [
+            1,
+            4,
+            3,
+            3
+          ]
+        },
+        {
+          "colors": [
+            4,
+            2,
+            4,
+            2
+          ]
+        },
+        {
+          "colors": [
+            2,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "colors": [
+            1,
+            3,
+            1,
+            1
+          ]
+        },
+        {
+          "colors": []
+        },
+        {
+          "colors": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 0,
+          "to": 4
+        },
+        {
+          "from": 2,
+          "to": 0
+        },
+        {
+          "from": 2,
+          "to": 4
+        },
+        {
+          "from": 1,
+          "to": 2
+        },
+        {
+          "from": 1,
+          "to": 0
+        },
+        {
+          "from": 1,
+          "to": 2
+        },
+        {
+          "from": 0,
+          "to": 1
+        },
+        {
+          "from": 3,
+          "to": 0
+        },
+        {
+          "from": 3,
+          "to": 4
+        },
+        {
+          "from": 0,
+          "to": 3
+        }
+      ],
+      "minimum_pours": 10,
+      "id": "v1-0047"
+    },
+    {
+      "capacity": 4,
+      "tubes": [
+        {
+          "colors": [
+            4,
+            1,
+            3,
+            1
+          ]
+        },
+        {
+          "colors": [
+            1,
+            2,
+            4,
+            3
+          ]
+        },
+        {
+          "colors": [
+            4,
+            1,
+            3,
+            3
+          ]
+        },
+        {
+          "colors": [
+            2,
+            2,
+            2,
+            4
+          ]
+        },
+        {
+          "colors": []
+        },
+        {
+          "colors": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 1,
+          "to": 4
+        },
+        {
+          "from": 2,
+          "to": 4
+        },
+        {
+          "from": 0,
+          "to": 2
+        },
+        {
+          "from": 0,
+          "to": 4
+        },
+        {
+          "from": 0,
+          "to": 2
+        },
+        {
+          "from": 1,
+          "to": 0
+        },
+        {
+          "from": 3,
+          "to": 0
+        },
+        {
+          "from": 1,
+          "to": 3
+        },
+        {
+          "from": 2,
+          "to": 1
+        },
+        {
+          "from": 0,
+          "to": 2
+        }
+      ],
+      "minimum_pours": 10,
+      "id": "v1-0048"
+    },
+    {
+      "capacity": 4,
+      "tubes": [
+        {
+          "colors": [
+            1,
+            3,
+            3,
+            3
+          ]
+        },
+        {
+          "colors": [
+            2,
+            1,
+            2,
+            1
+          ]
+        },
+        {
+          "colors": [
+            4,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "colors": [
+            2,
+            4,
+            4,
+            2
+          ]
+        },
+        {
+          "colors": []
+        },
+        {
+          "colors": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 0,
+          "to": 4
+        },
+        {
+          "from": 1,
+          "to": 0
+        },
+        {
+          "from": 3,
+          "to": 1
+        },
+        {
+          "from": 2,
+          "to": 3
+        },
+        {
+          "from": 2,
+          "to": 4
+        },
+        {
+          "from": 2,
+          "to": 0
+        },
+        {
+          "from": 3,
+          "to": 2
+        },
+        {
+          "from": 1,
+          "to": 3
+        },
+        {
+          "from": 1,
+          "to": 0
+        },
+        {
+          "from": 1,
+          "to": 3
+        }
+      ],
+      "minimum_pours": 10,
+      "id": "v1-0049"
+    },
+    {
+      "capacity": 4,
+      "tubes": [
+        {
+          "colors": [
+            2,
+            1,
+            2,
+            4
+          ]
+        },
+        {
+          "colors": [
+            1,
+            1,
+            4,
+            4
+          ]
+        },
+        {
+          "colors": [
+            3,
+            3,
+            2,
+            2
+          ]
+        },
+        {
+          "colors": [
+            3,
+            4,
+            3,
+            1
+          ]
+        },
+        {
+          "colors": []
+        },
+        {
+          "colors": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 0,
+          "to": 4
+        },
+        {
+          "from": 0,
+          "to": 5
+        },
+        {
+          "from": 1,
+          "to": 4
+        },
+        {
+          "from": 0,
+          "to": 1
+        },
+        {
+          "from": 0,
+          "to": 5
+        },
+        {
+          "from": 2,
+          "to": 5
+        },
+        {
+          "from": 3,
+          "to": 1
+        },
+        {
+          "from": 3,
+          "to": 2
+        },
+        {
+          "from": 3,
+          "to": 4
+        },
+        {
+          "from": 2,
+          "to": 3
+        }
+      ],
+      "minimum_pours": 10,
+      "id": "v1-0050"
+    },
+    {
+      "capacity": 4,
+      "tubes": [
+        {
+          "colors": [
+            2,
+            2,
+            1,
+            1
+          ]
+        },
+        {
+          "colors": [
+            1,
+            4,
+            3,
+            3
+          ]
+        },
+        {
+          "colors": [
+            3,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "colors": [
+            2,
+            1,
+            4,
+            4
+          ]
+        },
+        {
+          "colors": []
+        },
+        {
+          "colors": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 1,
+          "to": 4
+        },
+        {
+          "from": 1,
+          "to": 5
+        },
+        {
+          "from": 0,
+          "to": 1
+        },
+        {
+          "from": 2,
+          "to": 5
+        },
+        {
+          "from": 2,
+          "to": 4
+        },
+        {
+          "from": 0,
+          "to": 2
+        },
+        {
+          "from": 3,
+          "to": 5
+        },
+        {
+          "from": 3,
+          "to": 1
+        },
+        {
+          "from": 2,
+          "to": 3
+        },
+        {
+          "from": 2,
+          "to": 4
+        }
+      ],
+      "minimum_pours": 10,
+      "id": "v1-0051"
+    },
+    {
+      "capacity": 4,
+      "tubes": [
+        {
+          "colors": [
+            2,
+            3,
+            1,
+            1
+          ]
+        },
+        {
+          "colors": [
+            1,
+            4,
+            3,
+            4
+          ]
+        },
+        {
+          "colors": [
+            2,
+            1,
+            4,
+            4
+          ]
+        },
+        {
+          "colors": [
+            2,
+            2,
+            3,
+            3
+          ]
+        },
+        {
+          "colors": []
+        },
+        {
+          "colors": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 1,
+          "to": 4
+        },
+        {
+          "from": 1,
+          "to": 5
+        },
+        {
+          "from": 1,
+          "to": 4
+        },
+        {
+          "from": 0,
+          "to": 1
+        },
+        {
+          "from": 0,
+          "to": 5
+        },
+        {
+          "from": 2,
+          "to": 4
+        },
+        {
+          "from": 2,
+          "to": 1
+        },
+        {
+          "from": 0,
+          "to": 2
+        },
+        {
+          "from": 3,
+          "to": 5
+        },
+        {
+          "from": 2,
+          "to": 3
+        }
+      ],
+      "minimum_pours": 10,
+      "id": "v1-0052"
+    },
+    {
+      "capacity": 4,
+      "tubes": [
+        {
+          "colors": [
+            2,
+            4,
+            3,
+            3
+          ]
+        },
+        {
+          "colors": [
+            1,
+            3,
+            1,
+            1
+          ]
+        },
+        {
+          "colors": [
+            1,
+            3,
+            4,
+            2
+          ]
+        },
+        {
+          "colors": [
+            4,
+            4,
+            2,
+            2
+          ]
+        },
+        {
+          "colors": []
+        },
+        {
+          "colors": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 0,
+          "to": 4
+        },
+        {
+          "from": 0,
+          "to": 5
+        },
+        {
+          "from": 2,
+          "to": 0
+        },
+        {
+          "from": 2,
+          "to": 5
+        },
+        {
+          "from": 2,
+          "to": 4
+        },
+        {
+          "from": 1,
+          "to": 2
+        },
+        {
+          "from": 1,
+          "to": 4
+        },
+        {
+          "from": 1,
+          "to": 2
+        },
+        {
+          "from": 3,
+          "to": 0
+        },
+        {
+          "from": 3,
+          "to": 5
+        }
+      ],
+      "minimum_pours": 10,
+      "id": "v1-0053"
+    },
+    {
+      "capacity": 4,
+      "tubes": [
+        {
+          "colors": [
+            4,
+            3,
+            3,
+            2
+          ]
+        },
+        {
+          "colors": [
+            4,
+            4,
+            1,
+            4
+          ]
+        },
+        {
+          "colors": [
+            3,
+            1,
+            1,
+            2
+          ]
+        },
+        {
+          "colors": [
+            1,
+            2,
+            3,
+            2
+          ]
+        },
+        {
+          "colors": []
+        },
+        {
+          "colors": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 0,
+          "to": 4
+        },
+        {
+          "from": 2,
+          "to": 4
+        },
+        {
+          "from": 3,
+          "to": 4
+        },
+        {
+          "from": 3,
+          "to": 0
+        },
+        {
+          "from": 3,
+          "to": 4
+        },
+        {
+          "from": 2,
+          "to": 3
+        },
+        {
+          "from": 0,
+          "to": 2
+        },
+        {
+          "from": 1,
+          "to": 0
+        },
+        {
+          "from": 1,
+          "to": 3
+        },
+        {
+          "from": 0,
+          "to": 1
+        }
+      ],
+      "minimum_pours": 10,
+      "id": "v1-0054"
+    },
+    {
+      "capacity": 4,
+      "tubes": [
+        {
+          "colors": [
+            4,
+            2,
+            4,
+            1
+          ]
+        },
+        {
+          "colors": [
+            4,
+            3,
+            3,
+            3
+          ]
+        },
+        {
+          "colors": [
+            2,
+            1,
+            1,
+            3
+          ]
+        },
+        {
+          "colors": [
+            2,
+            1,
+            4,
+            2
+          ]
+        },
+        {
+          "colors": []
+        },
+        {
+          "colors": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 0,
+          "to": 4
+        },
+        {
+          "from": 1,
+          "to": 5
+        },
+        {
+          "from": 0,
+          "to": 1
+        },
+        {
+          "from": 2,
+          "to": 5
+        },
+        {
+          "from": 2,
+          "to": 4
+        },
+        {
+          "from": 0,
+          "to": 2
+        },
+        {
+          "from": 0,
+          "to": 1
+        },
+        {
+          "from": 3,
+          "to": 2
+        },
+        {
+          "from": 3,
+          "to": 1
+        },
+        {
+          "from": 3,
+          "to": 4
+        },
+        {
+          "from": 2,
+          "to": 3
+        }
+      ],
+      "minimum_pours": 11,
+      "id": "v1-0055"
+    },
+    {
+      "capacity": 4,
+      "tubes": [
+        {
+          "colors": [
+            3,
+            2,
+            3,
+            1
+          ]
+        },
+        {
+          "colors": [
+            2,
+            1,
+            4,
+            4
+          ]
+        },
+        {
+          "colors": [
+            2,
+            3,
+            1,
+            1
+          ]
+        },
+        {
+          "colors": [
+            3,
+            2,
+            4,
+            4
+          ]
+        },
+        {
+          "colors": []
+        },
+        {
+          "colors": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 0,
+          "to": 4
+        },
+        {
+          "from": 1,
+          "to": 5
+        },
+        {
+          "from": 1,
+          "to": 4
+        },
+        {
+          "from": 2,
+          "to": 4
+        },
+        {
+          "from": 0,
+          "to": 2
+        },
+        {
+          "from": 0,
+          "to": 1
+        },
+        {
+          "from": 0,
+          "to": 2
+        },
+        {
+          "from": 3,
+          "to": 5
+        },
+        {
+          "from": 3,
+          "to": 1
+        },
+        {
+          "from": 2,
+          "to": 3
+        },
+        {
+          "from": 1,
+          "to": 2
+        }
+      ],
+      "minimum_pours": 11,
+      "id": "v1-0056"
+    },
+    {
+      "capacity": 4,
+      "tubes": [
+        {
+          "colors": [
+            4,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "colors": [
+            1,
+            3,
+            2,
+            3
+          ]
+        },
+        {
+          "colors": [
+            2,
+            3,
+            4,
+            2
+          ]
+        },
+        {
+          "colors": [
+            3,
+            4,
+            2,
+            4
+          ]
+        },
+        {
+          "colors": []
+        },
+        {
+          "colors": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 2,
+          "to": 4
+        },
+        {
+          "from": 3,
+          "to": 2
+        },
+        {
+          "from": 3,
+          "to": 4
+        },
+        {
+          "from": 2,
+          "to": 3
+        },
+        {
+          "from": 1,
+          "to": 2
+        },
+        {
+          "from": 1,
+          "to": 4
+        },
+        {
+          "from": 1,
+          "to": 2
+        },
+        {
+          "from": 0,
+          "to": 1
+        },
+        {
+          "from": 3,
+          "to": 0
+        },
+        {
+          "from": 2,
+          "to": 3
+        },
+        {
+          "from": 2,
+          "to": 4
+        }
+      ],
+      "minimum_pours": 11,
+      "id": "v1-0057"
+    },
+    {
+      "capacity": 4,
+      "tubes": [
+        {
+          "colors": [
+            4,
+            4,
+            3,
+            1
+          ]
+        },
+        {
+          "colors": [
+            2,
+            2,
+            4,
+            3
+          ]
+        },
+        {
+          "colors": [
+            1,
+            3,
+            3,
+            2
+          ]
+        },
+        {
+          "colors": [
+            2,
+            1,
+            4,
+            1
+          ]
+        },
+        {
+          "colors": []
+        },
+        {
+          "colors": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 0,
+          "to": 4
+        },
+        {
+          "from": 0,
+          "to": 5
+        },
+        {
+          "from": 1,
+          "to": 5
+        },
+        {
+          "from": 1,
+          "to": 0
+        },
+        {
+          "from": 2,
+          "to": 1
+        },
+        {
+          "from": 2,
+          "to": 5
+        },
+        {
+          "from": 2,
+          "to": 4
+        },
+        {
+          "from": 3,
+          "to": 4
+        },
+        {
+          "from": 3,
+          "to": 0
+        },
+        {
+          "from": 3,
+          "to": 4
+        },
+        {
+          "from": 1,
+          "to": 3
+        }
+      ],
+      "minimum_pours": 11,
+      "id": "v1-0058"
+    },
+    {
+      "capacity": 4,
+      "tubes": [
+        {
+          "colors": [
+            2,
+            4,
+            4,
+            2
+          ]
+        },
+        {
+          "colors": [
+            3,
+            2,
+            1,
+            3
+          ]
+        },
+        {
+          "colors": [
+            4,
+            3,
+            1,
+            1
+          ]
+        },
+        {
+          "colors": [
+            1,
+            3,
+            2,
+            4
+          ]
+        },
+        {
+          "colors": []
+        },
+        {
+          "colors": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 2,
+          "to": 4
+        },
+        {
+          "from": 1,
+          "to": 2
+        },
+        {
+          "from": 1,
+          "to": 4
+        },
+        {
+          "from": 0,
+          "to": 1
+        },
+        {
+          "from": 3,
+          "to": 0
+        },
+        {
+          "from": 3,
+          "to": 1
+        },
+        {
+          "from": 2,
+          "to": 3
+        },
+        {
+          "from": 0,
+          "to": 2
+        },
+        {
+          "from": 1,
+          "to": 0
+        },
+        {
+          "from": 3,
+          "to": 1
+        },
+        {
+          "from": 3,
+          "to": 4
+        }
+      ],
+      "minimum_pours": 11,
+      "id": "v1-0059"
+    },
+    {
+      "capacity": 4,
+      "tubes": [
+        {
+          "colors": [
+            2,
+            3,
+            2,
+            3
+          ]
+        },
+        {
+          "colors": [
+            4,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "colors": [
+            3,
+            2,
+            4,
+            4
+          ]
+        },
+        {
+          "colors": [
+            1,
+            4,
+            2,
+            3
+          ]
+        },
+        {
+          "colors": []
+        },
+        {
+          "colors": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 0,
+          "to": 4
+        },
+        {
+          "from": 1,
+          "to": 5
+        },
+        {
+          "from": 2,
+          "to": 1
+        },
+        {
+          "from": 0,
+          "to": 2
+        },
+        {
+          "from": 0,
+          "to": 4
+        },
+        {
+          "from": 2,
+          "to": 0
+        },
+        {
+          "from": 2,
+          "to": 4
+        },
+        {
+          "from": 3,
+          "to": 4
+        },
+        {
+          "from": 3,
+          "to": 0
+        },
+        {
+          "from": 3,
+          "to": 1
+        },
+        {
+          "from": 3,
+          "to": 5
+        }
+      ],
+      "minimum_pours": 11,
+      "id": "v1-0060"
+    },
+    {
+      "capacity": 4,
+      "tubes": [
+        {
+          "colors": [
+            4,
+            1,
+            1,
+            3
+          ]
+        },
+        {
+          "colors": [
+            4,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "colors": [
+            4,
+            1,
+            2,
+            2
+          ]
+        },
+        {
+          "colors": [
+            3,
+            2,
+            2,
+            3
+          ]
+        },
+        {
+          "colors": []
+        },
+        {
+          "colors": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 2,
+          "to": 4
+        },
+        {
+          "from": 2,
+          "to": 5
+        },
+        {
+          "from": 1,
+          "to": 2
+        },
+        {
+          "from": 3,
+          "to": 1
+        },
+        {
+          "from": 3,
+          "to": 4
+        },
+        {
+          "from": 0,
+          "to": 3
+        },
+        {
+          "from": 0,
+          "to": 5
+        },
+        {
+          "from": 0,
+          "to": 2
+        },
+        {
+          "from": 1,
+          "to": 3
+        },
+        {
+          "from": 1,
+          "to": 5
+        },
+        {
+          "from": 1,
+          "to": 2
+        }
+      ],
+      "minimum_pours": 11,
+      "id": "v1-0061"
+    },
+    {
+      "capacity": 4,
+      "tubes": [
+        {
+          "colors": [
+            4,
+            2,
+            3,
+            3
+          ]
+        },
+        {
+          "colors": [
+            2,
+            2,
+            4,
+            2
+          ]
+        },
+        {
+          "colors": [
+            3,
+            1,
+            3,
+            1
+          ]
+        },
+        {
+          "colors": [
+            4,
+            1,
+            1,
+            4
+          ]
+        },
+        {
+          "colors": []
+        },
+        {
+          "colors": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 0,
+          "to": 4
+        },
+        {
+          "from": 1,
+          "to": 0
+        },
+        {
+          "from": 2,
+          "to": 5
+        },
+        {
+          "from": 2,
+          "to": 4
+        },
+        {
+          "from": 2,
+          "to": 5
+        },
+        {
+          "from": 2,
+          "to": 4
+        },
+        {
+          "from": 3,
+          "to": 1
+        },
+        {
+          "from": 3,
+          "to": 5
+        },
+        {
+          "from": 1,
+          "to": 3
+        },
+        {
+          "from": 0,
+          "to": 1
+        },
+        {
+          "from": 0,
+          "to": 3
+        }
+      ],
+      "minimum_pours": 11,
+      "id": "v1-0062"
+    },
+    {
+      "capacity": 4,
+      "tubes": [
+        {
+          "colors": [
+            2,
+            3,
+            2,
+            2
+          ]
+        },
+        {
+          "colors": [
+            1,
+            3,
+            3,
+            1
+          ]
+        },
+        {
+          "colors": [
+            4,
+            1,
+            4,
+            4
+          ]
+        },
+        {
+          "colors": [
+            2,
+            3,
+            4,
+            1
+          ]
+        },
+        {
+          "colors": []
+        },
+        {
+          "colors": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 2,
+          "to": 4
+        },
+        {
+          "from": 1,
+          "to": 2
+        },
+        {
+          "from": 1,
+          "to": 5
+        },
+        {
+          "from": 2,
+          "to": 1
+        },
+        {
+          "from": 2,
+          "to": 4
+        },
+        {
+          "from": 3,
+          "to": 1
+        },
+        {
+          "from": 3,
+          "to": 4
+        },
+        {
+          "from": 3,
+          "to": 5
+        },
+        {
+          "from": 0,
+          "to": 3
+        },
+        {
+          "from": 0,
+          "to": 5
+        },
+        {
+          "from": 0,
+          "to": 3
+        }
+      ],
+      "minimum_pours": 11,
+      "id": "v1-0063"
+    },
+    {
+      "capacity": 4,
+      "tubes": [
+        {
+          "colors": [
+            4,
+            2,
+            1,
+            1
+          ]
+        },
+        {
+          "colors": [
+            2,
+            3,
+            4,
+            4
+          ]
+        },
+        {
+          "colors": [
+            3,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "colors": [
+            3,
+            4,
+            2,
+            1
+          ]
+        },
+        {
+          "colors": []
+        },
+        {
+          "colors": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 0,
+          "to": 4
+        },
+        {
+          "from": 3,
+          "to": 4
+        },
+        {
+          "from": 3,
+          "to": 0
+        },
+        {
+          "from": 1,
+          "to": 3
+        },
+        {
+          "from": 2,
+          "to": 1
+        },
+        {
+          "from": 2,
+          "to": 0
+        },
+        {
+          "from": 2,
+          "to": 4
+        },
+        {
+          "from": 1,
+          "to": 2
+        },
+        {
+          "from": 0,
+          "to": 1
+        },
+        {
+          "from": 3,
+          "to": 0
+        },
+        {
+          "from": 2,
+          "to": 3
+        }
+      ],
+      "minimum_pours": 11,
+      "id": "v1-0064"
+    },
+    {
+      "capacity": 4,
+      "tubes": [
+        {
+          "colors": [
+            4,
+            2,
+            1,
+            2
+          ]
+        },
+        {
+          "colors": [
+            2,
+            3,
+            4,
+            4
+          ]
+        },
+        {
+          "colors": [
+            4,
+            1,
+            3,
+            3
+          ]
+        },
+        {
+          "colors": [
+            1,
+            3,
+            2,
+            1
+          ]
+        },
+        {
+          "colors": []
+        },
+        {
+          "colors": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 2,
+          "to": 4
+        },
+        {
+          "from": 3,
+          "to": 2
+        },
+        {
+          "from": 0,
+          "to": 3
+        },
+        {
+          "from": 0,
+          "to": 2
+        },
+        {
+          "from": 3,
+          "to": 0
+        },
+        {
+          "from": 3,
+          "to": 4
+        },
+        {
+          "from": 2,
+          "to": 3
+        },
+        {
+          "from": 1,
+          "to": 2
+        },
+        {
+          "from": 1,
+          "to": 4
+        },
+        {
+          "from": 0,
+          "to": 1
+        },
+        {
+          "from": 0,
+          "to": 2
+        }
+      ],
+      "minimum_pours": 11,
+      "id": "v1-0065"
+    },
+    {
+      "capacity": 4,
+      "tubes": [
+        {
+          "colors": [
+            3,
+            2,
+            3,
+            2
+          ]
+        },
+        {
+          "colors": [
+            3,
+            1,
+            1,
+            3
+          ]
+        },
+        {
+          "colors": [
+            4,
+            4,
+            4,
+            1
+          ]
+        },
+        {
+          "colors": [
+            2,
+            4,
+            1,
+            2
+          ]
+        },
+        {
+          "colors": []
+        },
+        {
+          "colors": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 0,
+          "to": 4
+        },
+        {
+          "from": 1,
+          "to": 0
+        },
+        {
+          "from": 1,
+          "to": 5
+        },
+        {
+          "from": 0,
+          "to": 1
+        },
+        {
+          "from": 0,
+          "to": 4
+        },
+        {
+          "from": 0,
+          "to": 1
+        },
+        {
+          "from": 2,
+          "to": 5
+        },
+        {
+          "from": 3,
+          "to": 4
+        },
+        {
+          "from": 3,
+          "to": 5
+        },
+        {
+          "from": 3,
+          "to": 2
+        },
+        {
+          "from": 3,
+          "to": 4
+        }
+      ],
+      "minimum_pours": 11,
+      "id": "v1-0066"
+    },
+    {
+      "capacity": 4,
+      "tubes": [
+        {
+          "colors": [
+            3,
+            1,
+            4,
+            2
+          ]
+        },
+        {
+          "colors": [
+            3,
+            2,
+            2,
+            1
+          ]
+        },
+        {
+          "colors": [
+            4,
+            4,
+            3,
+            3
+          ]
+        },
+        {
+          "colors": [
+            4,
+            1,
+            2,
+            1
+          ]
+        },
+        {
+          "colors": []
+        },
+        {
+          "colors": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 0,
+          "to": 4
+        },
+        {
+          "from": 1,
+          "to": 5
+        },
+        {
+          "from": 1,
+          "to": 4
+        },
+        {
+          "from": 2,
+          "to": 1
+        },
+        {
+          "from": 0,
+          "to": 2
+        },
+        {
+          "from": 0,
+          "to": 5
+        },
+        {
+          "from": 0,
+          "to": 1
+        },
+        {
+          "from": 3,
+          "to": 5
+        },
+        {
+          "from": 3,
+          "to": 4
+        },
+        {
+          "from": 3,
+          "to": 5
+        },
+        {
+          "from": 2,
+          "to": 3
+        }
+      ],
+      "minimum_pours": 11,
+      "id": "v1-0067"
+    },
+    {
+      "capacity": 4,
+      "tubes": [
+        {
+          "colors": [
+            4,
+            2,
+            3,
+            2
+          ]
+        },
+        {
+          "colors": [
+            1,
+            2,
+            4,
+            4
+          ]
+        },
+        {
+          "colors": [
+            1,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "colors": [
+            2,
+            3,
+            3,
+            1
+          ]
+        },
+        {
+          "colors": []
+        },
+        {
+          "colors": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 0,
+          "to": 4
+        },
+        {
+          "from": 0,
+          "to": 5
+        },
+        {
+          "from": 0,
+          "to": 4
+        },
+        {
+          "from": 1,
+          "to": 0
+        },
+        {
+          "from": 1,
+          "to": 4
+        },
+        {
+          "from": 2,
+          "to": 0
+        },
+        {
+          "from": 2,
+          "to": 5
+        },
+        {
+          "from": 1,
+          "to": 2
+        },
+        {
+          "from": 3,
+          "to": 2
+        },
+        {
+          "from": 3,
+          "to": 5
+        },
+        {
+          "from": 3,
+          "to": 4
+        }
+      ],
+      "minimum_pours": 11,
+      "id": "v1-0068"
+    },
+    {
+      "capacity": 4,
+      "tubes": [
+        {
+          "colors": [
+            4,
+            2,
+            1,
+            4
+          ]
+        },
+        {
+          "colors": [
+            4,
+            4,
+            2,
+            3
+          ]
+        },
+        {
+          "colors": [
+            3,
+            3,
+            2,
+            1
+          ]
+        },
+        {
+          "colors": [
+            2,
+            1,
+            1,
+            3
+          ]
+        },
+        {
+          "colors": []
+        },
+        {
+          "colors": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 0,
+          "to": 4
+        },
+        {
+          "from": 0,
+          "to": 5
+        },
+        {
+          "from": 2,
+          "to": 5
+        },
+        {
+          "from": 2,
+          "to": 0
+        },
+        {
+          "from": 1,
+          "to": 2
+        },
+        {
+          "from": 1,
+          "to": 0
+        },
+        {
+          "from": 1,
+          "to": 4
+        },
+        {
+          "from": 3,
+          "to": 2
+        },
+        {
+          "from": 3,
+          "to": 5
+        },
+        {
+          "from": 0,
+          "to": 3
+        },
+        {
+          "from": 0,
+          "to": 4
+        }
+      ],
+      "minimum_pours": 11,
+      "id": "v1-0069"
+    },
+    {
+      "capacity": 4,
+      "tubes": [
+        {
+          "colors": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "colors": [
+            2,
+            2,
+            4,
+            3
+          ]
+        },
+        {
+          "colors": [
+            4,
+            3,
+            1,
+            3
+          ]
+        },
+        {
+          "colors": [
+            4,
+            1,
+            1,
+            2
+          ]
+        },
+        {
+          "colors": []
+        },
+        {
+          "colors": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 1,
+          "to": 4
+        },
+        {
+          "from": 0,
+          "to": 1
+        },
+        {
+          "from": 0,
+          "to": 4
+        },
+        {
+          "from": 2,
+          "to": 4
+        },
+        {
+          "from": 3,
+          "to": 0
+        },
+        {
+          "from": 2,
+          "to": 3
+        },
+        {
+          "from": 2,
+          "to": 4
+        },
+        {
+          "from": 1,
+          "to": 2
+        },
+        {
+          "from": 0,
+          "to": 1
+        },
+        {
+          "from": 3,
+          "to": 0
+        },
+        {
+          "from": 2,
+          "to": 3
+        }
+      ],
+      "minimum_pours": 11,
+      "id": "v1-0070"
+    },
+    {
+      "capacity": 4,
+      "tubes": [
+        {
+          "colors": [
+            4,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "colors": [
+            2,
+            1,
+            1,
+            3
+          ]
+        },
+        {
+          "colors": [
+            3,
+            2,
+            2,
+            3
+          ]
+        },
+        {
+          "colors": [
+            2,
+            4,
+            4,
+            1
+          ]
+        },
+        {
+          "colors": []
+        },
+        {
+          "colors": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 0,
+          "to": 4
+        },
+        {
+          "from": 2,
+          "to": 0
+        },
+        {
+          "from": 3,
+          "to": 5
+        },
+        {
+          "from": 3,
+          "to": 4
+        },
+        {
+          "from": 2,
+          "to": 3
+        },
+        {
+          "from": 0,
+          "to": 2
+        },
+        {
+          "from": 0,
+          "to": 5
+        },
+        {
+          "from": 0,
+          "to": 4
+        },
+        {
+          "from": 1,
+          "to": 2
+        },
+        {
+          "from": 1,
+          "to": 5
+        },
+        {
+          "from": 1,
+          "to": 3
+        }
+      ],
+      "minimum_pours": 11,
+      "id": "v1-0071"
+    },
+    {
+      "capacity": 4,
+      "tubes": [
+        {
+          "colors": [
+            2,
+            4,
+            2,
+            3
+          ]
+        },
+        {
+          "colors": [
+            3,
+            1,
+            4,
+            1
+          ]
+        },
+        {
+          "colors": [
+            1,
+            2,
+            1,
+            4
+          ]
+        },
+        {
+          "colors": [
+            3,
+            3,
+            4,
+            2
+          ]
+        },
+        {
+          "colors": []
+        },
+        {
+          "colors": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 2,
+          "to": 4
+        },
+        {
+          "from": 1,
+          "to": 2
+        },
+        {
+          "from": 1,
+          "to": 4
+        },
+        {
+          "from": 2,
+          "to": 1
+        },
+        {
+          "from": 3,
+          "to": 2
+        },
+        {
+          "from": 3,
+          "to": 4
+        },
+        {
+          "from": 0,
+          "to": 3
+        },
+        {
+          "from": 0,
+          "to": 2
+        },
+        {
+          "from": 0,
+          "to": 4
+        },
+        {
+          "from": 2,
+          "to": 0
+        },
+        {
+          "from": 1,
+          "to": 2
+        },
+        {
+          "from": 1,
+          "to": 3
+        }
+      ],
+      "minimum_pours": 12,
+      "id": "v1-0072"
+    },
+    {
+      "capacity": 4,
+      "tubes": [
+        {
+          "colors": [
+            3,
+            2,
+            2,
+            4
+          ]
+        },
+        {
+          "colors": [
+            3,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "colors": [
+            1,
+            1,
+            3,
+            1
+          ]
+        },
+        {
+          "colors": [
+            4,
+            2,
+            1,
+            4
+          ]
+        },
+        {
+          "colors": []
+        },
+        {
+          "colors": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 0,
+          "to": 4
+        },
+        {
+          "from": 0,
+          "to": 5
+        },
+        {
+          "from": 1,
+          "to": 4
+        },
+        {
+          "from": 1,
+          "to": 0
+        },
+        {
+          "from": 1,
+          "to": 5
+        },
+        {
+          "from": 0,
+          "to": 1
+        },
+        {
+          "from": 3,
+          "to": 4
+        },
+        {
+          "from": 2,
+          "to": 3
+        },
+        {
+          "from": 2,
+          "to": 1
+        },
+        {
+          "from": 3,
+          "to": 2
+        },
+        {
+          "from": 3,
+          "to": 5
+        },
+        {
+          "from": 3,
+          "to": 4
+        }
+      ],
+      "minimum_pours": 12,
+      "id": "v1-0073"
+    },
+    {
+      "capacity": 4,
+      "tubes": [
+        {
+          "colors": [
+            3,
+            2,
+            3,
+            1
+          ]
+        },
+        {
+          "colors": [
+            1,
+            4,
+            3,
+            1
+          ]
+        },
+        {
+          "colors": [
+            1,
+            2,
+            4,
+            4
+          ]
+        },
+        {
+          "colors": [
+            3,
+            2,
+            2,
+            4
+          ]
+        },
+        {
+          "colors": []
+        },
+        {
+          "colors": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 2,
+          "to": 4
+        },
+        {
+          "from": 2,
+          "to": 5
+        },
+        {
+          "from": 0,
+          "to": 2
+        },
+        {
+          "from": 1,
+          "to": 2
+        },
+        {
+          "from": 0,
+          "to": 1
+        },
+        {
+          "from": 0,
+          "to": 5
+        },
+        {
+          "from": 1,
+          "to": 0
+        },
+        {
+          "from": 1,
+          "to": 4
+        },
+        {
+          "from": 1,
+          "to": 2
+        },
+        {
+          "from": 3,
+          "to": 4
+        },
+        {
+          "from": 3,
+          "to": 5
+        },
+        {
+          "from": 0,
+          "to": 3
+        }
+      ],
+      "minimum_pours": 12,
+      "id": "v1-0074"
+    },
+    {
+      "capacity": 4,
+      "tubes": [
+        {
+          "colors": [
+            1,
+            3,
+            2,
+            1
+          ]
+        },
+        {
+          "colors": [
+            2,
+            4,
+            4,
+            1
+          ]
+        },
+        {
+          "colors": [
+            3,
+            3,
+            2,
+            4
+          ]
+        },
+        {
+          "colors": [
+            1,
+            3,
+            2,
+            4
+          ]
+        },
+        {
+          "colors": []
+        },
+        {
+          "colors": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 0,
+          "to": 4
+        },
+        {
+          "from": 1,
+          "to": 4
+        },
+        {
+          "from": 1,
+          "to": 5
+        },
+        {
+          "from": 0,
+          "to": 1
+        },
+        {
+          "from": 2,
+          "to": 5
+        },
+        {
+          "from": 2,
+          "to": 1
+        },
+        {
+          "from": 0,
+          "to": 2
+        },
+        {
+          "from": 0,
+          "to": 4
+        },
+        {
+          "from": 3,
+          "to": 5
+        },
+        {
+          "from": 3,
+          "to": 1
+        },
+        {
+          "from": 3,
+          "to": 2
+        },
+        {
+          "from": 3,
+          "to": 4
+        }
+      ],
+      "minimum_pours": 12,
+      "id": "v1-0075"
+    },
+    {
+      "capacity": 4,
+      "tubes": [
+        {
+          "colors": [
+            2,
+            1,
+            4,
+            2
+          ]
+        },
+        {
+          "colors": [
+            3,
+            2,
+            1,
+            2
+          ]
+        },
+        {
+          "colors": [
+            3,
+            4,
+            4,
+            4
+          ]
+        },
+        {
+          "colors": [
+            1,
+            3,
+            1,
+            3
+          ]
+        },
+        {
+          "colors": []
+        },
+        {
+          "colors": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 0,
+          "to": 4
+        },
+        {
+          "from": 0,
+          "to": 5
+        },
+        {
+          "from": 1,
+          "to": 4
+        },
+        {
+          "from": 1,
+          "to": 0
+        },
+        {
+          "from": 1,
+          "to": 4
+        },
+        {
+          "from": 2,
+          "to": 5
+        },
+        {
+          "from": 1,
+          "to": 2
+        },
+        {
+          "from": 3,
+          "to": 2
+        },
+        {
+          "from": 3,
+          "to": 0
+        },
+        {
+          "from": 3,
+          "to": 2
+        },
+        {
+          "from": 0,
+          "to": 3
+        },
+        {
+          "from": 0,
+          "to": 4
+        }
+      ],
+      "minimum_pours": 12,
+      "id": "v1-0076"
+    },
+    {
+      "capacity": 4,
+      "tubes": [
+        {
+          "colors": [
+            3,
+            2,
+            1,
+            4
+          ]
+        },
+        {
+          "colors": [
+            2,
+            1,
+            4,
+            3
+          ]
+        },
+        {
+          "colors": [
+            4,
+            2,
+            2,
+            1
+          ]
+        },
+        {
+          "colors": [
+            3,
+            3,
+            1,
+            4
+          ]
+        },
+        {
+          "colors": []
+        },
+        {
+          "colors": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 0,
+          "to": 4
+        },
+        {
+          "from": 0,
+          "to": 5
+        },
+        {
+          "from": 2,
+          "to": 5
+        },
+        {
+          "from": 0,
+          "to": 2
+        },
+        {
+          "from": 1,
+          "to": 0
+        },
+        {
+          "from": 1,
+          "to": 4
+        },
+        {
+          "from": 1,
+          "to": 5
+        },
+        {
+          "from": 2,
+          "to": 1
+        },
+        {
+          "from": 2,
+          "to": 4
+        },
+        {
+          "from": 3,
+          "to": 4
+        },
+        {
+          "from": 3,
+          "to": 5
+        },
+        {
+          "from": 0,
+          "to": 3
+        }
+      ],
+      "minimum_pours": 12,
+      "id": "v1-0077"
+    },
+    {
+      "capacity": 4,
+      "tubes": [
+        {
+          "colors": [
+            4,
+            2,
+            3,
+            2
+          ]
+        },
+        {
+          "colors": [
+            1,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "colors": [
+            1,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "colors": [
+            4,
+            3,
+            2,
+            4
+          ]
+        },
+        {
+          "colors": []
+        },
+        {
+          "colors": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 0,
+          "to": 4
+        },
+        {
+          "from": 0,
+          "to": 5
+        },
+        {
+          "from": 0,
+          "to": 4
+        },
+        {
+          "from": 1,
+          "to": 5
+        },
+        {
+          "from": 1,
+          "to": 4
+        },
+        {
+          "from": 2,
+          "to": 0
+        },
+        {
+          "from": 2,
+          "to": 5
+        },
+        {
+          "from": 1,
+          "to": 2
+        },
+        {
+          "from": 3,
+          "to": 0
+        },
+        {
+          "from": 3,
+          "to": 4
+        },
+        {
+          "from": 3,
+          "to": 5
+        },
+        {
+          "from": 0,
+          "to": 3
+        }
+      ],
+      "minimum_pours": 12,
+      "id": "v1-0078"
+    },
+    {
+      "capacity": 4,
+      "tubes": [
+        {
+          "colors": [
+            1,
+            3,
+            3,
+            1
+          ]
+        },
+        {
+          "colors": [
+            4,
+            2,
+            4,
+            4
+          ]
+        },
+        {
+          "colors": [
+            3,
+            2,
+            4,
+            1
+          ]
+        },
+        {
+          "colors": [
+            2,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "colors": []
+        },
+        {
+          "colors": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 0,
+          "to": 4
+        },
+        {
+          "from": 1,
+          "to": 5
+        },
+        {
+          "from": 2,
+          "to": 4
+        },
+        {
+          "from": 2,
+          "to": 5
+        },
+        {
+          "from": 1,
+          "to": 2
+        },
+        {
+          "from": 1,
+          "to": 5
+        },
+        {
+          "from": 3,
+          "to": 0
+        },
+        {
+          "from": 3,
+          "to": 2
+        },
+        {
+          "from": 3,
+          "to": 4
+        },
+        {
+          "from": 2,
+          "to": 3
+        },
+        {
+          "from": 0,
+          "to": 2
+        },
+        {
+          "from": 0,
+          "to": 4
+        }
+      ],
+      "minimum_pours": 12,
+      "id": "v1-0079"
+    },
+    {
+      "capacity": 4,
+      "tubes": [
+        {
+          "colors": [
+            2,
+            1,
+            4,
+            3
+          ]
+        },
+        {
+          "colors": [
+            1,
+            2,
+            2,
+            3
+          ]
+        },
+        {
+          "colors": [
+            2,
+            4,
+            4,
+            1
+          ]
+        },
+        {
+          "colors": [
+            1,
+            3,
+            4,
+            3
+          ]
+        },
+        {
+          "colors": []
+        },
+        {
+          "colors": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 0,
+          "to": 4
+        },
+        {
+          "from": 0,
+          "to": 5
+        },
+        {
+          "from": 1,
+          "to": 4
+        },
+        {
+          "from": 2,
+          "to": 0
+        },
+        {
+          "from": 2,
+          "to": 5
+        },
+        {
+          "from": 1,
+          "to": 2
+        },
+        {
+          "from": 0,
+          "to": 1
+        },
+        {
+          "from": 0,
+          "to": 2
+        },
+        {
+          "from": 3,
+          "to": 4
+        },
+        {
+          "from": 3,
+          "to": 5
+        },
+        {
+          "from": 3,
+          "to": 4
+        },
+        {
+          "from": 1,
+          "to": 3
+        }
+      ],
+      "minimum_pours": 12,
+      "id": "v1-0080"
+    },
+    {
+      "capacity": 4,
+      "tubes": [
+        {
+          "colors": [
+            4,
+            3,
+            4,
+            2
+          ]
+        },
+        {
+          "colors": [
+            2,
+            2,
+            3,
+            1
+          ]
+        },
+        {
+          "colors": [
+            1,
+            4,
+            3,
+            1
+          ]
+        },
+        {
+          "colors": [
+            3,
+            4,
+            2,
+            1
+          ]
+        },
+        {
+          "colors": []
+        },
+        {
+          "colors": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 1,
+          "to": 4
+        },
+        {
+          "from": 2,
+          "to": 4
+        },
+        {
+          "from": 1,
+          "to": 2
+        },
+        {
+          "from": 0,
+          "to": 1
+        },
+        {
+          "from": 3,
+          "to": 4
+        },
+        {
+          "from": 3,
+          "to": 1
+        },
+        {
+          "from": 0,
+          "to": 3
+        },
+        {
+          "from": 2,
+          "to": 0
+        },
+        {
+          "from": 3,
+          "to": 2
+        },
+        {
+          "from": 0,
+          "to": 3
+        },
+        {
+          "from": 2,
+          "to": 0
+        },
+        {
+          "from": 2,
+          "to": 4
+        }
+      ],
+      "minimum_pours": 12,
+      "id": "v1-0081"
+    },
+    {
+      "capacity": 4,
+      "tubes": [
+        {
+          "colors": [
+            1,
+            3,
+            4,
+            2
+          ]
+        },
+        {
+          "colors": [
+            2,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "colors": [
+            3,
+            1,
+            4,
+            4
+          ]
+        },
+        {
+          "colors": [
+            2,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "colors": []
+        },
+        {
+          "colors": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 1,
+          "to": 4
+        },
+        {
+          "from": 2,
+          "to": 4
+        },
+        {
+          "from": 3,
+          "to": 1
+        },
+        {
+          "from": 0,
+          "to": 3
+        },
+        {
+          "from": 0,
+          "to": 4
+        },
+        {
+          "from": 1,
+          "to": 0
+        },
+        {
+          "from": 1,
+          "to": 2
+        },
+        {
+          "from": 3,
+          "to": 1
+        },
+        {
+          "from": 2,
+          "to": 3
+        },
+        {
+          "from": 0,
+          "to": 2
+        },
+        {
+          "from": 3,
+          "to": 0
+        },
+        {
+          "from": 1,
+          "to": 3
+        }
+      ],
+      "minimum_pours": 12,
+      "id": "v1-0082"
+    },
+    {
+      "capacity": 4,
+      "tubes": [
+        {
+          "colors": [
+            1,
+            1,
+            3,
+            1
+          ]
+        },
+        {
+          "colors": [
+            2,
+            4,
+            2,
+            4
+          ]
+        },
+        {
+          "colors": [
+            1,
+            3,
+            3,
+            4
+          ]
+        },
+        {
+          "colors": [
+            2,
+            3,
+            2,
+            4
+          ]
+        },
+        {
+          "colors": []
+        },
+        {
+          "colors": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 1,
+          "to": 4
+        },
+        {
+          "from": 2,
+          "to": 4
+        },
+        {
+          "from": 2,
+          "to": 5
+        },
+        {
+          "from": 0,
+          "to": 2
+        },
+        {
+          "from": 0,
+          "to": 5
+        },
+        {
+          "from": 0,
+          "to": 2
+        },
+        {
+          "from": 3,
+          "to": 4
+        },
+        {
+          "from": 1,
+          "to": 3
+        },
+        {
+          "from": 1,
+          "to": 4
+        },
+        {
+          "from": 3,
+          "to": 1
+        },
+        {
+          "from": 3,
+          "to": 5
+        },
+        {
+          "from": 1,
+          "to": 3
+        }
+      ],
+      "minimum_pours": 12,
+      "id": "v1-0083"
+    },
+    {
+      "capacity": 4,
+      "tubes": [
+        {
+          "colors": [
+            4,
+            1,
+            4,
+            4
+          ]
+        },
+        {
+          "colors": [
+            2,
+            1,
+            3,
+            2
+          ]
+        },
+        {
+          "colors": [
+            2,
+            1,
+            3,
+            2
+          ]
+        },
+        {
+          "colors": [
+            3,
+            4,
+            3,
+            1
+          ]
+        },
+        {
+          "colors": []
+        },
+        {
+          "colors": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 1,
+          "to": 4
+        },
+        {
+          "from": 2,
+          "to": 4
+        },
+        {
+          "from": 3,
+          "to": 5
+        },
+        {
+          "from": 3,
+          "to": 1
+        },
+        {
+          "from": 0,
+          "to": 3
+        },
+        {
+          "from": 0,
+          "to": 5
+        },
+        {
+          "from": 3,
+          "to": 0
+        },
+        {
+          "from": 1,
+          "to": 3
+        },
+        {
+          "from": 1,
+          "to": 5
+        },
+        {
+          "from": 1,
+          "to": 4
+        },
+        {
+          "from": 2,
+          "to": 3
+        },
+        {
+          "from": 2,
+          "to": 5
+        },
+        {
+          "from": 2,
+          "to": 4
+        }
+      ],
+      "minimum_pours": 13,
+      "id": "v1-0084"
+    },
+    {
+      "capacity": 4,
+      "tubes": [
+        {
+          "colors": [
+            3,
+            1,
+            4,
+            2
+          ]
+        },
+        {
+          "colors": [
+            1,
+            3,
+            3,
+            4
+          ]
+        },
+        {
+          "colors": [
+            2,
+            1,
+            4,
+            2
+          ]
+        },
+        {
+          "colors": [
+            4,
+            1,
+            3,
+            2
+          ]
+        },
+        {
+          "colors": []
+        },
+        {
+          "colors": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 0,
+          "to": 4
+        },
+        {
+          "from": 0,
+          "to": 5
+        },
+        {
+          "from": 1,
+          "to": 5
+        },
+        {
+          "from": 2,
+          "to": 4
+        },
+        {
+          "from": 2,
+          "to": 5
+        },
+        {
+          "from": 0,
+          "to": 2
+        },
+        {
+          "from": 1,
+          "to": 0
+        },
+        {
+          "from": 2,
+          "to": 1
+        },
+        {
+          "from": 2,
+          "to": 4
+        },
+        {
+          "from": 3,
+          "to": 4
+        },
+        {
+          "from": 3,
+          "to": 0
+        },
+        {
+          "from": 3,
+          "to": 1
+        },
+        {
+          "from": 3,
+          "to": 5
+        }
+      ],
+      "minimum_pours": 13,
+      "id": "v1-0085"
+    },
+    {
+      "capacity": 4,
+      "tubes": [
+        {
+          "colors": [
+            3,
+            4,
+            1,
+            3
+          ]
+        },
+        {
+          "colors": [
+            3,
+            4,
+            3,
+            1
+          ]
+        },
+        {
+          "colors": [
+            2,
+            4,
+            1,
+            2
+          ]
+        },
+        {
+          "colors": [
+            4,
+            1,
+            2,
+            2
+          ]
+        },
+        {
+          "colors": []
+        },
+        {
+          "colors": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 1,
+          "to": 4
+        },
+        {
+          "from": 0,
+          "to": 1
+        },
+        {
+          "from": 0,
+          "to": 4
+        },
+        {
+          "from": 2,
+          "to": 5
+        },
+        {
+          "from": 2,
+          "to": 4
+        },
+        {
+          "from": 0,
+          "to": 2
+        },
+        {
+          "from": 1,
+          "to": 0
+        },
+        {
+          "from": 1,
+          "to": 2
+        },
+        {
+          "from": 0,
+          "to": 1
+        },
+        {
+          "from": 3,
+          "to": 5
+        },
+        {
+          "from": 3,
+          "to": 4
+        },
+        {
+          "from": 2,
+          "to": 3
+        },
+        {
+          "from": 2,
+          "to": 5
+        }
+      ],
+      "minimum_pours": 13,
+      "id": "v1-0086"
+    },
+    {
+      "capacity": 4,
+      "tubes": [
+        {
+          "colors": [
+            3,
+            2,
+            2,
+            3
+          ]
+        },
+        {
+          "colors": [
+            1,
+            4,
+            3,
+            2
+          ]
+        },
+        {
+          "colors": [
+            1,
+            2,
+            4,
+            1
+          ]
+        },
+        {
+          "colors": [
+            1,
+            4,
+            3,
+            4
+          ]
+        },
+        {
+          "colors": []
+        },
+        {
+          "colors": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 1,
+          "to": 4
+        },
+        {
+          "from": 0,
+          "to": 1
+        },
+        {
+          "from": 0,
+          "to": 4
+        },
+        {
+          "from": 1,
+          "to": 0
+        },
+        {
+          "from": 1,
+          "to": 5
+        },
+        {
+          "from": 2,
+          "to": 1
+        },
+        {
+          "from": 2,
+          "to": 5
+        },
+        {
+          "from": 2,
+          "to": 4
+        },
+        {
+          "from": 1,
+          "to": 2
+        },
+        {
+          "from": 3,
+          "to": 5
+        },
+        {
+          "from": 3,
+          "to": 0
+        },
+        {
+          "from": 3,
+          "to": 5
+        },
+        {
+          "from": 2,
+          "to": 3
+        }
+      ],
+      "minimum_pours": 13,
+      "id": "v1-0087"
+    },
+    {
+      "capacity": 4,
+      "tubes": [
+        {
+          "colors": [
+            1,
+            2,
+            4,
+            3
+          ]
+        },
+        {
+          "colors": [
+            3,
+            1,
+            2,
+            1
+          ]
+        },
+        {
+          "colors": [
+            3,
+            2,
+            1,
+            4
+          ]
+        },
+        {
+          "colors": [
+            2,
+            4,
+            3,
+            4
+          ]
+        },
+        {
+          "colors": []
+        },
+        {
+          "colors": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 2,
+          "to": 4
+        },
+        {
+          "from": 1,
+          "to": 2
+        },
+        {
+          "from": 3,
+          "to": 4
+        },
+        {
+          "from": 0,
+          "to": 3
+        },
+        {
+          "from": 0,
+          "to": 4
+        },
+        {
+          "from": 0,
+          "to": 1
+        },
+        {
+          "from": 2,
+          "to": 0
+        },
+        {
+          "from": 1,
+          "to": 2
+        },
+        {
+          "from": 1,
+          "to": 0
+        },
+        {
+          "from": 3,
+          "to": 1
+        },
+        {
+          "from": 3,
+          "to": 4
+        },
+        {
+          "from": 2,
+          "to": 3
+        },
+        {
+          "from": 1,
+          "to": 2
+        }
+      ],
+      "minimum_pours": 13,
+      "id": "v1-0088"
+    },
+    {
+      "capacity": 4,
+      "tubes": [
+        {
+          "colors": [
+            2,
+            3,
+            1,
+            3
+          ]
+        },
+        {
+          "colors": [
+            1,
+            3,
+            4,
+            2
+          ]
+        },
+        {
+          "colors": [
+            2,
+            1,
+            4,
+            4
+          ]
+        },
+        {
+          "colors": [
+            2,
+            3,
+            1,
+            4
+          ]
+        },
+        {
+          "colors": []
+        },
+        {
+          "colors": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 0,
+          "to": 4
+        },
+        {
+          "from": 2,
+          "to": 5
+        },
+        {
+          "from": 0,
+          "to": 2
+        },
+        {
+          "from": 0,
+          "to": 4
+        },
+        {
+          "from": 1,
+          "to": 0
+        },
+        {
+          "from": 1,
+          "to": 5
+        },
+        {
+          "from": 1,
+          "to": 4
+        },
+        {
+          "from": 2,
+          "to": 1
+        },
+        {
+          "from": 0,
+          "to": 2
+        },
+        {
+          "from": 3,
+          "to": 5
+        },
+        {
+          "from": 3,
+          "to": 1
+        },
+        {
+          "from": 3,
+          "to": 4
+        },
+        {
+          "from": 2,
+          "to": 3
+        }
+      ],
+      "minimum_pours": 13,
+      "id": "v1-0089"
+    },
+    {
+      "capacity": 4,
+      "tubes": [
+        {
+          "colors": [
+            2,
+            4,
+            1,
+            4
+          ]
+        },
+        {
+          "colors": [
+            2,
+            1,
+            3,
+            3
+          ]
+        },
+        {
+          "colors": [
+            4,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "colors": [
+            1,
+            2,
+            3,
+            2
+          ]
+        },
+        {
+          "colors": []
+        },
+        {
+          "colors": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 0,
+          "to": 4
+        },
+        {
+          "from": 1,
+          "to": 5
+        },
+        {
+          "from": 0,
+          "to": 1
+        },
+        {
+          "from": 0,
+          "to": 4
+        },
+        {
+          "from": 2,
+          "to": 4
+        },
+        {
+          "from": 2,
+          "to": 5
+        },
+        {
+          "from": 1,
+          "to": 2
+        },
+        {
+          "from": 0,
+          "to": 1
+        },
+        {
+          "from": 3,
+          "to": 1
+        },
+        {
+          "from": 3,
+          "to": 5
+        },
+        {
+          "from": 3,
+          "to": 1
+        },
+        {
+          "from": 2,
+          "to": 3
+        },
+        {
+          "from": 2,
+          "to": 4
+        }
+      ],
+      "minimum_pours": 13,
+      "id": "v1-0090"
+    },
+    {
+      "capacity": 4,
+      "tubes": [
+        {
+          "colors": [
+            4,
+            3,
+            4,
+            1
+          ]
+        },
+        {
+          "colors": [
+            1,
+            3,
+            3,
+            2
+          ]
+        },
+        {
+          "colors": [
+            4,
+            2,
+            4,
+            1
+          ]
+        },
+        {
+          "colors": [
+            2,
+            3,
+            2,
+            1
+          ]
+        },
+        {
+          "colors": []
+        },
+        {
+          "colors": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 0,
+          "to": 4
+        },
+        {
+          "from": 2,
+          "to": 4
+        },
+        {
+          "from": 0,
+          "to": 2
+        },
+        {
+          "from": 0,
+          "to": 5
+        },
+        {
+          "from": 2,
+          "to": 0
+        },
+        {
+          "from": 1,
+          "to": 2
+        },
+        {
+          "from": 1,
+          "to": 5
+        },
+        {
+          "from": 1,
+          "to": 4
+        },
+        {
+          "from": 3,
+          "to": 4
+        },
+        {
+          "from": 3,
+          "to": 2
+        },
+        {
+          "from": 3,
+          "to": 5
+        },
+        {
+          "from": 2,
+          "to": 3
+        },
+        {
+          "from": 0,
+          "to": 2
+        }
+      ],
+      "minimum_pours": 13,
+      "id": "v1-0091"
+    },
+    {
+      "capacity": 4,
+      "tubes": [
+        {
+          "colors": [
+            2,
+            3,
+            4,
+            1
+          ]
+        },
+        {
+          "colors": [
+            1,
+            2,
+            4,
+            3
+          ]
+        },
+        {
+          "colors": [
+            2,
+            1,
+            4,
+            2
+          ]
+        },
+        {
+          "colors": [
+            4,
+            1,
+            3,
+            3
+          ]
+        },
+        {
+          "colors": []
+        },
+        {
+          "colors": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 0,
+          "to": 4
+        },
+        {
+          "from": 1,
+          "to": 5
+        },
+        {
+          "from": 0,
+          "to": 1
+        },
+        {
+          "from": 0,
+          "to": 5
+        },
+        {
+          "from": 2,
+          "to": 0
+        },
+        {
+          "from": 3,
+          "to": 5
+        },
+        {
+          "from": 3,
+          "to": 4
+        },
+        {
+          "from": 1,
+          "to": 3
+        },
+        {
+          "from": 0,
+          "to": 1
+        },
+        {
+          "from": 2,
+          "to": 3
+        },
+        {
+          "from": 2,
+          "to": 4
+        },
+        {
+          "from": 1,
+          "to": 2
+        },
+        {
+          "from": 1,
+          "to": 4
+        }
+      ],
+      "minimum_pours": 13,
+      "id": "v1-0092"
+    },
+    {
+      "capacity": 4,
+      "tubes": [
+        {
+          "colors": [
+            1,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "colors": [
+            1,
+            4,
+            2,
+            3
+          ]
+        },
+        {
+          "colors": [
+            2,
+            3,
+            2,
+            4
+          ]
+        },
+        {
+          "colors": [
+            4,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "colors": []
+        },
+        {
+          "colors": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 0,
+          "to": 4
+        },
+        {
+          "from": 0,
+          "to": 5
+        },
+        {
+          "from": 1,
+          "to": 5
+        },
+        {
+          "from": 2,
+          "to": 4
+        },
+        {
+          "from": 2,
+          "to": 1
+        },
+        {
+          "from": 2,
+          "to": 5
+        },
+        {
+          "from": 1,
+          "to": 2
+        },
+        {
+          "from": 1,
+          "to": 4
+        },
+        {
+          "from": 0,
+          "to": 1
+        },
+        {
+          "from": 3,
+          "to": 5
+        },
+        {
+          "from": 3,
+          "to": 2
+        },
+        {
+          "from": 3,
+          "to": 1
+        },
+        {
+          "from": 3,
+          "to": 4
+        }
+      ],
+      "minimum_pours": 13,
+      "id": "v1-0093"
+    },
+    {
+      "capacity": 4,
+      "tubes": [
+        {
+          "colors": [
+            1,
+            4,
+            4,
+            3
+          ]
+        },
+        {
+          "colors": [
+            2,
+            1,
+            4,
+            3
+          ]
+        },
+        {
+          "colors": [
+            3,
+            2,
+            1,
+            3
+          ]
+        },
+        {
+          "colors": [
+            2,
+            1,
+            2,
+            4
+          ]
+        },
+        {
+          "colors": []
+        },
+        {
+          "colors": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 0,
+          "to": 4
+        },
+        {
+          "from": 0,
+          "to": 5
+        },
+        {
+          "from": 1,
+          "to": 4
+        },
+        {
+          "from": 1,
+          "to": 5
+        },
+        {
+          "from": 1,
+          "to": 0
+        },
+        {
+          "from": 2,
+          "to": 4
+        },
+        {
+          "from": 2,
+          "to": 0
+        },
+        {
+          "from": 1,
+          "to": 2
+        },
+        {
+          "from": 3,
+          "to": 5
+        },
+        {
+          "from": 3,
+          "to": 2
+        },
+        {
+          "from": 3,
+          "to": 0
+        },
+        {
+          "from": 2,
+          "to": 3
+        },
+        {
+          "from": 2,
+          "to": 4
+        }
+      ],
+      "minimum_pours": 13,
+      "id": "v1-0094"
+    },
+    {
+      "capacity": 4,
+      "tubes": [
+        {
+          "colors": [
+            2,
+            3,
+            1,
+            4
+          ]
+        },
+        {
+          "colors": [
+            3,
+            4,
+            3,
+            1
+          ]
+        },
+        {
+          "colors": [
+            1,
+            4,
+            1,
+            2
+          ]
+        },
+        {
+          "colors": [
+            4,
+            2,
+            3,
+            2
+          ]
+        },
+        {
+          "colors": []
+        },
+        {
+          "colors": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 0,
+          "to": 4
+        },
+        {
+          "from": 0,
+          "to": 5
+        },
+        {
+          "from": 1,
+          "to": 5
+        },
+        {
+          "from": 1,
+          "to": 0
+        },
+        {
+          "from": 1,
+          "to": 4
+        },
+        {
+          "from": 0,
+          "to": 1
+        },
+        {
+          "from": 2,
+          "to": 0
+        },
+        {
+          "from": 2,
+          "to": 5
+        },
+        {
+          "from": 2,
+          "to": 4
+        },
+        {
+          "from": 2,
+          "to": 5
+        },
+        {
+          "from": 3,
+          "to": 0
+        },
+        {
+          "from": 3,
+          "to": 1
+        },
+        {
+          "from": 3,
+          "to": 0
+        },
+        {
+          "from": 3,
+          "to": 4
+        }
+      ],
+      "minimum_pours": 14,
+      "id": "v1-0095"
+    },
+    {
+      "capacity": 4,
+      "tubes": [
+        {
+          "colors": [
+            4,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "colors": [
+            2,
+            1,
+            3,
+            1
+          ]
+        },
+        {
+          "colors": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "colors": [
+            1,
+            3,
+            4,
+            2
+          ]
+        },
+        {
+          "colors": []
+        },
+        {
+          "colors": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 0,
+          "to": 4
+        },
+        {
+          "from": 0,
+          "to": 5
+        },
+        {
+          "from": 2,
+          "to": 4
+        },
+        {
+          "from": 2,
+          "to": 5
+        },
+        {
+          "from": 0,
+          "to": 2
+        },
+        {
+          "from": 0,
+          "to": 4
+        },
+        {
+          "from": 3,
+          "to": 2
+        },
+        {
+          "from": 3,
+          "to": 4
+        },
+        {
+          "from": 3,
+          "to": 5
+        },
+        {
+          "from": 1,
+          "to": 3
+        },
+        {
+          "from": 1,
+          "to": 5
+        },
+        {
+          "from": 1,
+          "to": 3
+        },
+        {
+          "from": 2,
+          "to": 1
+        },
+        {
+          "from": 2,
+          "to": 3
+        }
+      ],
+      "minimum_pours": 14,
+      "id": "v1-0096"
+    },
+    {
+      "capacity": 4,
+      "tubes": [
+        {
+          "colors": [
+            4,
+            2,
+            3,
+            2
+          ]
+        },
+        {
+          "colors": [
+            3,
+            4,
+            2,
+            1
+          ]
+        },
+        {
+          "colors": [
+            3,
+            2,
+            1,
+            4
+          ]
+        },
+        {
+          "colors": [
+            1,
+            4,
+            1,
+            3
+          ]
+        },
+        {
+          "colors": []
+        },
+        {
+          "colors": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 0,
+          "to": 4
+        },
+        {
+          "from": 0,
+          "to": 5
+        },
+        {
+          "from": 0,
+          "to": 4
+        },
+        {
+          "from": 2,
+          "to": 0
+        },
+        {
+          "from": 3,
+          "to": 5
+        },
+        {
+          "from": 3,
+          "to": 2
+        },
+        {
+          "from": 3,
+          "to": 0
+        },
+        {
+          "from": 1,
+          "to": 3
+        },
+        {
+          "from": 1,
+          "to": 4
+        },
+        {
+          "from": 1,
+          "to": 0
+        },
+        {
+          "from": 1,
+          "to": 5
+        },
+        {
+          "from": 2,
+          "to": 3
+        },
+        {
+          "from": 2,
+          "to": 4
+        },
+        {
+          "from": 2,
+          "to": 5
+        }
+      ],
+      "minimum_pours": 14,
+      "id": "v1-0097"
+    },
+    {
+      "capacity": 4,
+      "tubes": [
+        {
+          "colors": [
+            3,
+            1,
+            4,
+            2
+          ]
+        },
+        {
+          "colors": [
+            3,
+            1,
+            1,
+            4
+          ]
+        },
+        {
+          "colors": [
+            2,
+            4,
+            1,
+            2
+          ]
+        },
+        {
+          "colors": [
+            3,
+            4,
+            3,
+            2
+          ]
+        },
+        {
+          "colors": []
+        },
+        {
+          "colors": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 0,
+          "to": 4
+        },
+        {
+          "from": 0,
+          "to": 5
+        },
+        {
+          "from": 1,
+          "to": 5
+        },
+        {
+          "from": 0,
+          "to": 1
+        },
+        {
+          "from": 2,
+          "to": 4
+        },
+        {
+          "from": 3,
+          "to": 4
+        },
+        {
+          "from": 0,
+          "to": 3
+        },
+        {
+          "from": 1,
+          "to": 0
+        },
+        {
+          "from": 2,
+          "to": 0
+        },
+        {
+          "from": 2,
+          "to": 5
+        },
+        {
+          "from": 2,
+          "to": 4
+        },
+        {
+          "from": 3,
+          "to": 1
+        },
+        {
+          "from": 3,
+          "to": 5
+        },
+        {
+          "from": 1,
+          "to": 3
+        }
+      ],
+      "minimum_pours": 14,
+      "id": "v1-0098"
+    },
+    {
+      "capacity": 4,
+      "tubes": [
+        {
+          "colors": [
+            1,
+            4,
+            3,
+            4
+          ]
+        },
+        {
+          "colors": [
+            2,
+            1,
+            3,
+            2
+          ]
+        },
+        {
+          "colors": [
+            3,
+            4,
+            1,
+            2
+          ]
+        },
+        {
+          "colors": [
+            1,
+            2,
+            4,
+            3
+          ]
+        },
+        {
+          "colors": []
+        },
+        {
+          "colors": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 0,
+          "to": 4
+        },
+        {
+          "from": 0,
+          "to": 5
+        },
+        {
+          "from": 0,
+          "to": 4
+        },
+        {
+          "from": 3,
+          "to": 5
+        },
+        {
+          "from": 3,
+          "to": 4
+        },
+        {
+          "from": 1,
+          "to": 3
+        },
+        {
+          "from": 1,
+          "to": 5
+        },
+        {
+          "from": 1,
+          "to": 0
+        },
+        {
+          "from": 2,
+          "to": 1
+        },
+        {
+          "from": 2,
+          "to": 0
+        },
+        {
+          "from": 2,
+          "to": 4
+        },
+        {
+          "from": 2,
+          "to": 5
+        },
+        {
+          "from": 3,
+          "to": 1
+        },
+        {
+          "from": 0,
+          "to": 3
+        }
+      ],
+      "minimum_pours": 14,
+      "id": "v1-0099"
+    },
+    {
+      "capacity": 4,
+      "tubes": [
+        {
+          "colors": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "colors": [
+            3,
+            4,
+            2,
+            4
+          ]
+        },
+        {
+          "colors": [
+            3,
+            2,
+            1,
+            3
+          ]
+        },
+        {
+          "colors": [
+            1,
+            2,
+            1,
+            4
+          ]
+        },
+        {
+          "colors": []
+        },
+        {
+          "colors": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 0,
+          "to": 4
+        },
+        {
+          "from": 1,
+          "to": 4
+        },
+        {
+          "from": 1,
+          "to": 5
+        },
+        {
+          "from": 1,
+          "to": 4
+        },
+        {
+          "from": 0,
+          "to": 1
+        },
+        {
+          "from": 0,
+          "to": 5
+        },
+        {
+          "from": 2,
+          "to": 1
+        },
+        {
+          "from": 2,
+          "to": 0
+        },
+        {
+          "from": 2,
+          "to": 5
+        },
+        {
+          "from": 1,
+          "to": 2
+        },
+        {
+          "from": 3,
+          "to": 4
+        },
+        {
+          "from": 3,
+          "to": 0
+        },
+        {
+          "from": 3,
+          "to": 5
+        },
+        {
+          "from": 0,
+          "to": 3
+        }
+      ],
+      "minimum_pours": 14,
+      "id": "v1-0100"
+    }
+  ]
+}

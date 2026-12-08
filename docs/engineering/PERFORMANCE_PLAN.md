@@ -1,0 +1,2 @@
+# Performance
+Use Unity Profiler and real-device profiling. 60fps mid-range, 30fps low-end provisional floor; aim cold startup <4s mid-range and no >100ms hint UI stall. Measure memory, GC, thermal behavior and package size on representative devices. Replace starter full UI rebuild with pooled views; animate via bounded tweens/masks and avoid expensive real fluid physics. Cache validated levels, run bounded async solver, avoid per-frame allocation. Set final budgets based on measured devices, not assumptions.

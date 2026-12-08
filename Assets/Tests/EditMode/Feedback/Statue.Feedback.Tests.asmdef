@@ -1,0 +1,12 @@
+{
+  "name": "Statue.Feedback.Tests",
+  "references": [
+    "Statue.WaterSort.Presentation"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ]
+}

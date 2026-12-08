@@ -1,0 +1,46 @@
+R02 offline comparative prototype, 2026-12-07
+Working directory project root
+Python 3.10.12
+Google Chrome for Testing 159.0.8154.6 (existing Linux headless shell)
+
+Command
+python3 docs/research/reef-playtest-smoke.py ~/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell
+
+Exit code 0
+PASS: moderator setup
+PASS: reef board 1 placement and revisit
+PASS: reef board 1 persisted after Chromium relaunch
+PASS: reef board 1 reset
+PASS: reef board 2 full flow
+PASS: plain board 1 full flow
+PASS: plain board 2 full flow
+PASS: 7 Chromium smoke cases
+
+The script loads a temporary copy of the HTML over a file URL, clicks real DOM
+controls and checks a 320px-wide configured Chromium viewport. It checks invalid
+move rejection, undo, restart, reward delivery, condition-specific navigation,
+placement choice, revisit, local storage, fresh reset and session completion.
+The browser test bypasses confirmation with its controlled test response.
+
+An independent run with PYTHONDONTWRITEBYTECODE=1 python3 and tools.levels.solve
+parsed the three inline study layouts, checked shortest solutions, and compared
+tube-permutation canonical layouts with the accepted catalog.
+PASS: Opening 1, shortest solution 5 pours; exact layout in app catalog: False
+PASS: Opening 2, shortest solution 5 pours; exact layout in app catalog: False
+PASS: Second puzzle, shortest solution 3 pours; exact layout in app catalog: False
+
+Source provenance
+The self-contained prototype, its CSS shapes and its study layouts were authored
+by Codex on 2026-12-07 from GAME_DESIGN.md and the comparative protocol for
+Project Statue. No competitor imagery, code, layouts, packaged assets, fonts,
+audio or external libraries were imported. Human similarity review is pending.
+
+SHA-256
+9b9053bc70d3c7ccd4b3ab01d4edec4dbb61194e237e80bfbf2124dea1b0f93e  docs/research/reef-playtest.html
+a1837d1b1b46da8d794b2cdb686ade8d58c3c2aa27db9d785b849288b617ac46  docs/research/reef-playtest-smoke.py
+f207f2006fb3090b2b2f50a7abab464e3b6e833f739241f0f01b5bf92856e5ba  Assets/Games/WaterSort/Resources/levels.json
+
+Evidence limits
+Linux Chromium smoke and Python shortest-path checks for the three study boards.
+Moderated sessions, target-device/browser preflight and a hands-on retail-app
+comparison require separate execution. No Unity or human evidence.

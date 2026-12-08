@@ -1,0 +1,2 @@
+# Store listing draft — internal only
+Working title Reef Sort (not cleared). Positioning draft: “Sort colorful puzzles and restore a reef of your own.” Use honest captures of the actual game, no misleading before/after, no competitor name or protected artwork. Screenshot sequence: gameplay, satisfying pour, restored reef choice, varied levels, offline progress. Test icon and screenshots with users; localize after language review. Final name/keywords/legal and actual media pending.

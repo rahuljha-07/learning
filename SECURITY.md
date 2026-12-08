@@ -1,0 +1,2 @@
+# Security
+No personal accounts, payment data, or live network SDKs in initial build. Local saves are not tamper-proof. Do not commit secrets or signing keys. Validate imported content; bound solver work; ensure mock purchase/debug controls are excluded in public builds. Review dependencies before release. Report vulnerabilities privately to both founders; establish support contact before publication. Review telemetry and data retention before adding remote services.

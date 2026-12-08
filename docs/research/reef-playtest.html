@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <title>Water Sort playtest</title>
+  <style>
+    :root {
+      font: 100%/1.45 system-ui, sans-serif;
+      color: #e8f7f3;
+      background: #09202b;
+    }
+
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; }
+    main {
+      width: min(100%, 30rem);
+      margin-inline: auto;
+      padding: max(1rem, env(safe-area-inset-top))
+        max(1rem, env(safe-area-inset-right))
+        max(1rem, env(safe-area-inset-bottom))
+        max(1rem, env(safe-area-inset-left));
+    }
+
+    h1, h2, p { margin-block: 0 0.7rem; }
+    h1 { font-size: 1.55rem; }
+    h2 { font-size: 1.25rem; }
+    p { color: #b8d8d5; }
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      margin-block-end: 1rem;
+    }
+    .header h1 { margin: 0; }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+    .header .actions { align-items: center; }
+    button, .launch {
+      font: inherit;
+      font-weight: 650;
+      min-height: 48px;
+      padding: 0.5rem 0.75rem;
+      border: 1px solid #56868a;
+      border-radius: 0.55rem;
+      color: inherit;
+      background: #143441;
+      cursor: pointer;
+    }
+    .launch { display: inline-flex; align-items: center; text-decoration: none; }
+    :focus-visible { outline: 3px solid #f7be45; outline-offset: 3px; }
+    button:disabled { opacity: 0.52; cursor: default; }
+    button[aria-pressed="true"] { border-color: #f7be45; box-shadow: inset 0 0 0 1px #f7be45; }
+    .primary { background: #d6f4ec; color: #09202b; border-color: #d6f4ec; }
+    .board {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 4rem));
+      justify-content: center;
+      gap: 0.55rem;
+      margin: 1.5rem 0 0.9rem;
+    }
+    .tube {
+      min-width: 0;
+      padding: 0.38rem 0.28rem;
+      background: transparent;
+      border-color: transparent;
+    }
+    .glass {
+      display: grid;
+      grid-template-rows: repeat(4, 1.46rem);
+      overflow: hidden;
+      margin: 0.4rem 0;
+      background: #133540;
+      border: 2px solid #88b8b9;
+      border-top: 0;
+      border-radius: 0 0 1rem 1rem;
+    }
+    .layer { display: grid; place-items: center; font-weight: 800; line-height: 1; }
+    .layer.a { background: #f48088; color: #24151a; }
+    .layer.b { background: #6cddd0; color: #09202b; }
+    .status { min-height: 2.8em; }
+    .reef {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: end;
+      gap: 0.8rem;
+      min-height: 10rem;
+      margin: 0.75rem 0;
+      padding: 1.25rem 0.7rem 0.75rem;
+      border-radius: 0.8rem;
+      background: linear-gradient(150deg, #20636b, #1d475b 67%, #5d6e69 68%, #738277);
+    }
+    .location { text-align: center; min-width: 0; }
+    .slot {
+      display: grid;
+      justify-items: center;
+      align-content: end;
+      gap: 0.25rem;
+      width: 100%;
+      min-height: 6rem;
+      background: #0e3345;
+    }
+    .form {
+      display: block;
+      width: 2.8rem;
+      height: 2.5rem;
+      visibility: hidden;
+    }
+    .coral {
+      visibility: visible;
+      background: #f48088;
+      clip-path: polygon(41% 100%, 41% 56%, 15% 45%, 5% 21%, 17% 15%, 28% 36%,
+        41% 41%, 41% 5%, 53% 5%, 53% 49%, 69% 36%, 71% 12%, 83% 12%, 81% 29%,
+        91% 24%, 96% 33%, 79% 45%, 61% 59%, 61% 100%);
+    }
+    .kelp {
+      visibility: visible;
+      background: #9add77;
+      clip-path: polygon(46% 100%, 39% 80%, 30% 53%, 48% 31%, 42% 5%, 54% 1%, 64% 33%,
+        47% 56%, 58% 85%, 67% 58%, 83% 37%, 92% 39%, 79% 60%, 71% 84%, 67% 100%);
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section id="setup">
+      <h1>Water Sort playtest setup</h1>
+      <p>Choose a condition and opening board for the assigned order. A new session clears that condition's demo progress in this browser.</p>
+      <div class="actions">
+        <a class="launch" href="?variant=reef&amp;board=1&amp;fresh=1">A · Board 1</a>
+        <a class="launch" href="?variant=reef&amp;board=2&amp;fresh=1">A · Board 2</a>
+        <a class="launch" href="?variant=plain&amp;board=1&amp;fresh=1">B · Board 1</a>
+        <a class="launch" href="?variant=plain&amp;board=2&amp;fresh=1">B · Board 2</a>
+      </div>
+    </section>
+
+    <section id="study" hidden>
+      <header class="header">
+        <h1>Water Sort</h1>
+        <div class="actions">
+          <span id="balance" aria-live="polite"></span>
+          <button id="open-reef" type="button" hidden>Reef</button>
+        </div>
+      </header>
+
+      <section id="puzzle">
+        <h2 id="level-title" tabindex="-1">Puzzle</h2>
+        <p>Tap a tube, then pour into an empty tube or one with the same top layer.</p>
+        <div class="board" id="board" aria-label="Puzzle tubes"></div>
+        <p class="status" id="puzzle-message" role="status"></p>
+        <div class="actions">
+          <button id="undo" type="button">Undo</button>
+          <button id="restart" type="button">Restart</button>
+        </div>
+      </section>
+
+      <section id="result" hidden>
+        <h2 id="result-title" tabindex="-1">Puzzle complete</h2>
+        <p>10 coins earned.</p>
+        <div class="actions">
+          <button id="reward-reef" class="primary" type="button" hidden>Visit reef</button>
+          <button id="next" type="button">Continue</button>
+        </div>
+      </section>
+
+      <section id="reef-panel" hidden>
+        <h2 id="reef-title" tabindex="-1">Your reef</h2>
+        <p id="reef-message" role="status"></p>
+        <div class="actions" id="objects">
+          <button type="button" data-object="coral" aria-pressed="false">Coral</button>
+          <button type="button" data-object="kelp" aria-pressed="false">Kelp</button>
+        </div>
+        <div class="reef">
+          <div class="location">
+            <button class="slot" type="button" data-slot="left">
+              <span class="form" aria-hidden="true"></span>
+              <span class="slot-label">Left site</span>
+            </button>
+          </div>
+          <div class="location">
+            <button class="slot" type="button" data-slot="right">
+              <span class="form" aria-hidden="true"></span>
+              <span class="slot-label">Right site</span>
+            </button>
+          </div>
+        </div>
+        <button id="leave-reef" class="primary" type="button">Continue</button>
+      </section>
+
+      <section id="end" hidden>
+        <h2 id="end-title" tabindex="-1">Session complete</h2>
+        <p>Both puzzles are complete.</p>
+      </section>
+    </section>
+  </main>
+
+  <script>
+    "use strict";
+
+    const params = new URLSearchParams(location.search);
+    const variant = params.get("variant");
+    const entry = params.get("board");
+    if (["reef", "plain"].includes(variant) && ["1", "2"].includes(entry)) {
+      startStudy(variant, entry, params.get("fresh") === "1");
+    }
+
+    function startStudy(variant, entry, fresh) {
+      const capacity = 4;
+      const openingBoards = {
+        "1": [[1, 1, 2, 2], [1, 2, 1, 2], [], []],
+        "2": [[1, 2, 2, 1], [2, 1, 1, 2], [], []]
+      };
+      const nextBoard = [[1, 1, 2, 2], [2, 2, 1, 1], [], []];
+      const boards = [openingBoards[entry], nextBoard];
+      const withReef = variant === "reef";
+      const storageKey = "statue-reef-playtest-v1-" + variant + "-" + entry;
+      const byId = id => document.getElementById(id);
+      const objectNames = { coral: "Coral", kelp: "Kelp" };
+      const layers = { 1: ["A", "a"], 2: ["B", "b"] };
+      const panels = ["puzzle", "result", "reef-panel", "end"];
+      const tubeButtons = [];
+      let progress = { completed: 0, placement: null };
+      try {
+        if (fresh) {
+          localStorage.removeItem(storageKey);
+          const clean = new URL(location.href);
+          clean.searchParams.delete("fresh");
+          history.replaceState(null, "", clean.href);
+        } else {
+          const saved = JSON.parse(localStorage.getItem(storageKey));
+          if (saved && Number.isInteger(saved.completed) && saved.completed >= 0 &&
+              saved.completed <= boards.length) {
+            progress.completed = saved.completed;
+            const placed = saved.placement;
+            if (withReef && saved.completed > 0 && placed &&
+                Object.hasOwn(objectNames, placed.object) && ["left", "right"].includes(placed.slot)) {
+              progress.placement = { object: placed.object, slot: placed.slot };
+            }
+          }
+        }
+      } catch {
+        // Private browser contexts may restrict storage. The current session still works.
+      }
+
+      let board = [];
+      let historyStack = [];
+      let selection = null;
+      let selectedObject = null;
+      let reefOrigin = "puzzle";
+
+      function save() {
+        try {
+          localStorage.setItem(storageKey, JSON.stringify(progress));
+        } catch {
+          // The moderator can record if progress is unavailable after reload.
+        }
+      }
+
+      function show(panel, heading) {
+        for (const id of panels) byId(id).hidden = id !== panel;
+        byId("open-reef").hidden = !withReef || progress.completed === 0 || panel === "reef-panel";
+        byId(heading).focus();
+      }
+
+      function updateProgress() {
+        byId("balance").textContent = progress.completed * 10 + " coins";
+      }
+
+      function startPuzzle() {
+        if (progress.completed === boards.length) {
+          show("end", "end-title");
+          return;
+        }
+        board = boards[progress.completed].map(tube => tube.slice());
+        historyStack = [];
+        selection = null;
+        byId("level-title").textContent = "Puzzle " + (progress.completed + 1);
+        byId("puzzle-message").textContent = "";
+        renderBoard();
+        show("puzzle", "level-title");
+      }
+
+      function renderBoard() {
+        for (const [index, tube] of board.entries()) {
+          const button = tubeButtons[index];
+          const topFirst = tube.map(value => layers[value][0]).reverse();
+          button.setAttribute("aria-label", "Tube " + (index + 1) + ", " +
+            (topFirst.length ? "top to bottom " + topFirst.join(", ") : "empty"));
+          button.setAttribute("aria-pressed", selection === index);
+          const cells = [];
+          for (let row = capacity - 1; row >= 0; row--) {
+            const cell = document.createElement("span");
+            cell.className = "layer";
+            if (row < tube.length) {
+              const [symbol, style] = layers[tube[row]];
+              cell.textContent = symbol;
+              cell.classList.add(style);
+            }
+            cells.push(cell);
+          }
+          button.querySelector(".glass").replaceChildren(...cells);
+        }
+        byId("undo").disabled = historyStack.length === 0;
+        byId("restart").disabled = historyStack.length === 0;
+      }
+
+      function selectTube(index) {
+        if (byId("puzzle").hidden) return;
+        const message = byId("puzzle-message");
+        if (selection === null || selection === index) {
+          selection = selection === null && board[index].length ? index : null;
+          message.textContent = selection === null ? "Choose a tube with liquid." : "Choose a destination.";
+        } else {
+          const source = board[selection];
+          const target = board[index];
+          const top = source.at(-1);
+          if (target.length === capacity || (target.length && target.at(-1) !== top)) {
+            message.textContent = "That tube is full or has a different top layer.";
+          } else {
+            let matching = 0;
+            while (source[source.length - 1 - matching] === top) matching++;
+            const amount = Math.min(matching, capacity - target.length);
+            historyStack.push(board.map(tube => tube.slice()));
+            target.push(...source.splice(source.length - amount));
+            selection = null;
+            message.textContent = "Poured " + amount + (amount === 1 ? " layer." : " layers.");
+            if (board.every(tube => !tube.length ||
+                (tube.length === capacity && tube.every(color => color === tube[0])))) {
+              progress.completed++;
+              save();
+              updateProgress();
+              byId("reward-reef").hidden = !withReef || Boolean(progress.placement);
+              byId("next").classList.toggle("primary", byId("reward-reef").hidden);
+              show("result", "result-title");
+            }
+          }
+        }
+        renderBoard();
+      }
+
+      function renderReef() {
+        const placement = progress.placement;
+        byId("objects").hidden = Boolean(placement);
+        for (const choice of document.querySelectorAll("[data-object]")) {
+          choice.setAttribute("aria-pressed", choice.dataset.object === selectedObject);
+        }
+        for (const site of document.querySelectorAll("[data-slot]")) {
+          const object = placement?.slot === site.dataset.slot ? placement.object : null;
+          const name = site.dataset.slot === "left" ? "Left site" : "Right site";
+          site.querySelector(".slot-label").textContent = object ? objectNames[object] + " · " + name : name;
+          site.querySelector(".form").className = object ? "form " + object : "form";
+          site.disabled = Boolean(placement) || !selectedObject;
+        }
+        byId("reef-message").textContent = placement
+          ? objectNames[placement.object] + " is growing here."
+          : selectedObject ? "Choose a site for the " + objectNames[selectedObject].toLowerCase() + "."
+          : "You earned a restoration. Choose what to place.";
+      }
+
+      function openReef(origin) {
+        if (!withReef || progress.completed === 0) return;
+        reefOrigin = origin;
+        selectedObject = null;
+        renderReef();
+        byId("leave-reef").textContent = origin === "result" ? "Continue" : "Back";
+        show("reef-panel", "reef-title");
+      }
+
+      for (let index = 0; index < boards[0].length; index++) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "tube";
+        button.innerHTML = '<span class="glass" aria-hidden="true"></span>' + (index + 1);
+        button.addEventListener("click", () => selectTube(index));
+        byId("board").append(button);
+        tubeButtons.push(button);
+      }
+      byId("undo").addEventListener("click", () => {
+        if (historyStack.length === 0) return;
+        board = historyStack.pop();
+        selection = null;
+        byId("puzzle-message").textContent = "Pour undone.";
+        renderBoard();
+        if (byId("undo").disabled) tubeButtons[0].focus();
+      });
+      byId("restart").addEventListener("click", () => {
+        if (window.confirm("Restart this puzzle?")) startPuzzle();
+      });
+      byId("next").addEventListener("click", startPuzzle);
+      byId("reward-reef").addEventListener("click", () => openReef("result"));
+      byId("open-reef").addEventListener("click", () => {
+        if (byId("reef-panel").hidden) openReef(panels.find(id => !byId(id).hidden));
+      });
+      byId("leave-reef").addEventListener("click", () => {
+        if (reefOrigin === "result") startPuzzle();
+        else if (reefOrigin === "end") show("end", "end-title");
+        else show("puzzle", "level-title");
+      });
+      for (const choice of document.querySelectorAll("[data-object]")) {
+        choice.addEventListener("click", () => {
+          selectedObject = choice.dataset.object;
+          renderReef();
+        });
+      }
+      for (const site of document.querySelectorAll("[data-slot]")) {
+        site.addEventListener("click", () => {
+          if (!selectedObject || progress.placement) return;
+          progress.placement = { object: selectedObject, slot: site.dataset.slot };
+          save();
+          renderReef();
+          byId("leave-reef").focus();
+        });
+      }
+
+      byId("setup").hidden = true;
+      byId("study").hidden = false;
+      updateProgress();
+      startPuzzle();
+    }
+  </script>
+</body>
+</html>

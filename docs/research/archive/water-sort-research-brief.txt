@@ -1,0 +1,2140 @@
+# Deep Research: Building a Commercially Competitive Water Sort Mobile Game and a Reusable Casual Gaming Framework
+
+## 1. Background and Objective
+
+We are two experienced software developers planning to establish a mobile gaming studio.
+
+We have experience with software engineering, AI coding agents, open-source repositories, third-party APIs, existing software templates and automated development workflows.
+
+We have already investigated the casual mobile gaming business model and have finalized Water Sort Puzzle as our first game.
+
+Do not restart the research on which industry or game category we should enter.
+
+Our objective is to:
+
+1. Build a high-quality, commercially competitive Water Sort mobile game.
+2. Monetize it primarily through advertising and optionally through in-app purchases.
+3. Target international audiences while operating primarily from India.
+4. Develop a reusable gaming framework that accelerates future casual game development.
+5. Eventually operate a portfolio of games rather than depend on a single successful game.
+
+We want to reach a stage where two developers, supported by AI coding agents and reusable components, can develop subsequent simple games within approximately 7–14 days, excluding necessary external approvals and extended commercial validation.
+
+There is no fixed financial restriction, but we want to avoid unnecessary spending, overengineering and premature hiring.
+
+Conduct extensive internet research and produce an implementation-ready blueprint, not a generic overview.
+
+---
+
+# PART A — MARKET AND COMPETITOR RESEARCH
+
+## 2. Research the Entire Water Sort Gaming Market
+
+Identify at least 40–50 relevant Water Sort games across Google Play and the Apple App Store.
+
+Include:
+
+- Historically successful games.
+- Currently popular games.
+- Recently launched games.
+- Games experiencing rapid download growth.
+- Games developed by independent developers.
+- Games developed by established publishers.
+- Games that achieved limited success.
+- Different variations of Water Sort mechanics.
+
+Investigate adjacent categories such as Ball Sort, Color Sort and liquid puzzle games where they provide relevant product insights.
+
+For each game, collect:
+
+- Game name.
+- Developer and publisher.
+- Direct Google Play and Apple App Store links.
+- Launch date.
+- Last significant update.
+- Lifetime downloads.
+- Recent monthly download estimates.
+- Download trends over the last 3, 6 and 12 months.
+- Estimated in-app purchase revenue.
+- Evidence of advertising monetization.
+- Ratings.
+- Review counts.
+- Supported platforms.
+- Supported languages.
+- Application size.
+- Major features.
+- Gameplay mechanics.
+- Visual design style.
+- Monetization model.
+- Advertising placements.
+- In-app purchase pricing.
+- Unique selling proposition.
+- Evidence of active marketing.
+- Competitive strengths.
+- Competitive weaknesses.
+
+Use platforms such as AppMagic, Sensor Tower, AppBrain, Google Play, Apple App Store and other reliable mobile gaming intelligence sources.
+
+Do not confuse in-app purchase revenue estimates with total game revenue.
+
+Clearly identify information that cannot be verified.
+
+## 3. Deep Competitor Analysis
+
+Select the 10–15 most relevant Water Sort competitors for detailed analysis.
+
+Investigate their complete product experience through publicly accessible gameplay videos, screenshots, store listings, reviews, developer documentation and other available sources.
+
+For each competitor, analyze:
+
+- App icon.
+- Splash screen.
+- Loading screen.
+- First-time user experience.
+- Tutorial.
+- Home screen.
+- Level selection.
+- Gameplay screen.
+- Game controls.
+- Settings.
+- Daily challenges.
+- Reward systems.
+- Level completion.
+- Level failure.
+- Hint systems.
+- Undo systems.
+- Additional tube mechanics.
+- Difficulty progression.
+- Themes.
+- Customization.
+- Sound effects.
+- Background music.
+- Visual effects.
+- Animations.
+- Advertising placements.
+- Purchase screens.
+- Offline functionality.
+- Player retention mechanisms.
+- Notifications.
+- Accessibility.
+- Overall product polish.
+
+Create a detailed feature comparison matrix showing which competitors offer each feature.
+
+Explain which features are common across successful games and which represent meaningful differentiation.
+
+Include direct links to screenshots and gameplay videos wherever available.
+
+Do not claim to have installed or personally tested an application unless that actually occurred.
+
+## 4. Analyze Customer Reviews and Complaints
+
+Collect and analyze a substantial sample of actual customer reviews from competing Water Sort games.
+
+Include positive, neutral and negative reviews.
+
+Where available, prioritize recent reviews and compare recurring complaints over time.
+
+Investigate issues such as:
+
+- Excessive advertisements.
+- Advertisements interrupting gameplay.
+- Advertisements appearing too frequently.
+- Misleading advertisements.
+- Difficult or apparently impossible levels.
+- Repetitive levels.
+- Forced purchases.
+- Insufficient undo options.
+- Poor hint systems.
+- Limited color differentiation.
+- Problems for color-blind players.
+- Battery consumption.
+- Device heating.
+- Slow performance.
+- Crashes.
+- Lost progress.
+- Forced internet connectivity.
+- Poor animations.
+- Unresponsive touch controls.
+- Inconsistent pouring behavior.
+- Distracting backgrounds.
+- Lack of customization.
+- Lack of engaging progression.
+- Poor sound effects.
+- Lack of new challenges.
+
+For every major complaint, provide:
+
+- Competitor name.
+- Supporting review evidence.
+- Frequency within the sampled reviews.
+- Severity.
+- Potential impact on retention.
+- Recommended solution.
+- Estimated implementation complexity.
+
+Distinguish recurring problems from isolated complaints.
+
+Create a prioritized customer pain-point backlog.
+
+---
+
+# PART B — GAME DESIGN AND PRODUCT SPECIFICATION
+
+## 5. Define Our Water Sort Game
+
+Based on actual competitor research, propose the strongest version of Water Sort that we can realistically build.
+
+Do not simply suggest copying the most successful competitor.
+
+Define:
+
+- Target audience.
+- Intended countries.
+- Target age group.
+- Game positioning.
+- Core gameplay experience.
+- Primary player motivation.
+- Unique selling proposition.
+- Visual identity.
+- Intended session duration.
+- Expected replayability.
+- Commercial differentiation.
+
+Propose multiple differentiated concepts, such as:
+
+- Minimalist and relaxing Water Sort.
+- Satisfying premium-looking liquid simulations.
+- Water Sort combined with room or aquarium restoration.
+- Water Sort with collectible themes.
+- Water Sort with daily competitive puzzles.
+- Water Sort with alternative puzzle mechanics.
+
+These are examples only. Discover better concepts if the evidence supports them.
+
+Compare each concept based on development effort, visual appeal, retention potential, monetization potential and competitive differentiation.
+
+Recommend one primary direction for our first release.
+
+## 6. Create the Complete Game Design Document
+
+Produce a complete GDD covering every gameplay rule and interaction.
+
+Define:
+
+- Number of tubes.
+- Tube capacity.
+- Number of colors.
+- Empty tubes.
+- Legal moves.
+- Illegal moves.
+- Pouring rules.
+- Color matching rules.
+- Partial pouring.
+- Multiple-unit pouring.
+- Tube selection and deselection.
+- Moving between tubes.
+- Level completion conditions.
+- Failure and stuck-state conditions.
+- Restart.
+- Undo.
+- Hint.
+- Adding an extra tube.
+- Handling completed tubes.
+- Multiple simultaneous input attempts.
+- Handling interactions during animations.
+- Game pause.
+- Application backgrounding.
+- Interrupted gameplay.
+- Offline gameplay.
+- Save and resume.
+- Progression.
+- Rewards.
+- Tutorial behavior.
+
+Investigate variations in Water Sort rules across competing games.
+
+Recommend exact rules for our implementation and explain why.
+
+Provide example puzzle states and valid move sequences.
+
+Define the distinction between a solved puzzle, an unsolvable puzzle, a recoverable stuck state and a state where the player needs to undo earlier moves.
+
+The specification must be detailed enough that two developers independently implementing it would produce consistent gameplay behavior.
+
+## 7. Feature Requirements and Release Planning
+
+Create a comprehensive feature inventory.
+
+Investigate features including:
+
+- Core Water Sort gameplay.
+- Unlimited or large numbers of levels.
+- Undo.
+- Restart.
+- Hints.
+- Additional tubes.
+- Daily challenges.
+- Weekly challenges.
+- Daily rewards.
+- Streaks.
+- Achievements.
+- Collections.
+- Unlockable tube designs.
+- Custom backgrounds.
+- Color palettes.
+- Relaxing mode.
+- Timed mode.
+- Hard mode.
+- Special puzzle types.
+- Seasonal content.
+- Leaderboards.
+- Cloud saves.
+- Offline mode.
+- Localization.
+- Dark mode.
+- Accessibility.
+- Haptic feedback.
+- Sound settings.
+- Music settings.
+- Advertisement removal.
+- Optional subscriptions.
+- In-app purchases.
+- Cross-promotion of future games.
+
+Classify every feature into:
+
+- P0: Required for core prototype.
+- P1: Required for commercially testable MVP.
+- P2: Required for polished commercial release.
+- P3: Optional post-launch improvement.
+- P4: Unnecessary or commercially unjustified.
+
+For each feature, provide:
+
+- Purpose.
+- Player benefit.
+- Business benefit.
+- Competitor evidence.
+- Development complexity.
+- Dependencies.
+- Estimated developer hours.
+- Reusability across future games.
+- Acceptance criteria.
+
+Identify features that appear attractive but do not justify their development cost.
+
+## 8. Player Progression and Retention
+
+Research how successful Water Sort and casual puzzle games encourage players to return.
+
+Investigate:
+
+- First-session experience.
+- Tutorial length.
+- Early rewards.
+- Difficulty progression.
+- Milestone levels.
+- Daily challenges.
+- Reward streaks.
+- Collectibles.
+- Unlockable cosmetics.
+- Achievement systems.
+- Visual progression.
+- Notification strategies.
+- New content.
+- Relaxation and satisfaction.
+- Player autonomy.
+
+Design the complete player journey for:
+
+- First 30 seconds.
+- First minute.
+- First five minutes.
+- First 10 levels.
+- First 30 levels.
+- First 100 levels.
+- First 1,000 levels.
+- Day 1.
+- Day 7.
+- Day 30.
+
+Recommend where tutorials, rewards, hints and advertisements should be introduced.
+
+Avoid manipulative dark patterns, misleading rewards and excessive monetization.
+
+---
+
+# PART C — UI/UX, ART, ANIMATION AND AUDIO
+
+## 9. Complete UI/UX Research
+
+Research modern mobile puzzle game interfaces and successful Water Sort designs.
+
+Compare multiple visual styles:
+
+- Minimalist.
+- Premium.
+- Colorful.
+- Relaxing.
+- Cartoon.
+- Glassmorphism.
+- Realistic liquid.
+- Dark backgrounds.
+- Light backgrounds.
+- 2D.
+- 2.5D.
+- 3D.
+
+Assess their visual attractiveness, development complexity, readability, performance and suitability for advertising creatives.
+
+Recommend a visual direction based on competitor evidence.
+
+Do not assume that more expensive graphics automatically improve retention.
+
+## 10. Design Every Screen
+
+Create a complete screen inventory and navigation structure.
+
+At minimum, investigate and specify:
+
+1. Splash screen.
+2. Loading screen.
+3. First-time tutorial.
+4. Main menu or direct gameplay entry.
+5. Gameplay screen.
+6. Tube selection state.
+7. Level completion screen.
+8. Level failure or stuck-state screen.
+9. Pause screen.
+10. Restart confirmation.
+11. Hint popup.
+12. Undo interaction.
+13. Extra tube popup.
+14. Daily challenge screen.
+15. Daily reward screen.
+16. Level selection.
+17. Theme selection.
+18. Collection screen.
+19. Settings.
+20. Sound and music settings.
+21. Accessibility settings.
+22. In-app purchase screen.
+23. Advertisement removal screen.
+24. Privacy and consent screen.
+25. Support and feedback.
+26. Offline and connection error states.
+27. Advertisement loading or unavailable states.
+28. Application update states.
+
+For each relevant screen, specify:
+
+- Screen purpose.
+- Layout.
+- Header.
+- Footer.
+- Button placement.
+- Typography.
+- Icons.
+- Colors.
+- Background.
+- Interactive components.
+- User actions.
+- Navigation.
+- Empty states.
+- Error states.
+- Loading states.
+- Animations.
+- Responsive behavior.
+- Accessibility requirements.
+- Advertising placements, if applicable.
+- Reusable UI components.
+
+Recommend which screens should be excluded from the MVP.
+
+Provide visual wireframes or detailed wireframe specifications wherever supported.
+
+Include references to successful existing game interfaces, without copying their proprietary artwork or branding.
+
+## 11. Create a Reusable Design System
+
+Create a design system that can be shared across future games.
+
+Define:
+
+- Color tokens.
+- Typography scale.
+- Button styles.
+- Icon standards.
+- Spacing.
+- Border radius.
+- Shadows.
+- Modal styles.
+- Navigation components.
+- Reward cards.
+- Progress indicators.
+- Shop components.
+- Settings components.
+- Level completion components.
+- Gameplay HUD components.
+- Loading states.
+- Toast messages.
+- Accessibility states.
+- Animation tokens.
+- Sound and haptic tokens.
+
+Provide suggested color palettes with HEX values.
+
+Recommend suitable commercially usable fonts and icon libraries.
+
+Explain how future games can receive completely different visual identities without rewriting shared UI components.
+
+Provide a theme configuration example in JSON or an equivalent data-driven format.
+
+Design for various Android and iOS screen sizes, aspect ratios, notches, safe areas and tablets.
+
+## 12. Complete Animation Research
+
+Investigate what makes Water Sort gameplay visually satisfying.
+
+Analyze actual gameplay footage of successful competitors.
+
+Research and specify animations for:
+
+- Tube selection.
+- Tube lifting.
+- Tube tilting.
+- Tube movement.
+- Liquid pouring.
+- Liquid stream.
+- Liquid surface movement.
+- Liquid layer transitions.
+- Filling and emptying.
+- Tube rotation.
+- Tube return.
+- Invalid moves.
+- Completed tubes.
+- Caps and seals.
+- Particles.
+- Sparkles.
+- Confetti.
+- Level completion.
+- Button interaction.
+- Hint highlighting.
+- Undo.
+- Rewards.
+- Theme transitions.
+- Screen navigation.
+- Loading.
+- Daily challenges.
+
+For each animation, provide:
+
+- Trigger.
+- Starting state.
+- Ending state.
+- Suggested duration.
+- Easing.
+- Sequencing.
+- Interruptibility.
+- Interaction with game state.
+- Performance requirements.
+- Reusable components.
+- Acceptance criteria.
+
+Investigate how to avoid animation-related state corruption, duplicated moves and inconsistent undo behavior.
+
+Provide an animation specification table that can be directly implemented by developers.
+
+## 13. Liquid Rendering and Visual Technology
+
+Investigate different technical approaches to rendering realistic-looking liquid in Water Sort.
+
+Compare:
+
+- Sprite-based liquid layers.
+- Mask-based rendering.
+- Shader-based rendering.
+- Procedural 2D liquid effects.
+- Mesh-based rendering.
+- Render textures.
+- Particle systems.
+- 2.5D rendering.
+- 3D liquid rendering.
+- Physics-based fluid simulation.
+
+For each approach, explain:
+
+- Visual quality.
+- Development effort.
+- Mobile GPU cost.
+- Memory usage.
+- Device compatibility.
+- Animation complexity.
+- Available source code.
+- Available commercial templates.
+- Maintenance requirements.
+- Whether it is appropriate for a two-developer studio.
+
+Research existing Unity and Godot implementations, shaders, repositories and tutorials.
+
+Recommend the simplest approach capable of producing a polished, satisfying experience.
+
+Provide implementation details for:
+
+- Keeping liquid surfaces visually consistent while tubes tilt.
+- Displaying different colored liquid layers.
+- Connecting source and destination tubes with a pouring stream.
+- Synchronizing animation with logical state changes.
+- Handling different fill amounts.
+- Avoiding clipping.
+- Avoiding visible gaps.
+- Supporting different tube shapes.
+- Maintaining performance on lower-end Android devices.
+
+Explain whether we should implement real fluid physics or use visual techniques that imitate it.
+
+## 14. Sound Design and Haptics
+
+Research audio and haptic feedback in successful puzzle games.
+
+Specify:
+
+- Tube selection sounds.
+- Liquid pouring sounds.
+- Successful move sounds.
+- Invalid move sounds.
+- Completed tube sounds.
+- Button sounds.
+- Reward sounds.
+- Level completion sounds.
+- Background music.
+- Ambient sound.
+- Haptic feedback patterns.
+- Audio settings.
+- Music settings.
+- Accessibility considerations.
+
+Investigate commercially usable sound libraries, music libraries and AI-generated asset options.
+
+Provide direct links, pricing and licensing requirements.
+
+Recommend a consistent sound identity that is relaxing rather than distracting.
+
+Provide a complete sound asset inventory.
+
+---
+
+# PART D — PUZZLE ALGORITHMS AND LEVEL GENERATION
+
+## 15. Research Water Sort Algorithms
+
+Conduct deep technical research into the Water Sort Puzzle problem.
+
+Investigate existing research papers, algorithm explanations, open-source implementations and game development repositories.
+
+Explain:
+
+- Mathematical representation of puzzle states.
+- Tube representation.
+- Color representation.
+- Valid move generation.
+- State transitions.
+- Solved-state detection.
+- Unsolvable configurations.
+- Dead-end detection.
+- Duplicate-state detection.
+- State hashing.
+- State canonicalization.
+- Symmetry reduction.
+- Search-space complexity.
+- Puzzle difficulty measurement.
+
+Compare applicable solving algorithms:
+
+- Breadth-first search.
+- Depth-first search.
+- A* search.
+- Iterative deepening.
+- IDA*.
+- Bidirectional search where suitable.
+- Heuristic search.
+- Constraint-based approaches.
+- Other relevant optimization techniques.
+
+For each algorithm, provide:
+
+- Advantages.
+- Disadvantages.
+- Time complexity considerations.
+- Memory considerations.
+- Practical mobile performance.
+- Suitability for hints.
+- Suitability for offline level generation.
+
+Recommend the best practical approach for our game.
+
+Provide pseudocode and reference implementations where appropriate.
+
+Do not claim that a particular algorithm is optimal without explaining the conditions under which it is optimal.
+
+## 16. Build an Automated Level Generator
+
+We do not want to manually design thousands of levels.
+
+Investigate how to generate Water Sort puzzles procedurally while ensuring they are valid, solvable, varied and appropriately difficult.
+
+Compare:
+
+- Random generation followed by solver validation.
+- Reverse generation from solved states.
+- Seeded generation.
+- Constraint-based generation.
+- Precomputed level libraries.
+- Runtime generation.
+- Hybrid approaches.
+
+Investigate the challenges of generating solvable levels through reverse moves.
+
+Explain whether a generation method guarantees solvability under our exact forward pouring rules.
+
+Design a level-generation pipeline that includes:
+
+- Level generation.
+- Puzzle validation.
+- Solvability verification.
+- Duplicate detection.
+- Difficulty estimation.
+- Solution length estimation.
+- Quality scoring.
+- Seed storage.
+- Puzzle versioning.
+- Reproducibility.
+- Automated testing.
+- Exporting levels into game-ready formats.
+
+Recommend whether levels should be generated:
+
+- During development.
+- On a server.
+- Directly on the player's device.
+- Through a combination of approaches.
+
+Propose a command-line tool or editor extension capable of generating thousands of validated levels.
+
+Provide pseudocode, sample level JSON and recommended data structures.
+
+## 17. Design the Difficulty System
+
+Investigate how Water Sort puzzle difficulty can be measured beyond simply increasing the number of tubes or colors.
+
+Consider:
+
+- Number of tubes.
+- Number of colors.
+- Number of empty tubes.
+- Tube capacity.
+- Number of mixed color segments.
+- Minimum solution length.
+- Number of valid moves.
+- Branching factor.
+- Number of dead ends.
+- Search effort.
+- Forced moves.
+- Move sequence dependencies.
+- Human-perceived difficulty.
+- Player mistake rates.
+
+Design a difficulty classification system.
+
+Recommend level distribution and difficulty progression for the first 100, 500, 1,000 and 10,000 levels.
+
+Include introductory, easy, medium, hard and expert puzzles.
+
+Explain how player analytics can improve difficulty calibration after launch.
+
+Do not assume that solver complexity perfectly represents human-perceived difficulty.
+
+## 18. Design the Hint, Undo and Recovery Systems
+
+Specify complete technical behavior for:
+
+- Single-step undo.
+- Multiple-step undo.
+- Restart.
+- Move history.
+- Solver-generated hints.
+- Hint prioritization.
+- Detecting dead ends.
+- Recovering from dead ends.
+- Adding an extra tube.
+- Returning to a previous state.
+- Saving and restoring move history.
+
+Investigate how to generate useful hints without significant mobile processing delays.
+
+Explain how these systems can be integrated with optional rewarded advertisements while preserving a fair and enjoyable experience.
+
+---
+
+# PART E — SOURCE CODE, TEMPLATES AND AI DEVELOPMENT
+
+## 19. Comprehensive Source Code and Template Research
+
+Search extensively across:
+
+- GitHub.
+- Unity Asset Store.
+- Godot Asset Library.
+- CodeCanyon.
+- itch.io.
+- OpenGameArt.
+- Kenney.
+- Game development forums.
+- Publicly accessible game development tutorials.
+- Shader repositories.
+- Procedural generation repositories.
+
+Find reusable components and complete Water Sort starter projects.
+
+For each relevant repository or template, provide:
+
+- Direct link.
+- Price.
+- License.
+- Commercial usage permissions.
+- Attribution requirements.
+- Developer-seat requirements.
+- Last updated date.
+- GitHub stars, forks and open issues where relevant.
+- Game engine version.
+- Programming language.
+- Code quality indicators.
+- Documentation.
+- Mobile platform support.
+- Dependencies.
+- Existing gameplay mechanics.
+- Level generation.
+- Solver.
+- Animations.
+- Shaders.
+- UI.
+- Advertising integration.
+- In-app purchases.
+- Save systems.
+- Backend requirements.
+- Maintainability.
+- Estimated development time saved.
+
+Identify whether commercially usable source code actually exists, rather than merely a demonstration or compiled game.
+
+Assess license compatibility with closed-source commercial applications.
+
+Check for outdated SDKs, security risks, abandoned dependencies, unauthorized artwork and questionable redistribution rights.
+
+Do not treat public GitHub code as automatically licensed for commercial use.
+
+## 20. Build vs Buy vs Reuse Analysis
+
+Compare the following options:
+
+1. Build the entire game ourselves.
+2. Use an open-source Water Sort repository.
+3. Purchase a complete commercial template.
+4. Purchase individual assets and build the gameplay ourselves.
+5. Combine multiple licensed components.
+6. Use AI agents to implement the product from detailed specifications.
+
+Evaluate:
+
+- Initial cost.
+- Development time.
+- Quality.
+- Technical debt.
+- Maintainability.
+- Commercial licensing.
+- Future framework compatibility.
+- Customization.
+- App store compliance.
+- Performance.
+- Long-term ownership.
+
+Recommend exactly what we should build ourselves, what we should purchase and what we should reuse.
+
+Provide a ranked shortlist of the best available templates and repositories.
+
+If a template is unsuitable for the reusable framework, explain why.
+
+## 21. AI-Assisted Development Workflow
+
+Research how two developers can effectively use AI coding agents for this project.
+
+Evaluate suitable workflows using:
+
+- OpenAI Codex.
+- Claude Code.
+- Cursor.
+- GitHub Copilot.
+- Other relevant coding agents and tools.
+
+Design an AI-assisted workflow covering:
+
+- Requirement generation.
+- Architecture planning.
+- Repository initialization.
+- Code generation.
+- Gameplay implementation.
+- Shader development.
+- UI implementation.
+- Level generation.
+- Automated testing.
+- Code review.
+- Refactoring.
+- Documentation.
+- Asset generation.
+- Build automation.
+- Bug fixing.
+- Release preparation.
+
+Recommend practical boundaries between human decisions and AI-generated work.
+
+Explain how to prevent:
+
+- Excessive code generation.
+- Inconsistent architecture.
+- Duplicate components.
+- Hallucinated APIs.
+- Unsupported dependencies.
+- Security vulnerabilities.
+- License violations.
+- Agents overwriting each other's work.
+- Unnecessary abstraction.
+- Unmaintainable code.
+
+Provide repository-level instructions suitable for AI coding agents, including an example AGENTS.md and equivalent agent-specific configuration where useful.
+
+Create a sequence of implementation prompts organized by dependency and development milestone.
+
+---
+
+# PART F — OUR REUSABLE GAMING FRAMEWORK
+
+## 22. Select the Game Engine
+
+Compare:
+
+- Unity.
+- Godot.
+- Cocos Creator.
+- Defold.
+- Other credible options where relevant.
+
+Evaluate them specifically for our situation:
+
+- Two experienced software developers.
+- AI-assisted development.
+- Simple mobile puzzle games.
+- Android and iOS.
+- Advertising integration.
+- In-app purchases.
+- Reusable UI.
+- Shader development.
+- Mobile performance.
+- Availability of commercial templates.
+- Open-source ecosystem.
+- Build automation.
+- Licensing.
+- Long-term operating costs.
+- Developer productivity.
+- Publishing multiple games.
+
+Compare current licensing terms, costs and commercial restrictions using official sources.
+
+Recommend one primary engine and explain why.
+
+Do not recommend building a rendering or physics engine ourselves unless an exceptional technical requirement justifies it.
+
+## 23. Design the Shared Studio Framework
+
+Our goal is to create a reusable layer on top of the selected game engine.
+
+Investigate the best architecture for supporting multiple future games, such as:
+
+- Water Sort.
+- Ball Sort.
+- Screw Sort.
+- Goods Sort.
+- Tile Match.
+- Block Puzzle.
+- Word Puzzle.
+- Other simple casual games.
+
+Identify components that are genuinely reusable across these games.
+
+Evaluate modules including:
+
+### Core Framework
+
+- Application lifecycle.
+- Game initialization.
+- Game state management.
+- Scene management.
+- Navigation.
+- Event system.
+- Dependency management.
+- Configuration management.
+- Logging.
+- Error handling.
+- Feature flags.
+- Platform abstraction.
+
+### Gameplay Framework
+
+- Level management.
+- Level loading.
+- Progress tracking.
+- Move history.
+- Undo framework.
+- Timer.
+- Scoring.
+- Rewards.
+- Achievement system.
+- Daily challenges.
+- Game session management.
+- Puzzle interface abstractions.
+
+### Visual Framework
+
+- UI component library.
+- Theme system.
+- Animation manager.
+- Particle effects.
+- Asset management.
+- Screen transitions.
+- Responsive layouts.
+- Localization.
+- Accessibility.
+
+### Monetization Framework
+
+- Advertising service interface.
+- Interstitial advertisements.
+- Rewarded advertisements.
+- Banner advertisements.
+- Advertising frequency limits.
+- Advertising mediation.
+- Advertisement availability and fallback.
+- In-app purchases.
+- Purchase restoration.
+- Entitlement management.
+- Advertisement removal.
+- Cross-promotion.
+- Revenue event tracking.
+
+### Player Services
+
+- Local saves.
+- Optional cloud saves.
+- Player preferences.
+- Notifications.
+- Privacy and consent.
+- Analytics.
+- Crash reporting.
+- Remote configuration.
+- Support and feedback.
+
+### Development and Release Tools
+
+- Automated testing.
+- Automated builds.
+- Game configuration.
+- Asset validation.
+- Environment management.
+- Release versioning.
+- Debugging tools.
+- Performance monitoring.
+- Store metadata generation.
+- Release checklists.
+
+For each module, specify:
+
+- Responsibility.
+- Public interfaces.
+- Dependencies.
+- Configuration.
+- Game-specific extensions.
+- Test requirements.
+- Estimated development hours.
+- Whether it should be built during Water Sort or deferred.
+
+Avoid building a large generic framework before actual game requirements are understood.
+
+Identify the minimum reusable foundation that should be implemented for the first game and expanded only when necessary.
+
+## 24. Shared Framework Architecture
+
+Create a complete technical architecture proposal.
+
+Include:
+
+- Architecture diagrams.
+- Component diagrams.
+- Module dependency diagrams.
+- Package boundaries.
+- Application lifecycle.
+- Gameplay state flow.
+- Advertisement event flow.
+- Save and restore flow.
+- Analytics flow.
+- Remote configuration flow.
+- Error handling.
+
+Compare architecture choices such as:
+
+- Modular monolith.
+- Component-based architecture.
+- Event-driven architecture.
+- Model-View-Controller.
+- Model-View-Presenter.
+- MVVM where suitable.
+- Data-driven architecture.
+- Entity Component System where justified.
+
+Recommend a practical architecture for a small development team.
+
+Explain how to keep deterministic game logic independent of rendering and animations.
+
+Explain how Water Sort-specific code should be separated from the generic studio framework.
+
+Provide example interfaces and code structure in the recommended language.
+
+## 25. Repository and Project Structure
+
+Recommend how to organize:
+
+- Shared framework.
+- Individual games.
+- Game-specific assets.
+- Shared assets.
+- Tests.
+- Build scripts.
+- Editor tools.
+- Documentation.
+- SDK integrations.
+- Configuration.
+- CI/CD.
+
+Compare:
+
+- Monorepo.
+- Multiple repositories.
+- Git submodules.
+- Private package registry.
+- Engine-specific package systems.
+
+Recommend the best initial structure for two developers.
+
+Provide the exact proposed folder tree.
+
+Explain how versioning and upgrades should work so that updating the framework does not break already published games.
+
+Create a sample new-game configuration.
+
+Explain how to create a new game from the framework without copying entire repositories or manually repeating integrations.
+
+## 26. New Game Development in 7–14 Days
+
+Investigate whether our target of developing subsequent simple games within one or two weeks is realistic.
+
+Create a reusable workflow covering:
+
+- Selecting a mechanic.
+- Initializing a project.
+- Loading the studio framework.
+- Configuring branding.
+- Implementing game-specific logic.
+- Adding game-specific assets.
+- Creating levels.
+- Applying shared UI.
+- Integrating shared monetization.
+- Configuring analytics.
+- Automated testing.
+- Producing Android and iOS builds.
+- Generating store assets.
+- Preparing a test release.
+
+Use Ball Sort as the hypothetical second game.
+
+Demonstrate exactly which Water Sort components can be reused for Ball Sort and which must be replaced.
+
+Also compare reuse potential for Screw Sort and Block Puzzle, which have different gameplay mechanics.
+
+Estimate reuse percentages only as reasoned engineering assumptions, not verified industry statistics.
+
+Identify what can realistically be automated and what still requires manual creative work and testing.
+
+Distinguish development completion from app store approval, launch readiness and commercial success.
+
+---
+
+# PART G — ADVERTISING AND MONETIZATION
+
+## 27. Research Water Sort Monetization
+
+Investigate how existing Water Sort games generate revenue.
+
+Compare:
+
+- Banner advertisements.
+- Interstitial advertisements.
+- Rewarded video advertisements.
+- Advertisement removal purchases.
+- Hints.
+- Extra tubes.
+- Cosmetic purchases.
+- Premium themes.
+- In-app currency.
+- Subscriptions where commercially justified.
+
+Analyze actual observed or publicly documented advertisement placements and pricing from competitors.
+
+Explain which monetization methods are most appropriate for Water Sort.
+
+Recommend a monetization strategy that balances player experience, retention and revenue.
+
+## 28. Design Our Exact Advertising System
+
+Research current mobile advertising SDKs, including:
+
+- Google AdMob.
+- AppLovin MAX.
+- Unity LevelPlay.
+- Other relevant mediation platforms.
+
+Compare:
+
+- Setup requirements.
+- SDK compatibility.
+- Advertising network access.
+- Reporting.
+- Mediation.
+- Bidding.
+- Revenue optimization.
+- Privacy requirements.
+- Payment thresholds.
+- Payout schedules.
+- Technical complexity.
+- App review and approval processes.
+
+Recommend what we should use initially and when to introduce additional networks.
+
+Provide an advertisement placement specification for:
+
+- First launch.
+- Tutorial.
+- Early levels.
+- Level completion.
+- Level restart.
+- Hint requests.
+- Additional tube requests.
+- Daily rewards.
+- Failed levels.
+- Long sessions.
+- Returning users.
+
+Define suggested cooldowns and frequency limits as testable hypotheses.
+
+Explain what happens when:
+
+- An advertisement fails to load.
+- There is no internet connection.
+- The user closes an advertisement early.
+- A rewarded advertisement completes.
+- The application backgrounds during an advertisement.
+- Duplicate callbacks occur.
+- A reward is interrupted.
+- The user has purchased advertisement removal.
+
+Design the system so advertisement behavior can be adjusted remotely without releasing a new application update where supported.
+
+Include relevant privacy, consent, age-related restrictions and invalid traffic prevention.
+
+## 29. Design In-App Purchases
+
+Investigate appropriate in-app purchase options for Water Sort.
+
+Recommend:
+
+- Advertisement removal.
+- Cosmetic packs.
+- Optional hint packs.
+- Other purchases justified by competitor evidence.
+
+Provide suggested price tiers by region where appropriate.
+
+Explain:
+
+- Google Play Billing.
+- Apple in-app purchases.
+- Transaction verification.
+- Purchase restoration.
+- Entitlements.
+- Refund handling.
+- Pending purchases.
+- Duplicate callbacks.
+- Offline behavior.
+- Relevant platform fees.
+- Store compliance.
+
+Determine whether in-app purchases should be included in the initial commercial test or added later.
+
+---
+
+# PART H — ANALYTICS, BACKEND AND PERFORMANCE
+
+## 30. Design the Analytics System
+
+Investigate suitable analytics and crash-reporting tools.
+
+Compare Firebase Analytics, GameAnalytics, Unity Analytics and other relevant platforms.
+
+Recommend an initial setup that avoids unnecessary infrastructure costs.
+
+Create a complete analytics event taxonomy.
+
+Include events such as:
+
+- First open.
+- Tutorial started.
+- Tutorial completed.
+- Session started.
+- Session ended.
+- Level started.
+- Level completed.
+- Level abandoned.
+- Level restarted.
+- Move completed.
+- Invalid move.
+- Undo used.
+- Hint requested.
+- Hint used.
+- Extra tube requested.
+- Advertisement requested.
+- Advertisement loaded.
+- Advertisement displayed.
+- Advertisement completed.
+- Advertisement failed.
+- Reward granted.
+- Impression-level advertising revenue.
+- Purchase started.
+- Purchase completed.
+- Daily challenge played.
+- Theme unlocked.
+
+For each event, specify:
+
+- Event name.
+- Trigger.
+- Parameters.
+- Data types.
+- Business purpose.
+- Expected frequency.
+- Privacy considerations.
+- Applicable analytics limits.
+
+Design dashboards for:
+
+- Daily active users.
+- Monthly active users.
+- New users.
+- Session duration.
+- Level completion.
+- Level difficulty.
+- Tutorial completion.
+- Retention.
+- Advertisement revenue.
+- Advertisement impressions.
+- Purchase conversion.
+- Revenue per active user.
+- Revenue per install.
+- Acquisition cost.
+- ROAS.
+- Crash-free sessions.
+
+Include cohort analysis by country, platform, app version and acquisition channel.
+
+## 31. Backend and Infrastructure
+
+Determine whether Water Sort requires a backend at all.
+
+Compare:
+
+- Fully offline architecture.
+- Local saves with analytics services.
+- Firebase-based architecture.
+- Supabase-based architecture.
+- Custom backend.
+- Hybrid approaches.
+
+Investigate:
+
+- Player progress storage.
+- Cloud saves.
+- Daily challenge distribution.
+- Remote configuration.
+- Leaderboards.
+- Authentication.
+- Purchases.
+- Configuration updates.
+- Cross-device synchronization.
+
+Recommend the minimum backend required for the initial release.
+
+Provide estimated infrastructure costs for:
+
+- 1,000 daily active users.
+- 10,000 daily active users.
+- 100,000 daily active users.
+- 1 million daily active users.
+
+Explain what additional services become necessary at each scale.
+
+## 32. Mobile Performance Optimization
+
+Research performance challenges in simple mobile puzzle games.
+
+Provide recommendations for:
+
+- Application download size.
+- Startup time.
+- Frame rate.
+- GPU usage.
+- CPU usage.
+- Memory usage.
+- Battery consumption.
+- Device heating.
+- Texture optimization.
+- Object pooling.
+- Shader performance.
+- Animation performance.
+- Asset loading.
+- Garbage collection.
+- SDK overhead.
+- Low-end Android compatibility.
+
+Define measurable performance budgets and explain how to test them.
+
+Recommend minimum supported device and operating system targets using current market and platform data.
+
+Identify tools for profiling and automated performance regression testing.
+
+---
+
+# PART I — TESTING, SECURITY AND RELEASE AUTOMATION
+
+## 33. Comprehensive Testing Strategy
+
+Create a complete testing plan covering:
+
+- Unit testing.
+- Puzzle solver testing.
+- Level generator testing.
+- Property-based testing.
+- Randomized puzzle testing.
+- Integration testing.
+- UI testing.
+- Animation testing.
+- Advertisement testing.
+- Purchase testing.
+- Save and restore testing.
+- Offline testing.
+- Performance testing.
+- Accessibility testing.
+- Localization testing.
+- Device compatibility.
+- Long-session testing.
+
+Investigate edge cases including:
+
+- Rapid repeated taps.
+- Invalid moves.
+- Undo during animations.
+- Restart during animations.
+- Application termination.
+- Screen rotation.
+- Device backgrounding.
+- Lost internet connectivity.
+- Interrupted advertisements.
+- Duplicate purchase callbacks.
+- Corrupted saves.
+- Application updates.
+- Impossible generated levels.
+- Low memory.
+- Low storage.
+
+Provide detailed test cases with expected results.
+
+Define automated release-blocking checks.
+
+## 34. Security, Privacy and Compliance
+
+Investigate applicable requirements for:
+
+- Google Play.
+- Apple App Store.
+- Advertising SDKs.
+- GDPR.
+- Applicable US privacy laws.
+- India's data protection requirements.
+- Consent management.
+- Children's privacy requirements where applicable.
+- Apple App Tracking Transparency.
+- Google Play Data Safety.
+- Apple privacy disclosures.
+- Third-party SDK data collection.
+- Data retention.
+- User data deletion where required.
+- Open-source licenses.
+- Commercial asset licenses.
+- AI-generated artwork and audio rights.
+- Intellectual property and trademarks.
+
+Recommend a suitable target audience classification based on the actual game design.
+
+Do not assume that calling the game an adult-oriented product eliminates children's privacy obligations.
+
+Create a practical compliance checklist.
+
+Identify where professional legal or tax advice is required.
+
+## 35. CI/CD and Release Automation
+
+Research current tools for automating mobile game development and releases.
+
+Evaluate:
+
+- GitHub Actions.
+- Engine-specific build systems.
+- Fastlane.
+- Mobile testing services.
+- Automated signing.
+- Android App Bundles.
+- iOS builds.
+- Version management.
+- Release notes.
+- Internal testing distribution.
+- Crash symbol uploads.
+- Automated store publishing where supported.
+
+Design a secure workflow covering:
+
+- Pull requests.
+- Automated tests.
+- Code reviews.
+- Development builds.
+- Staging builds.
+- Production builds.
+- Signing credentials.
+- Secret management.
+- Version increments.
+- Release approval.
+- Rollbacks.
+
+Explain how future games can reuse the same build pipeline.
+
+Avoid automatically publishing unreviewed AI-generated changes into production.
+
+---
+
+# PART J — PUBLISHING, MARKETING AND BUSINESS VALIDATION
+
+## 36. Complete Publishing Process
+
+Provide current step-by-step instructions for publishing our game on:
+
+- Google Play.
+- Apple App Store.
+
+Cover:
+
+- Account registration.
+- Individual versus organization accounts.
+- Verification.
+- Registration fees.
+- Payment profile.
+- Package naming.
+- Signing.
+- Testing requirements.
+- Production access.
+- Store descriptions.
+- Keywords.
+- Screenshots.
+- Promotional videos.
+- Content ratings.
+- Privacy policies.
+- Data disclosures.
+- Advertising declarations.
+- Age classifications.
+- Geographic availability.
+- Store review.
+- Rejection handling.
+- Updates.
+
+Provide official documentation links.
+
+Explain whether we should launch Android first or launch both platforms simultaneously.
+
+Recommend a publishing approach for a two-founder studio operating from India, with an optional US entity later.
+
+## 37. App Store Optimization
+
+Research successful Water Sort listings.
+
+Analyze:
+
+- App names.
+- Titles.
+- Subtitles.
+- Keywords.
+- Icons.
+- Screenshots.
+- Feature graphics.
+- Promotional videos.
+- Descriptions.
+- Ratings.
+- Reviews.
+- Localization.
+- Competitor positioning.
+
+Propose:
+
+- 10–20 original game name options, with preliminary collision checks.
+- Icon concepts.
+- Screenshot sequences.
+- Store description.
+- Short description.
+- Promotional copy.
+- Keyword strategy.
+- Localization priorities.
+
+Explain how to test different store listing creatives.
+
+Investigate trademark and naming considerations.
+
+## 38. Competitor Advertising and User Acquisition
+
+Investigate actual Water Sort advertisements using publicly accessible advertising libraries and gameplay sources.
+
+Analyze:
+
+- Gameplay hooks.
+- Satisfying pouring visuals.
+- Puzzle difficulty demonstrations.
+- Fail-and-retry concepts.
+- Relaxation-focused creatives.
+- Before-and-after concepts.
+- Playable advertisements.
+- Video duration.
+- Opening seconds.
+- Calls to action.
+- Visual composition.
+- Creative variations.
+
+Provide links to representative competitor advertisements.
+
+Design at least 15 original advertising creative concepts for our game.
+
+For each concept, include:
+
+- Opening hook.
+- Scene sequence.
+- Duration.
+- Gameplay footage requirements.
+- Text overlays.
+- Audio.
+- Call to action.
+- Target audience.
+- Hypothesis being tested.
+
+Investigate how to advertise our game inside other mobile games.
+
+Explain the exact practical workflow from creating an advertising account to launching campaigns and measuring results.
+
+Compare Google Ads, Meta Ads, AppLovin and other relevant acquisition platforms.
+
+## 39. Soft Launch Strategy
+
+Recommend a staged launch strategy.
+
+Investigate:
+
+- Initial test countries.
+- Target audience.
+- Android versus iOS.
+- Organic testing.
+- Paid testing.
+- Required advertising budget.
+- Sample size.
+- Creative testing.
+- Analytics.
+- Retention measurement.
+- Monetization testing.
+
+Compare low-cost gameplay-testing countries with high-value monetization markets.
+
+Explain why data from one country may not predict profitability in another.
+
+Design an initial acquisition experiment for:
+
+- 100 players.
+- 1,000 players.
+- 5,000 players.
+- 10,000 players.
+
+Define:
+
+- Experiment objective.
+- Budget.
+- Timeline.
+- Metrics.
+- Success criteria.
+- Failure criteria.
+- Next action.
+
+## 40. Revenue and Financial Modeling
+
+Research realistic available benchmarks for casual puzzle games and Water Sort specifically.
+
+Investigate:
+
+- Cost per install.
+- Day 1 retention.
+- Day 7 retention.
+- Day 30 retention.
+- Average lifetime active days.
+- Average session duration.
+- Daily sessions.
+- Advertisement impressions.
+- Advertising eCPM.
+- Fill rates.
+- Rewarded advertisement participation.
+- In-app purchase conversion.
+- Average revenue per user.
+- Lifetime value.
+- ROAS.
+
+Separate Android and iOS figures where possible.
+
+Provide conservative, base-case and optimistic financial models for:
+
+- 1,000 downloads.
+- 10,000 downloads.
+- 100,000 downloads.
+- 1 million downloads.
+- 10 million downloads.
+
+Include:
+
+- Paid installs.
+- Organic installs.
+- Advertising expenditure.
+- Development expenses.
+- Active users.
+- Advertising revenue.
+- In-app purchase revenue.
+- Infrastructure costs.
+- Operating expenses.
+- Operating profit or loss.
+- Break-even CPI.
+- Cash-flow requirements.
+- Time to recover marketing expenditure.
+
+Present calculations in USD and INR using a dated exchange rate.
+
+Include sensitivity analysis showing how profitability changes with CPI, retention, advertisement frequency and eCPM.
+
+Do not confuse downloads with active users.
+
+Do not present private competitor revenue figures as verified when they are estimates.
+
+## 41. Go/No-Go Decision Framework
+
+Define when we should:
+
+- Continue developing.
+- Improve gameplay.
+- Improve UI.
+- Change advertisements.
+- Improve retention.
+- Improve user acquisition creatives.
+- Change monetization.
+- Scale advertising expenditure.
+- Pause development.
+- Abandon the game.
+- Move to the next game.
+
+Provide proposed thresholds based on credible industry benchmarks.
+
+Explain uncertainty, sample size requirements and the limitations of early retention and LTV estimates.
+
+Include examples of profitable and unprofitable player acquisition cohorts.
+
+---
+
+# PART K — EXECUTION PLAN FOR TWO DEVELOPERS
+
+## 42. Development Roadmap
+
+Create a detailed, dependency-aware implementation plan for:
+
+### Phase 0 — Research and Final Decisions
+
+- Competitor review.
+- Game design.
+- Technology selection.
+- Template evaluation.
+- Visual direction.
+- Architecture decisions.
+
+### Phase 1 — Prototype
+
+- Core gameplay.
+- Basic liquid rendering.
+- Puzzle representation.
+- Valid moves.
+- Solver.
+- Basic level generation.
+- Initial gameplay testing.
+
+### Phase 2 — Shared Framework Foundation
+
+- Application initialization.
+- Reusable UI.
+- Save system.
+- Analytics abstraction.
+- Advertisement abstraction.
+- Audio.
+- Configuration.
+- Build tools.
+
+### Phase 3 — Commercial MVP
+
+- Polished gameplay.
+- Animations.
+- Tutorial.
+- Difficulty progression.
+- Hints.
+- Undo.
+- Settings.
+- Advertising.
+- Analytics.
+- Testing.
+
+### Phase 4 — Publishing
+
+- Store assets.
+- Compliance.
+- Internal testing.
+- Closed testing where applicable.
+- Store submission.
+- Soft launch.
+
+### Phase 5 — Commercial Validation
+
+- Advertising campaigns.
+- Retention measurement.
+- Monetization measurement.
+- Optimization.
+- Go/no-go decisions.
+
+### Phase 6 — Studio Expansion
+
+- Framework improvements.
+- Second game development.
+- Shared asset creation.
+- Automation.
+- Cross-promotion.
+- Additional game releases.
+
+For each phase, provide:
+
+- Tasks.
+- Dependencies.
+- Estimated developer hours.
+- Estimated calendar duration.
+- Required tools.
+- Costs.
+- Deliverables.
+- Acceptance criteria.
+- Risks.
+- AI agent suitability.
+
+Provide optimistic and realistic timelines.
+
+## 43. Divide the Work Between Two Developers
+
+Assume both founders have software engineering experience.
+
+Recommend a practical division of work covering:
+
+- Gameplay programming.
+- Puzzle algorithms.
+- Level generation.
+- Rendering and shaders.
+- UI.
+- Animation.
+- Shared framework.
+- SDK integrations.
+- Backend.
+- Analytics.
+- Automated testing.
+- DevOps.
+- Advertising creatives.
+- Publishing.
+- User acquisition.
+
+Identify tasks that can run in parallel.
+
+Identify tasks that require both founders to review or approve.
+
+Recommend how to divide ownership between developers and AI agents without creating conflicts.
+
+Provide a weekly sprint plan and suggested pull request workflow.
+
+## 44. Create a Complete Engineering Backlog
+
+Generate implementation-ready work items suitable for GitHub Issues, Jira or Linear.
+
+Organize the backlog by:
+
+- Epic.
+- Feature.
+- User story.
+- Engineering task.
+- Subtask.
+- Bug prevention.
+- Testing.
+- Release requirement.
+
+For each major task, provide:
+
+- Task ID.
+- Description.
+- Priority.
+- Dependencies.
+- Estimated developer hours.
+- Assigned role.
+- Expected implementation.
+- Acceptance criteria.
+- Required tests.
+- Reusable versus game-specific classification.
+
+Prioritize the backlog so we can begin implementation immediately after reviewing the research.
+
+## 45. Budget and Cost Comparison
+
+Estimate all relevant costs:
+
+- Developer accounts.
+- Engine licenses.
+- Templates.
+- Artwork.
+- Audio.
+- Fonts.
+- AI coding tools.
+- Design tools.
+- Game assets.
+- Hosting.
+- Analytics.
+- Advertising services.
+- Backend.
+- Testing.
+- Test devices.
+- Domain.
+- Website.
+- Company setup.
+- Legal and accounting.
+- Initial user acquisition.
+- Ongoing operating expenses.
+
+Distinguish between:
+
+- One-time studio expenses.
+- One-time Water Sort expenses.
+- Recurring monthly expenses.
+- Per-game expenses.
+- Costs that increase with user count.
+
+Exclude founder salaries from cash expenditure where both founders are contributing their own time, but calculate the opportunity cost separately.
+
+Recommend a practical initial budget for:
+
+- Prototype.
+- Commercial MVP.
+- Soft launch.
+- Full launch.
+- Subsequent game development.
+
+---
+
+# PART L — FINAL DELIVERABLES
+
+## 46. Produce Implementation-Ready Documents
+
+Organize the research into distinct deliverables rather than one excessively long narrative report.
+
+Produce:
+
+1. Executive summary and recommended decisions.
+2. Water Sort competitor research database.
+3. Competitor feature comparison matrix.
+4. Customer complaint and market gap analysis.
+5. Final Product Requirements Document.
+6. Complete Game Design Document.
+7. Technical Design Document.
+8. UI/UX specification and wireframes.
+9. Reusable design system.
+10. Animation specification.
+11. Liquid rendering implementation plan.
+12. Artwork and audio asset inventory.
+13. Puzzle solver architecture.
+14. Automated level generator specification.
+15. Difficulty progression design.
+16. Source code and template comparison.
+17. Game engine comparison.
+18. Shared studio framework architecture.
+19. Repository and folder structure.
+20. API and interface specifications.
+21. Analytics event taxonomy.
+22. Advertising integration specification.
+23. In-app purchase specification.
+24. Testing strategy and test cases.
+25. CI/CD and publishing workflow.
+26. Marketing and advertising creative plan.
+27. Financial models.
+28. Development backlog.
+29. Two-developer work allocation.
+30. Week-by-week implementation roadmap.
+31. Initial AI coding agent instructions.
+32. New-game development workflow for future games.
+33. Commercial validation and go/no-go framework.
+34. Complete source and licensing references.
+
+Where possible, provide downloadable Markdown documents, CSV files, spreadsheets, JSON specifications, diagrams and other machine-readable deliverables.
+
+Prioritize formats that can be supplied directly to AI coding agents and used within a GitHub repository.
+
+Suggest documentation paths such as:
+
+- docs/PRD.md
+- docs/GDD.md
+- docs/TDD.md
+- docs/ARCHITECTURE.md
+- docs/UI_UX.md
+- docs/ANIMATIONS.md
+- docs/LEVEL_GENERATION.md
+- docs/MONETIZATION.md
+- docs/ANALYTICS.md
+- docs/TESTING.md
+- docs/RELEASE.md
+- docs/ROADMAP.md
+- docs/ASSET_LICENSES.md
+- docs/DECISIONS.md
+- AGENTS.md
+- backlog.csv
+
+The research documents should be consistent with each other.
+
+If any technical decisions remain unresolved, identify them explicitly rather than producing conflicting implementation requirements.
+
+## 47. Research Quality Requirements
+
+Use the latest available information at the time of research.
+
+Search widely across:
+
+- Google Play.
+- Apple App Store.
+- YouTube gameplay videos.
+- GitHub.
+- Game development forums.
+- Reddit.
+- Unity documentation.
+- Godot documentation.
+- Unity Asset Store.
+- Shader repositories.
+- Research papers.
+- Google AdMob documentation.
+- AppLovin documentation.
+- Mobile advertising reports.
+- Mobile analytics reports.
+- Publisher case studies.
+- Developer interviews.
+- Public advertising libraries.
+- Official legal and publishing documentation.
+
+Provide direct links and dates.
+
+Cross-check important information.
+
+Clearly distinguish:
+
+- Verified facts.
+- Observations from publicly available materials.
+- Company-reported information.
+- Third-party estimates.
+- Engineering recommendations.
+- Financial assumptions.
+- Unverified information.
+- Unavailable information.
+
+Do not invent competitor revenue, download trends, private technical architecture, retention or acquisition costs.
+
+If information is inaccessible behind a paid research platform, identify the limitation and explain what alternative evidence is available.
+
+Respect licenses, intellectual property, website access restrictions and privacy.
+
+Do not sacrifice research quality merely to reach an arbitrary number of competitors or sources.
+
+## 48. Final Decisions
+
+At the end of the report, answer these questions directly:
+
+1. What exact Water Sort game should we build?
+2. How will our game differ from the leading competitors?
+3. What should the gameplay look and feel like?
+4. Which visual style should we choose?
+5. Which features are essential?
+6. Which features should we avoid initially?
+7. Which engine should we use?
+8. Which existing source code should we reuse?
+9. Which assets or templates should we purchase?
+10. Which components should we build ourselves?
+11. What architecture should we implement?
+12. How should we generate and validate thousands of levels?
+13. How should the liquid animation work?
+14. What reusable framework components should we build?
+15. What should we postpone until our second game?
+16. How should both developers divide their work?
+17. How should AI agents participate?
+18. How long should the first playable prototype take?
+19. How long should the commercial MVP take?
+20. How much will everything cost?
+21. How should we monetize the game?
+22. How should we acquire our first users?
+23. How will we decide whether the game is profitable?
+24. How much of Water Sort can be reused in future games?
+25. Can we realistically reach a 7–14-day development cycle for subsequent simple games?
+26. What exactly should we do on our first day of development?
+
+## Ultimate Objective
+
+At the end of this research, my friend and I should be able to review the documents, agree on the final product and architecture, create our repository, configure our AI coding agents and begin building immediately.
+
+We should not need another general research phase to understand the features, UI, animations, algorithms, architecture, monetization, testing, publishing or development workflow.
+
+The goal is not merely to build a Water Sort clone.
+
+The goal is to build our first commercially competitive mobile game while establishing the technical foundation of a scalable casual gaming studio.
+
+Follow the evidence, identify the trade-offs, recommend concrete decisions and produce actionable implementation specifications.

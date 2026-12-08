@@ -1,0 +1,2 @@
+# Trademark review — not cleared
+Project Statue and Reef Sort are internal/provisional names only. Search exact and confusingly similar names in target storefronts, USPTO https://www.uspto.gov/trademarks/search, WIPO https://branddb.wipo.int/, India https://ipindia.gov.in/ and relevant markets. Check icon/branding and domains. Review relevant patents with qualified counsel. Record search date, queries, results and human decision. No trademark/patent clearance completed in this delivery.

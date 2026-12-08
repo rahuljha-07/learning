@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <AssetsRoot>../../Assets</AssetsRoot>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageReference Include="NUnit" Version="3.13.3" />
+    <PackageReference Include="NUnit3TestAdapter" Version="4.6.0" />
+    <Compile Include="$(AssetsRoot)/StudioCore/Runtime/*.cs"
+             Exclude="$(AssetsRoot)/StudioCore/Runtime/LocalAnalytics.cs;$(AssetsRoot)/StudioCore/Runtime/LocalProgress.cs" />
+    <Compile Include="$(AssetsRoot)/Games/WaterSort/Domain/*.cs" />
+    <Compile Include="$(AssetsRoot)/Games/WaterSort/Presentation/ReefSound.cs" />
+    <Compile Include="$(AssetsRoot)/Tests/EditMode/**/*.cs"
+             Exclude="$(AssetsRoot)/Tests/EditMode/**/*UnityTests.cs" />
+    <None Include="$(AssetsRoot)/Games/WaterSort/Resources/levels.json"
+          Link="levels.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

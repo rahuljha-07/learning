@@ -1,0 +1,2 @@
+# Collaboration
+Private repo, small feature branches named by task ID. Agree ownership before editing shared scenes or prefabs. Commit generated .meta files and package lock after actual import. Review another founder's pull request; run tests and inspect license inventory. Never commit signing or access keys. Update STATUS and DECISIONS. Use Git LFS only for large licensed binary assets where justified. Back up repository and secure separate credential store. No automated production deployment.

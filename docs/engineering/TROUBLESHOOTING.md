@@ -1,0 +1,2 @@
+# Troubleshooting
+No editor? install pinned Unity and modules, set UNITY_EDITOR. Import failure? create empty 2D project with same editor and merge generated settings, inspect Editor.log/package manifest; record changes. Compile error? fix first error, rerun tests; do not remove tests. No touch? confirm Input Manager/Both and EventSystem. Missing scene? run Statue/Initialize starter scene. Blank levels? verify Resources/levels.json and import. iOS build requires macOS/Xcode. Check reports/*.log and exact tool exit codes. Do not claim successful build without artifacts.

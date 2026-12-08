@@ -1,0 +1,9 @@
+  Determining projects to restore...
+  Restored scripts/logic-tests/Statue.Logic.Tests.csproj (in 629 ms).
+  Statue.Logic.Tests -> scripts/logic-tests/bin/Release/net10.0/Statue.Logic.Tests.dll
+Test run for scripts/logic-tests/bin/Release/net10.0/Statue.Logic.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+WARNING: Overwriting results file: reports/portable-logic.trx
+Results File: reports/portable-logic.trx
+
+Passed!  - Failed:     0, Passed:    38, Skipped:     0, Total:    38, Duration: 1 s - Statue.Logic.Tests.dll (net10.0)

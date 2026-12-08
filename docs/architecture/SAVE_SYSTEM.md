@@ -1,0 +1,9 @@
+# Save system
+
+`progress.json` and `progress.json.bak` are two interchangeable slots. On load, StudioCore validates each committed slot and reads the highest valid revision. For legacy v1 JSON, the primary has precedence over the backup. Migration keeps the legacy level index, coins, stable reward IDs and owned SKUs. The next write publishes v2 to the other slot.
+
+A v2 slot has a format header and SHA-256 checksum over the revision and JSON payload. The writer holds a per-save file lock, compares the current slot to the version it loaded, and flushes the proposed bytes to `progress.json.tmp`. It then publishes the new revision by moving the temp file into the inactive slot in the same directory. A partial or complete temporary write can be discarded on reopen. The previously committed slot stays readable until the new revision is published. A newer version refuses writes. The checksum detects accidental corruption and the save is for local play.
+
+Water Sort stores the stable level ID, catalog version, and ordered source/destination pairs. It rebuilds the board and undo history by replaying legal pours from the catalog. Completing a puzzle commits the solved board and its one-time level reward together. Starting or restarting a level commits its new session while preserving the reward and shop ledgers. If disk writes fail during a pour or undo, the UI restores the prior board and reports the failure. Sound, haptics and reduced motion are stored separately in Unity PlayerPrefs.
+
+Portable NUnit tests exercised committed recovery, partial and complete unpublished temp files, I/O failure, stale writers, v1 migration, unsupported versions, and the combined solved-board/reward commit. Unity's JSON adapter has separate Edit Mode tests. Target filesystem semantics and abrupt process kill still require device QA. [Test results](../../reports/portable-logic.txt)

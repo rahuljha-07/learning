@@ -1,0 +1,2 @@
+# Development workflow
+Read AGENTS and STATUS. Inspect branch and tool versions. Pick one task, define test, implement, execute tests, review diff, update docs/status, commit when approved. Use separate worktrees for independent agents; do not concurrently edit same scene or generated assets. CI currently only independent level validation; add licensed Unity runner after founder setup. Never auto-publish. Keep logs and build artifacts out of source where sensitive; retain verification summaries.

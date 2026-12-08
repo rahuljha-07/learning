@@ -1,0 +1,17 @@
+# Implementation verification · 2026-12-07
+
+| Scope | Executed command | Outcome |
+|---|---|---|
+| Portable C# | `DOTNET_CLI_TELEMETRY_OPTOUT=1 <local-verification-root>/dotnet/dotnet test scripts/logic-tests/Statue.Logic.Tests.csproj --nologo --configuration Release --logger 'trx;LogFileName=portable-logic.trx' --results-directory reports` | Exit 0. 38 passed, 0 failed, 0 skipped. SDK 10.0.404 and C# 9. [Console](portable-logic.txt) |
+| Portable API profile | `DOTNET_CLI_TELEMETRY_OPTOUT=1 <local-verification-root>/dotnet/dotnet build <local-verification-root>/profile/Statue.Portable.csproj --nologo -c Release` | Exit 0. Temp project linked StudioCore portable source, Water Sort domain and the sound synthesizer using C# 9 and .NET Standard 2.1. Zero warnings and errors. [Build log](portable-profile-build.txt) |
+| Unity source parse | `<local-verification-root>/dotnet/dotnet run --project <local-verification-root>/syntax/Statue.Syntax.csproj -- Assets` | Roslyn C# 9 syntax pass for the Editor, Android and iOS define variants. This command parses source and does not load or check Unity API assemblies. [Parse log](csharp-syntax.txt) |
+| Content | `python3 -m unittest -v tools.test_levels`, `python3 -O -m unittest tools.test_levels`, `python3 tools/levels.py --audit` | Exit 0 for all three. 11 tests in both Python modes and all 100 stored solutions replayed. Original catalog SHA-256 verified. [Tests](content-unit-tests.txt) · [Catalog](content-validation.txt) |
+| Unity launcher | `python3 -m unittest discover -s scripts/tests -v` | Exit 0. Seven Python launcher cases with a mocked subprocess. [Launcher log](unity-launcher-tests.txt) |
+| Research prototype | `python3 docs/research/reef-playtest-smoke.py ~/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell` | Exit 0. Seven Linux Chromium DOM smoke cases at the configured 320 px viewport. [Browser log](reef-playtest-smoke.txt) |
+| Unity and platform attempts | `python3 scripts/unity.py init`, `test`, `play`, `android`, `ios` | Exit 1 before process launch each. The first four require a licensed editor on this host. iOS requires macOS/Xcode and the Unity iOS module. [Preflight](foundation-preflight.md) |
+
+The portable NUnit suite executed the original puzzle tests, all 100 stored replays and independently computed shortest paths, solver cancellation and state budgets, economy and mock transaction invariants, real temporary-file save and recovery tests, and procedural audio sample tests. The consolidated count includes the focused content and feedback runs. The in-editor adapter and the five Play Mode flows still require Unity. Portable interruption tests modeled partial or unpublished files and I/O errors. They did not kill the game process on target devices.
+
+The final source and inventory check parsed eight JSON config files, verified four procedural provenance hashes, compared the catalog against the starter byte-for-byte and confirmed the starter's files remained present. The runtime dependency manifest and source review found no live monetization or network service adapters. The mock fixture sits in the Editor test assembly. Actual release player contents and prebuild guard execution remain open.
+
+The supplied directory has no Git metadata. `git status --short --branch` returned exit 128. There are no commits, pushes or remote CI results for this milestone. [Authoritative status](../STATUS.md)

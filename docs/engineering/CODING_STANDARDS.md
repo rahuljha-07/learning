@@ -1,0 +1,2 @@
+# Standards
+Use C# types with clear responsibilities, immutable domain where practical, guard boundaries, explicit errors and bounded work. No hardcoded credentials, hidden purchases or copied assets. Avoid main-thread solver for nontrivial levels. Document public contracts. Test before refactor. Keep Unity scene/prefab metadata consistent, version content and saves. Code review required for data handling, persistence, economy and release configs.

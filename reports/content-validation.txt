@@ -1,0 +1,9 @@
+PASS: 100 unique tube-permutation layouts; all stored forward solutions replay to solved states.
+2 colors, minimum pours by level count: {3: 2, 4: 2, 5: 3, 6: 3}
+3 colors, minimum pours by level count: {6: 3, 7: 5, 8: 10, 9: 5, 10: 7}
+4 colors, minimum pours by level count: {8: 2, 9: 2, 10: 10, 11: 17, 12: 12, 13: 11, 14: 6}
+First ten levels: v1-0001=3, v1-0002=3, v1-0003=4, v1-0004=4, v1-0005=5, v1-0006=5, v1-0007=5, v1-0008=6, v1-0009=6, v1-0010=6
+Color-renaming audit: 98 distinct layouts across 100 levels.
+Equivalent layouts: v1-0008, v1-0009
+Equivalent layouts: v1-0022, v1-0026
+f207f2006fb3090b2b2f50a7abab464e3b6e833f739241f0f01b5bf92856e5ba  Assets/Games/WaterSort/Resources/levels.json

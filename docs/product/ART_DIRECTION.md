@@ -1,0 +1,2 @@
+# Original art direction
+Working concept: calm marine restoration, abstract glass tubes, layered original silhouettes, soft teal underwater light, distinct coral shapes. Do not mimic specific commercial games or use their screenshots. Produce own vector/raster assets, icons, backgrounds, tube masking, particles, UI and original audio; track provenance and approval. Starter uses programmatic solid-color UI only; no production art/audio supplied. Human art review for readability and distinctive identity. Branding provisional; no public use before clearance.
