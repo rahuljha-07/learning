@@ -12,9 +12,21 @@ Project Statue has an offline game and a local Windows player. Mobile release-ca
 
 ## Evidence and local play
 
-The detailed ledger records the exact snapshots, commands, results and saved logs. The first Windows player passed the 100-puzzle build replay and release guard, launched and rendered the first board in a captured 450×800 game window. The artifact folder includes the Unity runtime and data required by the executable. [Verification ledger](release-candidate-verification.md)
+| Verified check | Result |
+|---|---|
+| Native Unity 6000.3.30f1 Edit Mode | 55 passed, 0 failed or skipped. Includes deterministic rules and catalog replay, solver, purchases disabled, mock transactions and save migration/recovery. |
+| Native Unity Play Mode | 17 passed, 0 failed or skipped. Includes retained puzzle widgets, lock during animated pours, pause/resume, guidance, shop/reef, separate Daily/story saves and visible stream rendering. |
+| Portable and content | 53 NUnit tests, 15 Python content cases and 18 launcher/sync cases passed. All 100 accepted catalog solutions replayed. |
+| Windows standalone | Build and smoke exited 0 at `17e93cd`. The project opened at its default 450×800. The catalog guard and release inventory passed. |
+| Artwork/dependencies | Nine current procedural source fingerprints and the resolved Unity package notices reviewed. Founder similarity and IP rights review remains. |
+
+The Windows player log and captured first board are under `Builds/WindowsSmoke`, with capture stem `smoke-20261208-102956-5428`. The eight Play Mode frames in `Builds/VisualEvidence` cover the active pour, completion, inventory, restored reef, Daily, settings and privacy. These are actual Unity-rendered PNGs. The tour used the isolated test save and button handlers. Standalone OS pointer interaction, a gameplay recording and physical-device visuals remain pending. [Verification ledger](release-candidate-verification.md)
 
 On Windows, open `C:\Users\ASUS\source\water-sort\Builds\WindowsSmoke\ProjectStatue.exe`. Use the buttons at the bottom for Levels, Daily and Reef, and tap or click a source tube followed by an empty or matching tube. Earn coins by solving puzzles, then open Reef → Reef shop to unlock a piece and place it on a site. This path uses the local QA save namespace. The equivalent Editor entry point is `Assets/Scenes/WaterSort.unity` in the native checkout. [Unity workflow](../docs/engineering/UNITY_SYNC.md)
+
+## Known defects and verification limits
+
+The missing visible water stream found during portrait review was corrected and the render regression now passes. No unresolved defect was reproduced in the final automated suites. Native mobile touch, audio, haptics, lifecycle, accessibility and performance have yet to be exercised. Text is available in English with a localization fallback architecture. Human translation, brand, legal and product review remain required for the corresponding release decisions.
 
 ## Mobile and pre-release work
 
