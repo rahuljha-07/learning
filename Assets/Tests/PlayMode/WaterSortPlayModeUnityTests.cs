@@ -124,15 +124,47 @@ public sealed class WaterSortPlayModeUnityTests
         Solve(levels[0]);
         Click("Next level");
         Solve(levels[1]);
+        Click("Reef");
         Click("Reef shop");
         Click("coral — 20 coins");
         Click("coral restored");
-        Assert.That(Texts(), Does.Contain("Level 2  |  Coins 0  |  Reef pieces 1"));
+        Assert.That(Texts(), Does.Contain("0 coins"));
+        Click("Back");
+        Click("Place at this site");
+        Assert.That(Texts(), Does.Contain("Your new placement was saved."));
+        Assert.That(new LocalProgress(savePath).Load().coins, Is.EqualTo(5));
 
         yield return ReopenGame();
+        Click("Reef");
+        Assert.That(Texts(), Does.Contain("Sunlit Crest holds Branch Coral"));
         Click("Reef shop");
         Assert.That(ButtonNamed("coral restored"), Is.Not.Null);
-        Assert.That(Texts(), Does.Contain("Level 2  |  Coins 0  |  Reef pieces 1"));
+        Assert.That(Texts(), Does.Contain("5 coins"));
+    }
+
+    [UnityTest]
+    public IEnumerator DailyBoardAndStoryBoardResumeIndependently()
+    {
+        Click("Tube 1");
+        Click("Tube 3");
+        var storyBoard = Board().Current.Key();
+        Click("Daily");
+        Click("Play daily 2026-12-08");
+        var solution = Solver.Solve(Board().Current);
+        Assert.That(solution.Status, Is.EqualTo(SolveStatus.Solved));
+        var first = solution.Path[0];
+        Click("Tube " + (first.From + 1));
+        Click("Tube " + (first.To + 1));
+        var dailyBoard = Board().Current.Key();
+        Assert.That(dailyBoard, Is.Not.EqualTo(storyBoard));
+
+        yield return ReopenGame();
+        Assert.That(Board().Current.Key(), Is.EqualTo(dailyBoard));
+        Click("Resume story");
+        Assert.That(Board().Current.Key(), Is.EqualTo(storyBoard));
+        Click("Daily");
+        Click("Play daily 2026-12-08");
+        Assert.That(Board().Current.Key(), Is.EqualTo(dailyBoard));
     }
 
     [UnityTest]
@@ -167,12 +199,14 @@ public sealed class WaterSortPlayModeUnityTests
         root.SetActive(false);
         game = root.AddComponent<WaterSortGame>();
         SetGameField("store", new LocalProgress(savePath));
+        SetGameField("utcNow", new Func<DateTimeOffset>(() => new DateTimeOffset(2026, 12, 8, 14, 0, 0, TimeSpan.Zero)));
         root.SetActive(true);
         yield return null;
         SetGameField("reducedMotion", true);
         var feedback = game.GetComponentInChildren<ReefFeedback>();
         feedback.SoundEnabled = false;
         feedback.HapticsEnabled = false;
+        game.GetComponentInChildren<ReefMusic>().MusicEnabled = false;
     }
 
     private void SetGameField(string name, object value)
@@ -214,4 +248,7 @@ public sealed class WaterSortPlayModeUnityTests
     private string[] Texts() => game.GetComponentsInChildren<Text>().Select(text => text.text).ToArray();
 
     private bool HasHint() => Texts().Any(text => text.StartsWith("Try tube ", StringComparison.Ordinal));
+
+    private PuzzleSession Board() => (PuzzleSession)typeof(WaterSortGame)
+        .GetField("session", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(game);
 }

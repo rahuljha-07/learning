@@ -160,5 +160,7 @@ if __name__=='__main__':
     parser.add_argument("--audit", action="store_true", help="Show difficulty and color-renaming audit")
     args = parser.parse_args()
     if args.generate:
+        if PATH.exists():
+            parser.error("The accepted catalog already exists. Generate a separate candidate with python3 -m tools.append_levels.")
         generate()
     verify(audit=args.audit)

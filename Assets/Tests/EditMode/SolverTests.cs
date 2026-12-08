@@ -7,12 +7,12 @@ using Statue.WaterSort;
 public sealed class SolverTests
 {
     [Test]
-    public async Task AsyncSolverReplaysShortestPathFromImmutableSnapshot()
+    public void AsyncSolverReplaysShortestPathFromImmutableSnapshot()
     {
         var initial = Sample();
         string key = initial.Key();
 
-        var result = await Solver.SolveAsync(initial);
+        var result = CompleteWorker(Solver.SolveAsync(initial));
 
         Assert.That(result.Status, Is.EqualTo(SolveStatus.Solved));
         Assert.That(result.Path.Count, Is.EqualTo(3));
@@ -25,9 +25,9 @@ public sealed class SolverTests
     }
 
     [Test]
-    public async Task AsyncSolverEnforcesStateBudget()
+    public void AsyncSolverEnforcesStateBudget()
     {
-        var result = await Solver.SolveAsync(Sample(), maxStates: 1);
+        var result = CompleteWorker(Solver.SolveAsync(Sample(), maxStates: 1));
 
         Assert.That(result.Status, Is.EqualTo(SolveStatus.BudgetExceeded));
         Assert.That(result.Visited, Is.EqualTo(1));
@@ -41,8 +41,8 @@ public sealed class SolverTests
         {
             cancellation.Cancel();
 
-            Assert.CatchAsync<OperationCanceledException>(
-                async () => { await Solver.SolveAsync(Sample(), cancellationToken: cancellation.Token); });
+            var worker = Solver.SolveAsync(Sample(), cancellationToken: cancellation.Token);
+            Assert.Catch<OperationCanceledException>(() => worker.GetAwaiter().GetResult());
         }
     }
 
@@ -101,4 +101,12 @@ public sealed class SolverTests
 
     private static Puzzle Sample() =>
         new Puzzle(2, new[] { new[] { 1, 2 }, new[] { 2, 1 }, Array.Empty<int>() });
+
+    // The solver owns a background worker. Pumping the Editor's synchronization context
+    // during NUnit execution can stall the full suite, so wait for just that bounded task.
+    private static SolveResult CompleteWorker(Task<SolveResult> worker)
+    {
+        Assert.That(worker.Wait(TimeSpan.FromSeconds(10)), Is.True, "Solver worker did not finish.");
+        return worker.GetAwaiter().GetResult();
+    }
 }

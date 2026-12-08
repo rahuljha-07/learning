@@ -90,6 +90,7 @@ class UnityLauncherTests(unittest.TestCase):
             ("init", [], "Initialize"),
             ("android", ["-buildTarget", "Android"], "Android"),
             ("ios", ["-buildTarget", "iOS"], "IOS"),
+            ("windows", ["-buildTarget", "win64"], "WindowsSmoke"),
         )
         for action, target_args, method in actions:
             with self.subTest(action=action), patch.object(unity.sys, "platform", "darwin"):

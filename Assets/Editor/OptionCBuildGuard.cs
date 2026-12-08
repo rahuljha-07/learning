@@ -22,6 +22,8 @@ public sealed class OptionCBuildGuard : IPreprocessBuildWithReport
             .SelectMany(assembly => assembly.sourceFiles);
         if (sources.Any(IsTestSource))
             throw new BuildFailedException("Release player compilation contains test sources.");
+
+        UnityEngine.Debug.Log("Option C release guard passed. No test sources or script debugging flags.");
     }
 
     private static bool IsTestSource(string file)

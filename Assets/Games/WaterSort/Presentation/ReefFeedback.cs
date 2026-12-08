@@ -1,3 +1,5 @@
+using Statue.Core;
+using Statue.UI;
 using UnityEngine;
 
 namespace Statue.WaterSort
@@ -11,6 +13,7 @@ namespace Statue.WaterSort
         private AudioClip pour;
         private AudioClip completion;
         private bool soundEnabled = true;
+        private readonly IHaptics haptics = new MobileHaptics();
 
         public bool SoundEnabled
         {
@@ -45,10 +48,8 @@ namespace Statue.WaterSort
         public void PlayCompletion()
         {
             Play(completion);
-#if !UNITY_EDITOR && (UNITY_ANDROID || UNITY_IOS)
             if (HapticsEnabled && isActiveAndEnabled)
-                Handheld.Vibrate();
-#endif
+                haptics.Completion();
         }
 
         public void Stop()

@@ -1,0 +1,22 @@
+# Release candidate verification ledger
+
+## Foundation and recovered execution
+
+| Snapshot | Check | Actual result |
+|---|---|---|
+| `b306a22` | Windows-native Unity version and `scripts/unity.py init` | 6000.3.30f1 matched, init exited 0, generated the scene and project settings. Editor PID 15588. Native log `reports/init.log`. |
+| `b306a22` | Windows-native `scripts/unity.py play` | Starter Play Mode **5 passed**, 0 failed. Native XML `reports/playmode.xml` and log `reports/play.log`. |
+| `b306a22` | Windows-native Edit Mode filtered to SolverTests | **7 passed**, 0 failed. Native `reports/editmode-solver-diagnostic.xml`. |
+| `3b5c163` | Native generation captured to authoritative Git | 43 .meta files, scene, lockfile and settings fast-forwarded into WSL. Excluded local package policy, XML, cache and build output. |
+| `16c270a` | Full Edit Mode retry recovered on December 8 | Old Unity PID 15368 had been active since 01:24 EST with unchanged logs and no results by 10:10 EST. Stopped only the confirmed project batch process. Preserved native `reports/editmode-full-stalled-retry.log`. |
+| Integrated WSL worktree | `dotnet test scripts/logic-tests/Statue.Logic.Tests.csproj --configuration Release` | **53 passed**, 0 failed, 0 skipped. Covers legacy and separate daily/story saves, idempotent progression, audio synthesis and local framework. |
+| Integrated WSL worktree | `python3 -m unittest tools.test_levels tools.test_append_levels` and `python3 tools/levels.py --audit` | **15 passed**, 100 accepted puzzles replayed and original SHA-256 retained. |
+| Integrated WSL worktree | `python3 -m unittest discover -s scripts/tests -q` | **15 passed** across argument/configuration checks and real temporary Git transfers. |
+
+The approved project uses Unity's built-in uGUI 2.0.0, Test Framework 1.6.0, custom NUnit 2.0.5 and the built-in Unity modules recorded in the lockfile. Serialized analytics submission and Unity Services runtime flags are off. Raw local Unity artifacts remain ignored.
+
+After the stalled full runner, the asynchronous solver cases retain all assertions and use a bounded wait on the pure background worker. The filtered suite alone did not reproduce the hang. A complete subsequent XML run is required.
+
+## Outstanding platform evidence
+
+Windows editor acceptance is independent of Android and iOS. The installed AndroidPlayer directory and tools are absent. The Android module installation command returned 6 for human acceptance of SDK terms. macOS, Xcode and an iPhone remain prerequisites for iOS device evidence. External publishing, paid services, remote analytics, real ads and payments remain outside the current run.

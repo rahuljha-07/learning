@@ -1,0 +1,8 @@
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  Statue.Logic.Tests -> scripts/logic-tests/bin/Release/net10.0/Statue.Logic.Tests.dll
+Test run for scripts/logic-tests/bin/Release/net10.0/Statue.Logic.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+Results File: <local-test-results>/progression-logic.trx
+
+Passed!  - Failed:     0, Passed:    51, Skipped:     0, Total:    51, Duration: 1 s - Statue.Logic.Tests.dll (net10.0)

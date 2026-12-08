@@ -61,10 +61,32 @@ public static class StatueBuild
         Build(BuildTarget.iOS, "Builds/iOS");
     }
 
-    private static void Build(BuildTarget target, string path)
+    public static void WindowsSmoke()
     {
-        var report = BuildPipeline.BuildPlayer(new[] { ScenePath }, path, target, BuildOptions.Development);
-        if (report.summary.result != BuildResult.Succeeded)
-            throw new Exception($"Build failed ({report.summary.result}).");
+        Initialize();
+        const string directory = "Builds/WindowsSmoke";
+        Directory.CreateDirectory(directory);
+
+        // Keep local test-player saves and preferences separate from Editor play.
+        string companyName = PlayerSettings.companyName;
+        try
+        {
+            PlayerSettings.companyName = "Project Statue Local QA";
+            Build(BuildTarget.StandaloneWindows64, Path.Combine(directory, "ProjectStatue.exe"), BuildOptions.None);
+        }
+        finally
+        {
+            PlayerSettings.companyName = companyName;
+            AssetDatabase.SaveAssets();
+        }
+    }
+
+    private static void Build(BuildTarget target, string path, BuildOptions options = BuildOptions.Development)
+    {
+        var summary = BuildPipeline.BuildPlayer(new[] { ScenePath }, path, target, options).summary;
+        if (summary.result != BuildResult.Succeeded)
+            throw new Exception($"Build failed ({summary.result}).");
+
+        Debug.Log($"Built {summary.platform} with {summary.options} at {summary.outputPath} ({summary.totalSize} bytes).");
     }
 }

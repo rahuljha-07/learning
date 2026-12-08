@@ -13,6 +13,7 @@ namespace Statue.Core
         public List<string> rewards = new List<string>();
         public List<string> owned = new List<string>();
         public string session;
+        public string extension;
 
         public ProgressData Copy()
         {
@@ -23,7 +24,8 @@ namespace Statue.Core
                 level = level,
                 rewards = new List<string>(rewards),
                 owned = new List<string>(owned),
-                session = session
+                session = session,
+                extension = extension
             };
         }
     }

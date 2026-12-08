@@ -1,0 +1,20 @@
+test_boolean_move_index_fails (tools.test_levels.CatalogValidationTests) ... ok
+test_color_renaming_audit_preserves_layout (tools.test_levels.CatalogValidationTests) ... ok
+test_complete_solution (tools.test_levels.CatalogValidationTests) ... ok
+test_duplicate_id_fails (tools.test_levels.CatalogValidationTests) ... ok
+test_empty_catalog_fails (tools.test_levels.CatalogValidationTests) ... ok
+test_move_after_solved_fails (tools.test_levels.CatalogValidationTests) ... ok
+test_negative_move_index_fails (tools.test_levels.CatalogValidationTests) ... ok
+test_non_positive_color_fails (tools.test_levels.CatalogValidationTests) ... ok
+test_out_of_range_move_index_fails (tools.test_levels.CatalogValidationTests) ... ok
+test_permuted_tube_layout_fails (tools.test_levels.CatalogValidationTests) ... ok
+test_solution_length_must_match_metadata (tools.test_levels.CatalogValidationTests) ... ok
+test_existing_file_and_accepted_catalog_are_protected (tools.test_append_levels.CatalogExpansionTests) ... ok
+test_expansion_preserves_the_entire_base_and_appends_stable_solvable_ids (tools.test_append_levels.CatalogExpansionTests) ... ok
+test_generation_budget_failure_leaves_no_candidate_file (tools.test_append_levels.CatalogExpansionTests) ... ok
+test_new_levels_are_unique_under_color_renaming_and_in_difficulty_order (tools.test_append_levels.CatalogExpansionTests) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.126s
+
+OK

@@ -2,6 +2,7 @@
   "name": "Statue.WaterSort.Presentation",
   "references": [
     "Statue.Core",
+    "Statue.UI",
     "Statue.WaterSort.Domain",
     "UnityEngine.UI"
   ]

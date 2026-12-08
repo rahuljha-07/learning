@@ -2,6 +2,8 @@
   "name": "Statue.Tests.PlayMode",
   "references": [
     "Statue.Core",
+    "Statue.UI",
+    "Statue.WaterSort.Domain",
     "Statue.WaterSort.Presentation",
     "UnityEngine.UI"
   ],

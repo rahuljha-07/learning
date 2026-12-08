@@ -10,5 +10,5 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m unittest tools.test_levels
+      - run: python -m unittest tools.test_levels tools.test_append_levels
       - run: python tools/levels.py

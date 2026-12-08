@@ -11,8 +11,8 @@ import xml.etree.ElementTree as ET
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 TEST_PLATFORMS = {"test": "EditMode", "play": "PlayMode"}
-EDITOR_METHODS = {"init": "Initialize", "android": "Android", "ios": "IOS"}
-BUILD_TARGETS = {"android": "Android", "ios": "iOS"}
+EDITOR_METHODS = {"init": "Initialize", "android": "Android", "ios": "IOS", "windows": "WindowsSmoke"}
+BUILD_TARGETS = {"android": "Android", "ios": "iOS", "windows": "win64"}
 EDITOR_VERSION = re.compile(r"\b\d{4}\.\d+\.\d+[abfp]\d+\b")
 
 

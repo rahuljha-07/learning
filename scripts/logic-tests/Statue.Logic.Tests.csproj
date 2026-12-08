@@ -14,6 +14,7 @@
              Exclude="$(AssetsRoot)/StudioCore/Runtime/LocalAnalytics.cs;$(AssetsRoot)/StudioCore/Runtime/LocalProgress.cs" />
     <Compile Include="$(AssetsRoot)/Games/WaterSort/Domain/*.cs" />
     <Compile Include="$(AssetsRoot)/Games/WaterSort/Presentation/ReefSound.cs" />
+    <Compile Include="$(AssetsRoot)/Games/WaterSort/Presentation/ReefMusicScore.cs" />
     <Compile Include="$(AssetsRoot)/Tests/EditMode/**/*.cs"
              Exclude="$(AssetsRoot)/Tests/EditMode/**/*UnityTests.cs" />
     <None Include="$(AssetsRoot)/Games/WaterSort/Resources/levels.json"

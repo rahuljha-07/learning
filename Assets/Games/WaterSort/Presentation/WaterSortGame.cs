@@ -1,11 +1,12 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Threading;
 using Statue.Core;
+using Statue.UI;
 using UnityEngine;
-using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 namespace Statue.WaterSort
@@ -22,150 +23,230 @@ namespace Statue.WaterSort
             public Puzzle CreatePuzzle() => new Puzzle(capacity, tubes.Select(tube => tube.colors).ToArray());
         }
         [Serializable] private sealed class TubeData { public int[] colors; }
+        [Serializable] private sealed class Locale { public LocaleEntry[] entries; }
+        [Serializable] private sealed class LocaleEntry { public string key; public string value; }
 
-        private const string SelectPrompt = "Tap a tube, then its destination.";
+        private enum ScreenPage { Puzzle, Levels, Daily, Reef, Shop, Achievements, Settings, Help, Privacy, Credits, Diagnostics }
+
         private static readonly Color[] Palette =
         {
             new Color(.96f, .35f, .38f), new Color(.22f, .75f, .85f), new Color(.97f, .75f, .27f),
             new Color(.55f, .43f, .88f), new Color(.26f, .78f, .48f), new Color(.95f, .51f, .22f)
         };
-        private static readonly string[] ReefItems = { "coral", "kelp", "shell" };
-        private static readonly EarnableCatalog Shop = new EarnableCatalog(new Dictionary<string, int>
-        {
-            ["coral"] = 20, ["kelp"] = 20, ["shell"] = 20
-        });
 
+        private readonly Navigation<ScreenPage> navigation = new Navigation<ScreenPage>(ScreenPage.Puzzle);
+        private readonly LocalEventHistory diagnostics = new LocalEventHistory(24);
+        private readonly IGamePreferences preferences = new UnityGamePreferences("statue.");
+        private Func<DateTimeOffset> utcNow = () => DateTimeOffset.UtcNow;
+        private LocalText text = new LocalText(CultureInfo.GetCultureInfo("en"));
         private Catalog catalog;
+        private WaterSortProgression progression;
+        private WaterSortProgress state;
+        private DailyChallenge activeDay;
         private PuzzleSession session;
         private ProgressData progress;
         private IProgressStore store;
         private CancellationTokenSource hintRequest;
         private ReefFeedback feedback;
+        private ReefMusic music;
         private int selected = -1;
         private int index;
+        private int latestReward;
         private RectTransform root;
+        private Text puzzleNotice;
         private Font font;
-        private string message = SelectPrompt;
-        private bool shop;
-        private bool settings;
+        private string message = "";
         private bool reducedMotion;
         private bool confirmRestart;
         private bool redrawOnEnable;
+        private bool started;
+
+        private string T(string key, string english, params object[] values) => text.Get(key, english, values);
+        private string SelectPrompt => T("puzzle.select", "Tap a tube, then its destination.");
 
         private void Start()
         {
             Application.targetFrameRate = 60;
             Screen.orientation = ScreenOrientation.Portrait;
             font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            LoadText();
             CreateCanvas();
             var audio = new GameObject("Reef feedback");
             audio.transform.SetParent(transform, false);
             feedback = audio.AddComponent<ReefFeedback>();
-            feedback.SoundEnabled = PlayerPrefs.GetInt("statue.sound", 1) != 0;
-            feedback.HapticsEnabled = PlayerPrefs.GetInt("statue.haptics", 0) != 0;
-            reducedMotion = PlayerPrefs.GetInt("statue.reducedMotion", 0) != 0;
-            var asset = Resources.Load<TextAsset>("levels");
-            if (asset == null)
-            {
-                message = "Puzzle content is unavailable.";
-                Draw();
-                return;
-            }
-
-            try { catalog = JsonUtility.FromJson<Catalog>(asset.text); }
-            catch (ArgumentException) { }
-            if (catalog?.levels == null || catalog.levels.Length == 0)
-            {
-                message = "Puzzle content could not be loaded.";
-                Draw();
-                return;
-            }
-            if (store == null)
-                store = new LocalProgress(Path.Combine(Application.persistentDataPath, "progress.json"));
-            try { LoadProgress(); }
-            catch (NotSupportedException)
-            {
-                message = "This puzzle save needs a newer version of the game.";
-            }
-            catch (Exception error) when (error is IOException || error is UnauthorizedAccessException)
-            {
-                message = "Progress could not be opened. Reopen the game to try again.";
-                Debug.LogWarning(error.GetType().Name);
-            }
-            Draw();
+            feedback.SoundEnabled = preferences.Read("sound", true);
+            var score = new GameObject("Ambient score");
+            score.transform.SetParent(transform, false);
+            music = score.AddComponent<ReefMusic>();
+            music.MusicEnabled = preferences.Read("music", true);
+            feedback.HapticsEnabled = preferences.Read("haptics", false);
+            reducedMotion = preferences.Read("reducedMotion", false);
+            accessibilityLabels = preferences.Read("liquidNumbers", true);
+            uiTextScale = preferences.Read("largeText", false) ? 1.2f : 1;
+            store ??= new LocalProgress(Path.Combine(Application.persistentDataPath, "progress.json"));
+            started = true;
+            diagnostics.Track("session_start");
+            OpenProgress();
         }
 
-        private void CreateCanvas()
+        private void LoadText()
         {
-            var canvas = new GameObject("Statue Canvas", typeof(RectTransform), typeof(Canvas),
-                typeof(CanvasScaler), typeof(GraphicRaycaster));
-            canvas.transform.SetParent(transform, false);
-            canvas.GetComponent<Canvas>().renderMode = RenderMode.ScreenSpaceOverlay;
-            var scaler = canvas.GetComponent<CanvasScaler>();
-            scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-            scaler.referenceResolution = new Vector2(720, 1280);
-            scaler.matchWidthOrHeight = .5f;
-            root = canvas.GetComponent<RectTransform>();
-            if (FindFirstObjectByType<EventSystem>() == null)
+            string language = Application.systemLanguage.ToString().ToLowerInvariant();
+            var translated = Resources.Load<TextAsset>("localization/" + language);
+            if (translated == null)
+                return;
+            try
             {
-                var input = new GameObject("EventSystem", typeof(EventSystem), typeof(StandaloneInputModule));
-                input.transform.SetParent(transform, false);
+                var entries = JsonUtility.FromJson<Locale>(translated.text)?.entries;
+                if (entries != null)
+                    text = new LocalText(CultureInfo.CurrentCulture, entries.ToDictionary(entry => entry.key, entry => entry.value));
             }
+            catch (ArgumentException) { diagnostics.Track("localization_fallback"); }
+        }
+
+        private void OpenProgress()
+        {
+            session = null;
+            try
+            {
+                var asset = Resources.Load<TextAsset>("levels");
+                catalog = asset == null ? null : JsonUtility.FromJson<Catalog>(asset.text);
+                if (catalog?.levels == null || catalog.levels.Length == 0)
+                    throw new ArgumentException("Puzzle catalog unavailable.");
+                progression = new WaterSortProgression(catalog.levels.Select(level => level.id));
+                LoadProgress();
+            }
+            catch (NotSupportedException)
+            {
+                message = T("save.newer", "This save needs a newer version of the game.");
+                diagnostics.Track("save_error", "unsupported_version");
+            }
+            catch (Exception error) when (error is IOException || error is UnauthorizedAccessException || error is ArgumentException)
+            {
+                message = T("save.open_failed", "The puzzle or its progress could not be opened. Try again.");
+                diagnostics.Track("save_error", error.GetType().Name);
+            }
+            Draw();
         }
 
         private void LoadProgress()
         {
             progress = store.Load();
-            index = Mathf.Clamp(progress.level, 0, catalog.levels.Length - 1);
-            SavedPuzzle saved = null;
+            string recovery = null;
+            try
+            {
+                state = string.IsNullOrEmpty(progress.extension) ? new WaterSortProgress() :
+                    JsonUtility.FromJson<WaterSortProgress>(progress.extension);
+            }
+            catch (ArgumentException) { state = null; }
+            if (state?.version > WaterSortProgress.CurrentVersion)
+                throw new NotSupportedException();
+            if (state == null || state.version != WaterSortProgress.CurrentVersion)
+            {
+                state = new WaterSortProgress();
+                recovery = T("save.recovered", "Some progress could not be restored. Your coins and collection were kept.");
+                diagnostics.Track("save_recovery", "extension");
+            }
+            progression.RememberStoryUnlocks(progress, state);
+            state.tutorialComplete |= progression.IsStoryCompleted(progress, 0);
+
+            if (progression.TryDaily(state.activeDaily, utcNow(), out var daily))
+            {
+                activeDay = daily;
+                index = daily.StoryIndex;
+                session = RestoreDaily(daily);
+            }
+            else
+            {
+                activeDay = null;
+                session = RestoreStory(out index, out var boardRecovered);
+                if (boardRecovered)
+                {
+                    recovery = T("save.board_recovered", "The saved board could not be restored. Your coins and reef were kept.");
+                    diagnostics.Track("save_recovery", "board");
+                }
+            }
+            diagnostics.Track("puzzle_start", activeDay == null ? "story" : "daily");
+            message = recovery ?? BoardPrompt();
+        }
+
+        private PuzzleSession RestoreStory(out int storyIndex, out bool recovered)
+        {
+            storyIndex = Mathf.Clamp(progress.level, 0, catalog.levels.Length - 1);
+            recovered = false;
             if (!string.IsNullOrEmpty(progress.session))
             {
+                SavedPuzzle saved = null;
                 try { saved = JsonUtility.FromJson<SavedPuzzle>(progress.session); }
                 catch (ArgumentException) { }
                 if (saved?.contentVersion > catalog.version)
                     throw new NotSupportedException();
-
-                int restoredIndex = saved != null
-                    ? Array.FindIndex(catalog.levels, level => level.id == saved.levelId)
-                    : -1;
-                if (restoredIndex >= 0)
+                int savedIndex = saved == null ? -1 : Array.FindIndex(catalog.levels, level => level.id == saved.levelId);
+                if (savedIndex >= 0 && saved.contentVersion == catalog.version)
                 {
-                    index = restoredIndex;
-                    var restored = saved.contentVersion == catalog.version
-                        ? saved.Restore(catalog.levels[index].CreatePuzzle())
-                        : null;
+                    storyIndex = savedIndex;
+                    var restored = saved.Restore(catalog.levels[storyIndex].CreatePuzzle());
                     if (restored != null)
-                    {
-                        session = restored;
-                        if (session.Current.Solved)
-                            message = "Level complete! Restore your reef with coins.";
-                        return;
-                    }
+                        return restored;
                 }
-
-                message = "The saved board could not be restored. Your coins and reef were kept.";
+                recovered = true;
             }
-
-            session = new PuzzleSession(catalog.levels[index].CreatePuzzle());
+            return new PuzzleSession(catalog.levels[storyIndex].CreatePuzzle());
         }
 
-        private bool Commit(ProgressData updated, int levelIndex, PuzzleSession updatedSession)
+        private Puzzle InitialPuzzle(int levelIndex, DailyChallenge day) => day == null ?
+            catalog.levels[levelIndex].CreatePuzzle() : day.CreatePuzzle(catalog.levels[day.StoryIndex].CreatePuzzle());
+
+        private PuzzleSession RestoreDaily(DailyChallenge day)
         {
-            updated.level = levelIndex;
-            updated.session = JsonUtility.ToJson(SavedPuzzle.Capture(catalog.levels[levelIndex].id,
-                catalog.version, updatedSession));
+            var initial = InitialPuzzle(day.StoryIndex, day);
+            var stored = progression.FindDailyAttempt(state, day.Day)?.puzzle;
+            if (stored?.contentVersion > day.PuzzleVersion)
+                throw new NotSupportedException();
+            return stored?.levelId == day.LevelId && stored.contentVersion == day.PuzzleVersion
+                ? stored.Restore(initial) ?? new PuzzleSession(initial)
+                : new PuzzleSession(initial);
+        }
+
+        private bool WriteProgress(ProgressData updated, WaterSortProgress updatedState)
+        {
+            updated.extension = JsonUtility.ToJson(updatedState);
             try { store.Save(updated); }
-            catch (Exception error) when (error is IOException || error is UnauthorizedAccessException ||
-                error is NotSupportedException)
+            catch (Exception error) when (error is IOException || error is UnauthorizedAccessException || error is NotSupportedException)
             {
-                message = "Progress could not be saved. Try again or reopen the game.";
-                Debug.LogWarning(error.GetType().Name);
+                message = T("save.write_failed", "Progress could not be saved. Try again or reopen the game.");
+                diagnostics.Track("save_error", error.GetType().Name);
                 return false;
             }
-
             progress = updated;
+            state = updatedState;
+            return true;
+        }
+
+        private bool CommitBoard(ProgressData updated, WaterSortProgress draft, int levelIndex,
+            PuzzleSession board, DailyChallenge day)
+        {
+            draft.activeDaily = day?.Day;
+            if (day != null)
+            {
+                var snapshot = SavedPuzzle.Capture(day.LevelId, day.PuzzleVersion, board);
+                if (!progression.SaveDailyAttempt(draft, day.Day, snapshot))
+                {
+                    message = T("daily.save_failed", "This daily puzzle could not be saved. Open it from the archive.");
+                    return false;
+                }
+            }
+            else
+            {
+                progression.RememberStoryUnlocks(updated, draft);
+                updated.level = levelIndex;
+                updated.session = JsonUtility.ToJson(SavedPuzzle.Capture(catalog.levels[levelIndex].id, catalog.version, board));
+            }
+            if (!WriteProgress(updated, draft))
+                return false;
             index = levelIndex;
-            session = updatedSession;
+            session = board;
+            activeDay = day;
             return true;
         }
 
@@ -174,44 +255,75 @@ namespace Statue.WaterSort
             if (session.Current.Solved || confirmRestart || displayedBoard != null)
                 return;
 
+            bool clearedHint = hintRequest != null;
             CancelHint();
-            if (selected < 0)
+            if (selected < 0 || selected == tube)
             {
-                if (session.Current.Tube(tube).Length > 0)
-                {
-                    selected = tube;
+                selected = selected == tube || session.Current.Tube(tube).Length == 0 ? -1 : tube;
+                if (selected >= 0)
                     feedback.PlaySelection();
-                }
-            }
-            else
-            {
-                int source = selected;
-                selected = -1;
-                if (source != tube)
+                if (clearedHint)
+                    Draw();
+                else
                 {
-                    var previous = session.Current;
-                    int amount = previous.PourAmount(source, tube);
-                    if (session.TryPour(source, tube))
-                    {
-                        var updated = progress.Copy();
-                        bool solved = session.Current.Solved;
-                        if (solved)
-                            Economy.Grant(updated, "level:" + catalog.levels[index].id, 10);
-                        if (Commit(updated, index, session))
-                        {
-                            message = solved ? "Level complete! Restore your reef with coins." : "Nice pour!";
-                            PlayPour(previous, source, tube, amount, solved);
-                            return;
-                        }
-                        else
-                            session.Undo();
-                    }
-                    else
-                        message = "Match the top color or use an empty tube.";
+                    UpdateTubeSelection();
+                    if (activeDay == null && index == 0 && !state.tutorialComplete && puzzleNotice != null)
+                        puzzleNotice.text = BoardPrompt();
                 }
+                return;
             }
 
-            Draw();
+            int source = selected;
+            selected = -1;
+            var before = session.Current;
+            int amount = before.PourAmount(source, tube);
+            if (!session.TryPour(source, tube))
+            {
+                message = T("puzzle.invalid", "Match the top color or use an empty tube.");
+                Draw();
+                return;
+            }
+
+            var updated = progress.Copy();
+            var draft = state.Copy();
+            bool solved = session.Current.Solved;
+            int previousCoins = progress.coins;
+            if (solved)
+            {
+                if (activeDay == null)
+                {
+                    progression.CompleteStory(updated, draft, index);
+                    draft.tutorialComplete |= index == 0;
+                }
+                else
+                    progression.CompleteDaily(updated, draft, activeDay);
+            }
+            if (!CommitBoard(updated, draft, index, session, activeDay))
+            {
+                session.Undo();
+                Draw();
+                return;
+            }
+
+            if (solved)
+            {
+                latestReward = progress.coins - previousCoins;
+                diagnostics.Track("puzzle_complete", activeDay == null ? "story" : "daily");
+            }
+            message = BoardPrompt();
+            PlayPour(before, source, tube, amount, solved);
+        }
+
+        private string BoardPrompt()
+        {
+            if (session.Current.Solved)
+                return latestReward > 0 ? T("puzzle.earned", "You earned {0} coins.", latestReward) :
+                    T("puzzle.reward_collected", "The reward for this puzzle has been collected.");
+            if (activeDay == null && index == 0 && !state.tutorialComplete && session.MoveCount > 0)
+                return T("tutorial.goal", "Fill each tube with one color. Undo is always free.");
+            if (activeDay == null && index == 0 && !state.tutorialComplete && selected >= 0)
+                return T("tutorial.destination", "Tap an empty tube or one with the same top color.");
+            return SelectPrompt;
         }
 
         private void Undo()
@@ -221,8 +333,8 @@ namespace Statue.WaterSort
             {
                 var last = session.LastMove;
                 session.Undo();
-                if (Commit(progress.Copy(), index, session))
-                    message = SelectPrompt;
+                if (CommitBoard(progress.Copy(), state.Copy(), index, session, activeDay))
+                    message = BoardPrompt();
                 else
                     session.TryPour(last.From, last.To);
             }
@@ -230,24 +342,55 @@ namespace Statue.WaterSort
             Draw();
         }
 
-        private void StartLevel(int nextIndex)
+        private void StartStory(int nextIndex)
         {
-            CancelHint();
-            var next = new PuzzleSession(catalog.levels[nextIndex].CreatePuzzle());
-            if (Commit(progress.Copy(), nextIndex, next))
-                message = SelectPrompt;
-            selected = -1;
-            confirmRestart = false;
-            Draw();
+            if (progression.CanPlayStory(progress, nextIndex, state))
+                OpenBoard(nextIndex, null, new PuzzleSession(InitialPuzzle(nextIndex, null)));
         }
 
-        private void RestoreReefItem(string sku)
+        private void ReturnToStory()
         {
-            var updated = progress.Copy();
-            if (!Shop.TryBuy(updated, sku))
-                message = "Already owned or not enough coins.";
-            else if (Commit(updated, index, session))
-                message = "Reef piece restored!";
+            try
+            {
+                var story = RestoreStory(out int storyIndex, out _);
+                OpenBoard(storyIndex, null, story);
+            }
+            catch (NotSupportedException)
+            {
+                message = T("save.newer", "This save needs a newer version of the game.");
+                Draw();
+            }
+        }
+
+        private void StartDaily(DailyChallenge day)
+        {
+            try
+            {
+                var board = RestoreDaily(day);
+                OpenBoard(day.StoryIndex, day, board.Current.Solved
+                    ? new PuzzleSession(InitialPuzzle(day.StoryIndex, day)) : board);
+            }
+            catch (NotSupportedException)
+            {
+                message = T("save.newer", "This save needs a newer version of the game.");
+                Draw();
+            }
+        }
+
+        private void RestartBoard() => OpenBoard(index, activeDay, new PuzzleSession(InitialPuzzle(index, activeDay)));
+
+        private void OpenBoard(int nextIndex, DailyChallenge day, PuzzleSession board)
+        {
+            CancelHint();
+            if (CommitBoard(progress.Copy(), state.Copy(), nextIndex, board, day))
+            {
+                navigation.Reset(ScreenPage.Puzzle);
+                latestReward = 0;
+                message = BoardPrompt();
+                diagnostics.Track("puzzle_start", day == null ? "story" : "daily");
+            }
+            selected = -1;
+            confirmRestart = false;
             Draw();
         }
 
@@ -259,7 +402,8 @@ namespace Statue.WaterSort
             var board = session.Current;
             var request = new CancellationTokenSource();
             hintRequest = request;
-            message = "Finding a hint…";
+            diagnostics.Track("hint_requested");
+            message = T("hint.finding", "Finding a hint…");
             Draw();
             try
             {
@@ -268,18 +412,19 @@ namespace Statue.WaterSort
                     return;
 
                 message = hint.Status == SolveStatus.Solved && hint.Path.Count > 0
-                    ? "Try tube " + (hint.Path[0].From + 1) + " → " + (hint.Path[0].To + 1)
+                    ? T("hint.move", "Try tube {0} → {1}", hint.Path[0].From + 1, hint.Path[0].To + 1)
                     : hint.Status == SolveStatus.Unsolvable
-                        ? "This board has no solution. Try undo or restart."
-                        : "No hint found within the search limit. Try undo or restart.";
+                        ? T("hint.unsolvable", "This board has no solution. Try undo or restart.")
+                        : T("hint.limit", "No hint found within the search limit. Try undo or restart.");
+                diagnostics.Track("hint_result", hint.Status.ToString());
             }
             catch (OperationCanceledException) { }
             catch (Exception error)
             {
                 if (hintRequest == request)
                 {
-                    message = "A hint is unavailable. Try again.";
-                    Debug.LogWarning(error.GetType().Name);
+                    message = T("hint.error", "A hint is unavailable. Try again.");
+                    diagnostics.Track("hint_error", error.GetType().Name);
                 }
             }
             finally
@@ -300,11 +445,45 @@ namespace Statue.WaterSort
             if (request == null)
                 return;
             request.Cancel();
-            message = SelectPrompt;
+            message = navigation.Current == ScreenPage.Puzzle ? BoardPrompt() : "";
+        }
+
+        private void Open(ScreenPage page)
+        {
+            if (displayedBoard != null)
+                return;
+            selected = -1;
+            CancelHint();
+            confirmRestart = false;
+            message = "";
+            navigation.Open(page);
+            diagnostics.Track("screen", page.ToString());
+            Draw();
+        }
+
+        private void Back()
+        {
+            if (displayedBoard != null)
+                return;
+            CancelHint();
+            if (confirmRestart)
+                confirmRestart = false;
+            else if (!navigation.Back())
+                return;
+            message = navigation.Current == ScreenPage.Puzzle ? BoardPrompt() : "";
+            Draw();
+        }
+
+        private void Update()
+        {
+            if (started && session != null && Input.GetKeyDown(KeyCode.Escape))
+                Back();
         }
 
         private void OnApplicationPause(bool paused)
         {
+            if (started)
+                diagnostics.Track(paused ? "session_pause" : "session_resume");
             if (paused && (hintRequest != null || displayedBoard != null))
             {
                 CancelHint();
@@ -318,163 +497,16 @@ namespace Statue.WaterSort
             redrawOnEnable = hintRequest != null || displayedBoard != null;
             CancelHint();
             StopPour();
+            StopTubeSelection();
         }
 
         private void OnEnable()
         {
-            if (!redrawOnEnable)
-                return;
-
-            redrawOnEnable = false;
-            Draw();
-        }
-
-        private RectTransform Panel(string name, float x, float y, float width, float height, Color color,
-            RectTransform parent = null)
-        {
-            var node = new GameObject(name, typeof(RectTransform), typeof(Image));
-            var rect = node.GetComponent<RectTransform>();
-            Position(rect, parent, x, y, width, height);
-            node.GetComponent<Image>().color = color;
-            return rect;
-        }
-
-        private void Position(RectTransform rect, RectTransform parent, float x, float y, float width, float height)
-        {
-            rect.SetParent(parent ?? root, false);
-            rect.anchorMin = rect.anchorMax = new Vector2(.5f, .5f);
-            rect.sizeDelta = new Vector2(width, height);
-            rect.anchoredPosition = new Vector2(x, y);
-        }
-
-        private void Label(string value, float x, float y, float width, float height, int size = 28,
-            RectTransform parent = null)
-        {
-            var node = new GameObject("Label", typeof(RectTransform), typeof(Text));
-            Position(node.GetComponent<RectTransform>(), parent, x, y, width, height);
-            var text = node.GetComponent<Text>();
-            text.font = font;
-            text.text = value;
-            text.fontSize = size;
-            text.alignment = TextAnchor.MiddleCenter;
-            text.color = Color.white;
-            text.raycastTarget = false;
-        }
-
-        private void Button(string value, float x, float y, float width, float height, Action action)
-        {
-            var rect = Panel(value, x, y, width, height, new Color(.13f, .32f, .40f));
-            MakeButton(rect, action);
-            Label(value, 0, 0, width, height, 24, rect);
-        }
-
-        private static void MakeButton(RectTransform rect, Action action)
-        {
-            var button = rect.gameObject.AddComponent<Button>();
-            button.targetGraphic = rect.GetComponent<Image>();
-            button.onClick.AddListener(() => action());
-        }
-
-        private void Draw()
-        {
-            foreach (Transform child in root)
+            if (redrawOnEnable)
             {
-                child.gameObject.SetActive(false);
-                Destroy(child.gameObject);
+                redrawOnEnable = false;
+                Draw();
             }
-            var background = Panel("Background", 0, 0, 1, 1, new Color(.035f, .11f, .16f));
-            background.anchorMin = Vector2.zero;
-            background.anchorMax = Vector2.one;
-            background.sizeDelta = Vector2.zero;
-            Label("REEF SORT  •  working title", 0, 480, 640, 60, 32);
-            if (session == null)
-            {
-                Label(message, 0, 0, 650, 100);
-                return;
-            }
-
-            Label("Level " + (index + 1) + "  |  Coins " + progress.coins + "  |  Reef pieces " + progress.owned.Count,
-                0, 420, 660, 56, 26);
-            if (displayedBoard != null)
-            {
-                DrawBoard(displayedBoard);
-                return;
-            }
-
-            if (settings)
-            {
-                DrawSettings();
-                return;
-            }
-
-            if (shop)
-            {
-                DrawShop();
-                return;
-            }
-
-            if (confirmRestart)
-            {
-                Label("Restart this puzzle?", 0, 120, 600, 60, 34);
-                Button("Keep playing", -145, 0, 240, 78, () => { confirmRestart = false; Draw(); });
-                Button("Restart", 145, 0, 240, 78, () => StartLevel(index));
-                return;
-            }
-
-            DrawBoard(session.Current);
-            Label(message, 0, -300, 650, 88, 24);
-            Button("Undo", -210, -395, 190, 70, Undo);
-            Button("Restart", 0, -395, 190, 70, () => { CancelHint(); confirmRestart = true; Draw(); });
-            Button("Hint", 210, -395, 190, 70, RequestHint);
-            Button("Reef shop", -160, -485, 280, 70, () => { CancelHint(); shop = true; Draw(); });
-            if (session.Current.Solved)
-            {
-                bool more = index + 1 < catalog.levels.Length;
-                Button(more ? "Next level" : "Replay level", 160, -485, 280, 70,
-                    () => StartLevel(more ? index + 1 : index));
-            }
-            Button("Settings", 240, 555, 180, 65, () => { CancelHint(); settings = true; Draw(); });
-        }
-
-        private void DrawSettings()
-        {
-            Label("Settings", 0, 255, 600, 60, 34);
-            Button(feedback.SoundEnabled ? "Sound on" : "Sound off", 0, 135, 420, 78, () =>
-            {
-                feedback.SoundEnabled = !feedback.SoundEnabled;
-                SaveSetting("statue.sound", feedback.SoundEnabled);
-            });
-            Button(feedback.HapticsEnabled ? "Haptics on" : "Haptics off", 0, 35, 420, 78, () =>
-            {
-                feedback.HapticsEnabled = !feedback.HapticsEnabled;
-                SaveSetting("statue.haptics", feedback.HapticsEnabled);
-            });
-            Button(reducedMotion ? "Reduced motion on" : "Reduced motion off", 0, -65, 420, 78, () =>
-            {
-                reducedMotion = !reducedMotion;
-                SaveSetting("statue.reducedMotion", reducedMotion);
-            });
-            Button("Back to puzzle", 0, -300, 400, 76, () => { settings = false; Draw(); });
-        }
-
-        private void SaveSetting(string key, bool value)
-        {
-            PlayerPrefs.SetInt(key, value ? 1 : 0);
-            PlayerPrefs.Save();
-            Draw();
-        }
-
-        private void DrawShop()
-        {
-            Label("Reef restoration", 0, 220, 600, 60, 34);
-            for (int i = 0; i < ReefItems.Length; i++)
-            {
-                string sku = ReefItems[i];
-                string label = progress.owned.Contains(sku) ? sku + " restored" : sku + " — " + Shop.Cost(sku) + " coins";
-                Button(label, 0, 100 - i * 100, 430, 78, () => RestoreReefItem(sku));
-            }
-            Button("Back to puzzle", 0, -300, 400, 76, () => { shop = false; Draw(); });
-            Label(message, 0, -420, 640, 100);
         }
     }
 }

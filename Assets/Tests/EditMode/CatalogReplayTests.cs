@@ -78,6 +78,27 @@ public sealed class CatalogReplayTests
         }
     }
 
+    [Test]
+    public void EveryDailyBoardInThePinnedRotationSolvesAtItsCatalogMinimum()
+    {
+        var levels = ReadLevels();
+        var rules = new WaterSortProgression(levels.Select(level => level.id));
+        for (int day = 0; day < 89; day++)
+        {
+            var challenge = rules.Daily(WaterSortProgression.DailyEpoch.AddDays(day));
+            var original = levels[challenge.StoryIndex];
+            var initial = challenge.CreatePuzzle(original.ToPuzzle());
+            Assert.That(initial.Key(), Is.EqualTo(challenge.CreatePuzzle(original.ToPuzzle()).Key()), challenge.Day);
+            var session = new PuzzleSession(initial);
+            var result = Solver.Solve(session.Current);
+            Assert.That(result.Status, Is.EqualTo(SolveStatus.Solved), challenge.Day);
+            Assert.That(result.Path.Count, Is.EqualTo(original.minimum_pours), challenge.Day);
+            foreach (var move in result.Path)
+                Assert.That(session.TryPour(move.From, move.To), Is.True, challenge.Day);
+            Assert.That(session.Current.Solved, Is.True, challenge.Day);
+        }
+    }
+
     private static Level[] ReadLevels()
     {
 #if UNITY_EDITOR

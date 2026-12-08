@@ -6,22 +6,22 @@
 | R01 | P0 | Archive accessible research/context | — | Both | VERIFIED | Four exact uploaded prompts present; earlier completed reports unavailable |
 | R02 | P0 | Validate reef USP and alternative | R01 | Both | BLOCKED | [Nine-title desk audit and protocol](docs/research/COMPETITOR_ANALYSIS.md). Rifumi markets color sorting and reef restoration. Offline A/B passed seven Chromium and six Windows Edge cases. Moderated sessions and direct comparator play pending. [Browser setup](reports/reef-playtest-wsl-2026-12-08.md) |
 | R03 | P0 | Founder IP/legal/brand clearance | R01 | Both | BLOCKED | Human/legal review required; no clearance claimed |
-| F01 | P0 | Unity import + package lock/meta | R01 | B | IN PROGRESS | Windows installation exited 0. Unity.exe metadata matched 6000.3.30f1_2fdaaa454674. Founder reported Personal activation December 8. First project license use, import, lockfile, settings and metadata await review and execution. [Preflight](reports/windows-foundation-2026-12-08.md) |
-| F02 | P0 | Bootstrap scene + editor play | F01 | B | BLOCKED | Bootstrap source retained and uGUI assembly reference corrected against upstream. Editor import, generated scene and Play Mode startup still pending. |
+| F01 | P0 | Unity import + package lock/meta | R01 | B | VERIFIED | Pinned Windows editor version probe and actual init exited 0. Scene, 43 meta files, portable settings and package lock captured back to WSL at `3b5c163`. [Evidence](reports/release-candidate-verification.md) |
+| F02 | P0 | Bootstrap scene + editor play | F01 | B | VERIFIED | Starter scene created and starter Play Mode ran 5/5 in the native checkout. Integrated visual/player smoke is separate. |
 | F03 | P0 | Both-platform dev smoke test | F02 | B | BLOCKED | Native Android module install returned exit 6 for SDK license acceptance. APK and device checks pending. iOS export and smoke additionally require macOS/Xcode/iOS Build Support and a device. [Windows runbook](docs/engineering/WINDOWS_FOUNDATION.md) |
 | F04 | P1 | Shared interfaces + disabled ads/purchases | F01 | B | IMPLEMENTED — NOT VERIFIED | Portable tests passed for disabled adapters. Mock source belongs to an Editor test assembly. Unity player exclusion still needs build inspection. |
 | G01 | P0 | Immutable puzzle domain and BFS | F01 | A | IMPLEMENTED — NOT VERIFIED | Portable NUnit passed puzzle rules, undo, solver replay and parity with all 100 Python paths and minimum pours. Unity import and editor execution tracked under F01/Q01. [Results](reports/portable-logic.txt). |
 | G02 | P0 | Original 100-level catalog + independent replay | — | A | VERIFIED | `python3 tools/levels.py` passed 100 stored solution replays with the original SHA-256. [Replay output](reports/content-validation.txt). |
 | G03 | P1 | Runtime basic UI, undo/restart/hint/shop | F02,G01 | A | IMPLEMENTED — NOT VERIFIED | Starter controls wired to transactional save, restart confirmation and async hint. Unity Play Mode and device runs pending. |
-| G04 | P1 | Responsive safe-area polished UI | G03 | A | IN PROGRESS | Production UI underway. Founder deferred the R02 study until the full implementation. |
+| G04 | P1 | Responsive safe-area polished UI | G03 | A | IMPLEMENTED — NOT VERIFIED | Scaled safe-area stage, themed components, screen navigation and larger text available in source. Integrated layout tests and visual review pending. |
 | G05 | P1 | Animated liquid, audio/haptic | G03 | A | IMPLEMENTED — NOT VERIFIED | Procedural travel, tilt and transfer, input lock and pause snap, synthesized audio, optional vibration and reduced-motion preferences. Six portable audio tests passed. Unity playback, visual review and device haptics pending. [Audio evidence](reports/reef-feedback.md). |
 | G06 | P1 | Hint worker and difficulty calibration | G01,G02 | A | IMPLEMENTED — NOT VERIFIED | Portable cancellation/budget tests and [machine calibration](reports/difficulty-calibration.md) passed. Unity responsiveness and observed player difficulty pending. |
-| G07 | P1 | Tutorial, daily archive, reef progression | G03 | A | IN PROGRESS | Implementing provisional reef, onboarding and daily play without waiting for R02. |
+| G07 | P1 | Tutorial, daily archive, reef progression | G03 | A | IMPLEMENTED — NOT VERIFIED | Story selection, guided first puzzle, separate daily/archive resume, three reef zones and placement, achievements and nine coin items wired. Portable progression tests passed. Integrated Play Mode and real-device QA pending. |
 | E01 | P1 | Earnable coins and shop ownership | F04 | B | IMPLEMENTED — NOT VERIFIED | Portable tests passed for catalog purchase price, insufficient funds, invalid SKUs and idempotent earning. Unity shop flow pending. |
 | E02 | P1 | Economy balance, restore/failure mock tests | E01 | Both | IMPLEMENTED — NOT VERIFIED | Portable mock tests passed for pending, failure, cancel, replay, SKU mismatch and in-memory restore. Release prebuild guard added. Unity guard execution, player assembly inspection and human balance pending. |
 | S01 | P1 | Basic progress storage | F01 | B | IMPLEMENTED — NOT VERIFIED | Portable file persistence and legacy data tests passed. Unity JSON adapter tests added and await Editor. |
 | S02 | P1 | Atomic/recoverable session saves + migration | S01,G01 | B | IMPLEMENTED — NOT VERIFIED | Portable tests passed for move replay/undo, checksum recovery, partial write, stale writer, future-version preservation and reward transaction. Unity/device interruption remains pending. |
-| Q01 | P0 | Unity Edit Mode test execution | F01 | Both | BLOCKED | First project import still pending. No Unity Edit Mode XML. Portable C# tests run separately. |
+| Q01 | P0 | Unity Edit Mode test execution | F01 | Both | IN PROGRESS | Filtered native solver run passed 7/7. Full baseline runner twice stopped producing output before XML. Updated tests still exercise the worker with a bounded wait. Full integrated run is next. |
 | Q02 | P1 | Play Mode and device QA | G04,G05,G07,S02,E02 | Both | BLOCKED | Five starter Unity Play Mode cases exist. No Unity Play Mode XML or device evidence. Full-suite coverage also needs the gated features. |
 | Q03 | P1 | Accessibility/localization/privacy | G04 | Both | BLOCKED | Local data map updated. Text scaling, safe areas, target-device accessibility and disclosures require UI/device work and review. |
 | Q04 | P1 | Performance and build safety | Q02 | B | BLOCKED | Static release guard and source audit recorded. Representative device profiling and release player inspection pending. |
@@ -57,3 +57,13 @@
 ### Release candidate authorization
 
 - Founder reviewed the audit and lifted the hold. First complete F01 on the synchronized Windows snapshot, then apply the same evidence process to the complete game. R02 remains pending until the implemented experience can be tested by participants. R03 remains a founder/legal gate.
+
+### Recovery checkpoint
+
+- **Last completed:** F01/F02, with Unity-generated source captured and starter Play Mode passing 5/5.
+- **Current:** Integrated G03–G07, E01/E02, S02 and Q03 source staged for Unity verification. Q01 resumes after an expired Edit Mode process was stopped.
+- **Next:** From matching WSL/Windows commits, run `python3 scripts/unity.py test` then `play` and `windows` in the native checkout. Inspect the resulting XML and Windows player capture before recording acceptance.
+- **Files:** Water Sort game screens, progression and art, reusable StudioCore UI and local services, Unity regression tests, append-only level tooling, local build and capture scripts, and recovery evidence. Exact paths are in Git.
+- **Executed:** 53 portable NUnit, 15 content, 15 launcher/sync cases, 100 accepted catalog replays and 89 daily variant proofs. Native baseline evidence above.
+- **Processes:** The earlier full Edit Mode test PID 15368 was stopped after recovery. Preserve `reports/editmode-full-stalled-retry.log` in the Windows checkout. No older import, install or Unity player was active.
+- **Blockers:** Android SDK terms and missing AndroidPlayer module, macOS/Xcode for iOS, founder research and IP gates, and store authorization. Continue Windows and portable verification independently.

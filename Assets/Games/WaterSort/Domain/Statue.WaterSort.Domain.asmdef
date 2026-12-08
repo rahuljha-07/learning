@@ -1,4 +1,6 @@
 {
   "name": "Statue.WaterSort.Domain",
-  "references": []
+  "references": [
+    "Statue.Core"
+  ]
 }

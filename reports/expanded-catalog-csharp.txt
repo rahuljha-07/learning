@@ -1,0 +1,7 @@
+  Determining projects to restore...
+  Restored <isolated-candidate-test>/Statue.Logic.Tests.csproj (in 254 ms).
+  Statue.Logic.Tests -> <isolated-candidate-test>/bin/Release/net10.0/Statue.Logic.Tests.dll
+Test run for <isolated-candidate-test>/bin/Release/net10.0/Statue.Logic.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:     3, Skipped:     0, Total:     3, Duration: 1 s - Statue.Logic.Tests.dll (net10.0)

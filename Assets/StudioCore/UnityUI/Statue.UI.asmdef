@@ -1,0 +1,4 @@
+{
+  "name": "Statue.UI",
+  "references": ["Statue.Core", "UnityEngine.UI"]
+}
