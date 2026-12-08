@@ -91,6 +91,7 @@ class UnityLauncherTests(unittest.TestCase):
             ("android", ["-buildTarget", "Android"], "Android"),
             ("android-bundle-check", ["-buildTarget", "Android"], "AndroidBundleCheck"),
             ("ios", ["-buildTarget", "iOS"], "IOS"),
+            ("ios-project-check", ["-buildTarget", "iOS"], "IOSProjectCheck"),
             ("windows", ["-buildTarget", "win64"], "WindowsSmoke"),
         )
         for action, target_args, method in actions:
@@ -105,9 +106,21 @@ class UnityLauncherTests(unittest.TestCase):
             ["ios-export", "--application-id", "org.example.puzzle", "--version-name", "1.2.3", "--version-code", "7"],
         ):
             with self.subTest(action=args[0]), patch.object(unity.sys, "platform", "linux"):
-                with self.assertRaisesRegex(SystemExit, "Use macOS"):
+                with self.assertRaisesRegex(SystemExit, "Windows or macOS Unity Editor"):
                     unity.main(args)
         self.run_editor.assert_not_called()
+
+    def test_ios_can_export_through_the_native_windows_editor(self):
+        editor = self.root / "Unity.exe"
+        editor.touch(mode=0o755)
+        translated = {"reports": r"C:\test\reports", self.root.name: r"C:\test"}
+        with patch.object(unity.sys, "platform", "linux"), patch.dict(unity.os.environ, {"UNITY_EDITOR": str(editor)}):
+            with patch.object(unity, "windows_path", side_effect=lambda path: translated.get(path.name, rf"C:\test\reports\{path.name}")):
+                self.assertEqual(unity.main(["ios-project-check"]), 0)
+
+        args = self.run_editor.call_args.args[0]
+        self.assertEqual(args[2:6], ["-projectPath", r"C:\test", "-logFile", r"C:\test\reports\ios-project-check.log"])
+        self.assertEqual(args[6:], ["-buildTarget", "iOS", "-executeMethod", "StatueBuild.IOSProjectCheck", "-quit"])
 
     def test_release_export_passes_platform_and_version_to_the_editor(self):
         for action, target, method, build in (

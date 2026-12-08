@@ -198,6 +198,11 @@ public static class StatueBuild
         BuildIos(ExportPath("iOS", "1"), QaId, "0.1.0", "1", BuildOptions.Development);
     }
 
+    public static void IOSProjectCheck()
+    {
+        BuildIos(ExportPath("iOSProjectCheck", "1"), BundleCheckId, "0.1.0", "1", BuildOptions.None);
+    }
+
     public static void IOSExport()
     {
         string identifier = BuildArgument("-statueApplicationId");
@@ -235,7 +240,7 @@ public static class StatueBuild
             PlayerSettings.iOS.iOSManualProvisioningProfileID = "";
             EditorUserBuildSettings.iOSXcodeBuildConfig = options == BuildOptions.Development
                 ? XcodeBuildConfig.Debug : XcodeBuildConfig.Release;
-            if (identifier == QaId)
+            if (identifier.StartsWith(QaIdPrefix, StringComparison.Ordinal))
             {
                 previousIcons = PlayerSettings.GetIcons(target, IconKind.Application);
                 var icons = new Texture2D[PlayerSettings.GetIconSizes(target, IconKind.Application).Length];

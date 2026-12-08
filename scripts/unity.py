@@ -18,6 +18,7 @@ EDITOR_METHODS = {
     "android-export": "AndroidExport",
     "ios": "IOS",
     "ios-export": "IOSExport",
+    "ios-project-check": "IOSProjectCheck",
     "windows": "WindowsSmoke",
 }
 BUILD_TARGETS = {
@@ -26,6 +27,7 @@ BUILD_TARGETS = {
     "android-export": "Android",
     "ios": "iOS",
     "ios-export": "iOS",
+    "ios-project-check": "iOS",
     "windows": "win64",
 }
 RELEASE_EXPORTS = ("android-export", "ios-export")
@@ -94,10 +96,11 @@ def main(argv=None):
     if action not in RELEASE_EXPORTS and any(value is not None for value in release_values):
         parser.error("Release settings are only accepted for android-export or ios-export")
 
-    if BUILD_TARGETS.get(action) == "iOS" and sys.platform != "darwin":
-        raise SystemExit("Use macOS with Xcode and the Unity iOS Build Support module.")
-
     editor = Path(os.environ.get("UNITY_EDITOR", ""))
+    windows_from_wsl = sys.platform == "linux" and editor.suffix.lower() == ".exe"
+    if BUILD_TARGETS.get(action) == "iOS" and sys.platform not in ("darwin", "win32") and not windows_from_wsl:
+        raise SystemExit("Use a Windows or macOS Unity Editor with iOS Build Support for Xcode project export.")
+
     if not editor.is_absolute() or not editor.is_file() or not os.access(editor, os.X_OK):
         raise SystemExit("Set UNITY_EDITOR to the absolute path to the installed Unity executable.")
 
@@ -105,7 +108,7 @@ def main(argv=None):
         check_editor_version(editor)
         return 0
 
-    editor_path = windows_path if sys.platform == "linux" and editor.suffix.lower() == ".exe" else str
+    editor_path = windows_path if windows_from_wsl else str
     reports = PROJECT_ROOT / "reports"
     reports.mkdir(exist_ok=True)
     log = reports / f"{action}.log"
