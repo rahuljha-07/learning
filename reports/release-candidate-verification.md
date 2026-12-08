@@ -34,3 +34,16 @@ Windows editor acceptance is independent of Android and iOS. The installed Andro
 | `79c3d6e` | Native `python3 scripts/windows-smoke.py` | Player PID 24768 showed a 450×800 client window and exited 0 after close. The captured first board, numeral labels, controls and navigation were visually inspected. |
 
 The executable covers a local QA save namespace. File SHA-256 was `281a43f39d6083eaa0f2c2cb496ee53b62b62123dd20c1f52d7a4591cf615ae1`. Local directory `C:\Users\ASUS\source\water-sort\Builds\WindowsSmoke` contains `ProjectStatue.exe` and all adjacent files needed to launch. The first capture there is `smoke-20261208-101850-19192.png`; its matching log uses the same stem. Raw build, screenshot and logs remain outside Git.
+
+## Integrated hardening
+
+| Snapshot | Check | Actual result |
+|---|---|---|
+| `97230a1` | First `play` run with the portrait evidence test | Native C# compilation failed because the test's PNG conversion module was missing. Saved `reports/play-visual-missing-image-module.log`. The editor exited and left a zero-byte lock. Its process absence was verified before the lock was moved into ignored Temp. |
+| `4f3359f` | Play Mode with built-in ImageConversion | **17 passed**, 0 failures or skips. Captured eight 450×800 frames. The active pour capture exposed a missing visible stream. The generated lockfile addition was reviewed and captured at `be3cb81`. |
+| `17e93cd` | `python3 scripts/unity.py play` | **17 passed**, 0 failures or skips. XML start 10:28:34 EST, duration 7.473 s. The new render probe compares the active stream to the same frame with the graphic disabled and passed its pixel-difference assertion. |
+| `17e93cd` | `python3 scripts/unity.py test` | **55 passed**, 0 failures or skips. XML start 10:28:56 EST, duration 20.864 s. |
+| `97230a1` | Portable and Python reruns | **53** NUnit, **15** Python content and **18** launcher/sync cases passed. All 100 catalog solutions replayed. No failures. |
+| `22ef824` | Provenance and tracked-file audit | All 9 current procedural fingerprints matched. 253 tracked paths passed the local signing file, secret environment file, cache and build artifact filename checks. The original catalog SHA-256 remains unchanged. |
+
+The portrait tour drives the production controller in Unity Play Mode with an isolated save and renders a test camera to 450×800. Captures `01-puzzle.png` through `08-privacy-large.png` are in the Windows checkout at `Builds/VisualEvidence`. They show the first-puzzle guidance, in-flight pour, completion, collection, saved reef placement, Daily archive, larger-text settings and larger-text privacy. All eight frames were visually inspected across the two runs, with the changed pour and completion frames verified again after the fix. Local window capture separately verified the standalone executable. Windows declined foreground access for automated mouse input from this WSL session, and its background mouse attempts left the standalone frame unchanged. The UI tour is Play Mode evidence. Native mobile interaction and visual acceptance remain pending.
