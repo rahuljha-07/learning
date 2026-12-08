@@ -115,7 +115,7 @@
   "procedural_work": [
     {
       "path": "Assets/Games/WaterSort/Presentation/WaterSortGame.Pour.cs",
-      "sha256": "a789f12f5e18c6e0503f0262f9e54efbc156c28f5a369563ad5f30aaf05633bd",
+      "sha256": "c4527ec481b528cf407304fa88d8ee1f23969cce9402531f18352ded2d114e43",
       "source": "Original pour choreography and feedback cues, authored with Codex for Project Statue",
       "date": "2026-12-08",
       "review": "human similarity and rights review pending",
@@ -145,7 +145,7 @@
     },
     {
       "path": "Assets/Games/WaterSort/Presentation/PourStreamGraphic.cs",
-      "sha256": "2fc776e0e53991d9087b5d8a195a5daa31db0b26a8d7a3ae3a357085f178cb43",
+      "sha256": "e4fca1c31e21902e620146d7cd9a3c987ea69f2782a19c8b9cb1e0934a2f1726",
       "source": "Original procedural stream mesh and its glow, authored with Codex for Project Statue",
       "date": "2026-12-08",
       "review": "human similarity and rights review pending"

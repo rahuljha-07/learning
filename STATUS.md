@@ -1,5 +1,5 @@
 # Authoritative project status — 2026-12-08
-**Release candidate development resumed.** The founder approved full Option C implementation, with moderated research and founder device play following the completed game. The integrated game passed Unity Edit Mode and Play Mode. Standalone visual and release-build acceptance are in progress. VERIFIED applies only to the evidence listed. [Audit snapshot](reports/project-status-audit-2026-12-08.md) · [Decisions](DECISIONS.md)
+**Release candidate development resumed.** The founder approved full Option C implementation, with moderated research and founder device play following the completed game. The integrated game passed Unity Edit Mode and Play Mode and produced a Windows x64 player. Final desktop hardening is under verification. VERIFIED applies only to the evidence listed. [Audit snapshot](reports/project-status-audit-2026-12-08.md) · [Decisions](DECISIONS.md)
 
 | ID | Priority | Task | Depends | Owner | Status | Acceptance / evidence |
 |---|---|---|---|---|---|---|
@@ -13,8 +13,8 @@
 | G01 | P0 | Immutable puzzle domain and BFS | F01 | A | VERIFIED | Unity Edit Mode rules, solver and catalog replay passed. Independent Python/C# parity confirmed all 100 accepted puzzles. |
 | G02 | P0 | Original 100-level catalog + independent replay | — | A | VERIFIED | `python3 tools/levels.py` passed 100 stored solution replays with the original SHA-256. [Replay output](reports/content-validation.txt). |
 | G03 | P1 | Runtime basic UI, undo/restart/hint/shop | F02,G01 | A | VERIFIED | Integrated Unity Play Mode passed scene controls, restart, undo, hint, reward settlement, and currency/inventory cases. Device input remains Q02. |
-| G04 | P1 | Responsive safe-area polished UI | G03 | A | IMPLEMENTED — NOT VERIFIED | Eight Unity layout/geometry tests passed. Standalone visual review and physical-device acceptance remain. |
-| G05 | P1 | Animated liquid, audio/haptic | G03 | A | IMPLEMENTED — NOT VERIFIED | Unity passed eight synthesis tests and geometry coverage. Inspect rendered effects, playback and physical haptics. |
+| G04 | P1 | Responsive safe-area polished UI | G03 | A | IMPLEMENTED — NOT VERIFIED | Eight Unity layout/geometry tests passed. Eight Engine-rendered portrait frames captured and inspected. Safe areas, input and accessibility on physical devices remain. |
+| G05 | P1 | Animated liquid, audio/haptic | G03 | A | IMPLEMENTED — NOT VERIFIED | Unity passed eight synthesis tests and liquid geometry checks. The portrait review found the missing stream; a render pixel regression and fix are in native verification. Listening and haptic checks on devices remain. |
 | G06 | P1 | Hint worker and difficulty calibration | G01,G02 | A | IMPLEMENTED — NOT VERIFIED | Seven Unity solver cases and machine difficulty calibration passed. Representative-device responsiveness and observed player difficulty pending. |
 | G07 | P1 | Tutorial, daily archive, reef progression | G03 | A | IMPLEMENTED — NOT VERIFIED | Unity passed separate daily/story resume and reef acquisition/placement. Guided first puzzle, broader navigation and human/release device QA pending. |
 | E01 | P1 | Earnable coins and shop ownership | F04 | B | VERIFIED | Unity Edit Mode economy cases and Play Mode earned coin deduction, inventory and reef placement passed. Balance study remains E02. |
@@ -22,9 +22,9 @@
 | S01 | P1 | Basic progress storage | F01 | B | VERIFIED | Unity JSON save adapter, legacy progress and portable file persistence tests passed. |
 | S02 | P1 | Atomic/recoverable session saves + migration | S01,G01 | B | IMPLEMENTED — NOT VERIFIED | Unity checksummed save and interruption recovery tests plus Play Mode resume passed. OS kill/background and device persistence remain. |
 | Q01 | P0 | Unity Edit Mode test execution | F01 | Both | VERIFIED | Integrated native Unity Edit Mode 55/55, no failures or skips. XML and command recorded in the verification ledger. |
-| Q02 | P1 | Play Mode and device QA | G04,G05,G07,S02,E02 | Both | BLOCKED | Integrated native Unity Play Mode 14/14, no failures or skips. Windows standalone startup frame captured and inspected. Android and iOS hardware runs remain blocked. |
+| Q02 | P1 | Play Mode and device QA | G04,G05,G07,S02,E02 | Both | BLOCKED | Native Play Mode reached 17/17 at `4f3359f` including UI retention and the offline portrait tour. Windows standalone startup inspected. Final desktop suite and Android/iOS devices are tracked separately. |
 | Q03 | P1 | Accessibility/localization/privacy | G04 | Both | BLOCKED | Text scale, high contrast numerals, settings, safe-area checks, English fallback and in-game privacy shipped in source. Device accessibility, translation review and privacy approval pending. |
-| Q04 | P1 | Performance and build safety | Q02 | B | IN PROGRESS | Windows standalone non-development build, first frame and assembly safety audit passed. Extended Windows flow and representative-device profiling remain. |
+| Q04 | P1 | Performance and build safety | Q02 | B | IN PROGRESS | Windows non-development build, first frame and assembly safety audit passed. The final native rerun includes checked pour pixels and the default-window player. Representative-device profiling is blocked. |
 | Q05 | P1 | Content CI | G02 | B | IMPLEMENTED — NOT VERIFIED | 15 content tests and all 100 stored replays passed locally. Remote CI awaits an approved repository. |
 | P01 | P2 | Real analytics/crash setup consent | Q03 | B | BLOCKED | Founder approval and privacy review required before remote telemetry. |
 | P02 | P2 | Store assets/signing/accounts | R03,Q04 | Both | BLOCKED | Founder accounts, release builds and current policy checks |
@@ -60,10 +60,10 @@
 
 ### Recovery checkpoint
 
-- **Last completed:** Q01 and the Windows portion of Q04. The integrated game passed 55 Edit Mode and 14 Play Mode tests. The non-development Windows standalone build at `79c3d6e` succeeded, showed the game and closed cleanly.
-- **Current:** G04/Q04, extended visual checks, targeted redraw optimization and mobile build preparation. The package and procedural license inventories were updated at `58f4007`.
-- **Next:** Exercise additional standalone screens, finish mobile build preparation and run the integrated Unity suites and Windows rebuild on the next synchronized snapshot.
-- **Files:** Verification ledger, package and procedural inventory, status, plan, decisions, permanent context and changelog. Git records the integrated source at `21b476b` and generated metadata at `79c3d6e`.
-- **Executed:** 55 Unity Edit Mode, 14 Play Mode, 53 portable NUnit, 15 content, and 15 launcher/sync cases. Replayed 100 accepted catalog levels and 89 daily layouts.
-- **Processes:** Both Unity suites, Windows build and first smoke process exited 0. The extended smoke tour is the next native check. See native `reports/windows.log`.
-- **Blockers:** Android SDK terms and missing AndroidPlayer module, macOS/Xcode for iOS, founder research and IP gates, and store authorization.
+- **Last completed:** Q01, Windows build/startup safety, and the 17-case native Play Mode checkpoint at `4f3359f`. Captured 8 portrait UI states and refreshed the resolved package lock at `be3cb81`.
+- **Current:** G05/Q04 final render and build verification on matching snapshot `17e93cd`. The earlier capture revealed a missing stream. The new test captures it and compares the rendered pixels to the same frame with the effect disabled.
+- **Next:** Inspect the final Play Mode XML and `Builds/VisualEvidence/02-pour.png`, then the Edit Mode XML, Windows build log and standalone smoke. If the stream test fails, keep the failed log and correct the render path before rebuilding.
+- **Files:** Pour graphic, puzzle layout, visual regression, Android export option and Windows smoke script. The delivery document and post-development gates are in `reports/RELEASE_CANDIDATE_DELIVERY.md` and `docs/release/RELEASE_CHECKLIST.md`.
+- **Executed:** 55 Unity Edit Mode, 17 Unity Play Mode, 53 portable NUnit, 15 content and 18 launcher/sync cases. Accepted story catalog retained. Android export code compiles against the pinned managed Editor APIs.
+- **Processes:** Native `play → test → windows → windows-smoke` runs sequentially. Inspect the named logs in the Windows checkout. The unsuccessful desktop click attempts exited and captured unchanged frames only.
+- **Blockers:** Android SDK terms and missing AndroidPlayer, macOS/Xcode for iOS, physical-device performance and interaction, founder research/IP, and store authorization. [Delivery](reports/RELEASE_CANDIDATE_DELIVERY.md)
