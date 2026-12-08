@@ -1,3 +1,7 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
 namespace Statue.Core
 {
     public interface IAnalytics
@@ -28,9 +32,30 @@ namespace Statue.Core
         PurchaseStatus Purchase(string sku, string transactionId);
     }
 
-    public sealed class DisabledPurchases : IPurchases
+    public interface IEntitlementRestore
+    {
+        EntitlementRestoreResult Restore();
+    }
+
+    public sealed class EntitlementRestoreResult
+    {
+        public PurchaseStatus Status { get; }
+        public IReadOnlyList<string> OwnedSkus { get; }
+
+        public EntitlementRestoreResult(PurchaseStatus status, IEnumerable<string> ownedSkus = null)
+        {
+            Status = status;
+            OwnedSkus = status == PurchaseStatus.Success && ownedSkus != null
+                ? Array.AsReadOnly(ownedSkus.Where(sku => !string.IsNullOrWhiteSpace(sku))
+                    .Distinct(StringComparer.Ordinal).OrderBy(sku => sku, StringComparer.Ordinal).ToArray())
+                : Array.Empty<string>();
+        }
+    }
+
+    public sealed class DisabledPurchases : IPurchases, IEntitlementRestore
     {
         public bool Available => false;
         public PurchaseStatus Purchase(string sku, string transactionId) => PurchaseStatus.Unavailable;
+        public EntitlementRestoreResult Restore() => new EntitlementRestoreResult(PurchaseStatus.Unavailable);
     }
 }

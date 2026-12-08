@@ -4,7 +4,7 @@ using System.Linq;
 using Statue.Core;
 
 // Compiled only in the Editor test assembly. Restores the in-memory fixture ledger.
-internal sealed class MockPurchases : IPurchases
+internal sealed class MockPurchases : IPurchases, IEntitlementRestore
 {
     private readonly Dictionary<string, (string Sku, PurchaseStatus Status)> results =
         new Dictionary<string, (string Sku, PurchaseStatus Status)>(StringComparer.Ordinal);
@@ -29,10 +29,6 @@ internal sealed class MockPurchases : IPurchases
         return Next;
     }
 
-    public string[] Restore() => results.Values
-        .Where(result => result.Status == PurchaseStatus.Success)
-        .Select(result => result.Sku)
-        .Distinct(StringComparer.Ordinal)
-        .OrderBy(sku => sku, StringComparer.Ordinal)
-        .ToArray();
+    public EntitlementRestoreResult Restore() => new EntitlementRestoreResult(PurchaseStatus.Success,
+        results.Values.Where(result => result.Status == PurchaseStatus.Success).Select(result => result.Sku));
 }

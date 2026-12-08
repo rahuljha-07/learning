@@ -37,8 +37,11 @@ public class EconomyTests
     public void MockCanResolvePendingAndRestoreOnlySuccessfulItems()
     {
         var service = new MockPurchases { Next = PurchaseStatus.Pending };
+        IEntitlementRestore entitlements = service;
         Assert.AreEqual(PurchaseStatus.Pending, service.Purchase("coral", "tx1"));
-        Assert.IsEmpty(service.Restore());
+        var pending = entitlements.Restore();
+        Assert.AreEqual(PurchaseStatus.Success, pending.Status);
+        Assert.IsEmpty(pending.OwnedSkus);
         service.Next = PurchaseStatus.Success;
         Assert.AreEqual(PurchaseStatus.Failed, service.Purchase("shell", "tx1"));
         Assert.AreEqual(PurchaseStatus.Success, service.Purchase("coral", "tx1"));
@@ -51,7 +54,32 @@ public class EconomyTests
         Assert.AreEqual(PurchaseStatus.Cancelled, service.Purchase("shell", "tx2"));
         Assert.AreEqual(PurchaseStatus.Failed, service.Purchase("kelp", "tx3"));
         Assert.AreEqual(PurchaseStatus.Success, service.Purchase("coral", "tx4"));
-        CollectionAssert.AreEqual(new[] { "coral" }, service.Restore());
+        var restored = entitlements.Restore();
+        Assert.AreEqual(PurchaseStatus.Success, restored.Status);
+        CollectionAssert.AreEqual(new[] { "coral" }, restored.OwnedSkus);
+    }
+
+    [Test]
+    public void RestoreSnapshotsValidOwnedSkusInStableOrder()
+    {
+        var skus = new List<string> { "kelp", "coral", "kelp", null, " " };
+        var result = new EntitlementRestoreResult(PurchaseStatus.Success, skus);
+        skus.Clear();
+
+        CollectionAssert.AreEqual(new[] { "coral", "kelp" }, result.OwnedSkus);
+        Assert.Throws<NotSupportedException>(() => ((IList<string>)result.OwnedSkus)[0] = "shell");
+    }
+
+    [TestCase(PurchaseStatus.Pending)]
+    [TestCase(PurchaseStatus.Failed)]
+    [TestCase(PurchaseStatus.Cancelled)]
+    [TestCase(PurchaseStatus.Unavailable)]
+    public void IncompleteRestoreReturnsItsStatusAndAnEmptySnapshot(PurchaseStatus status)
+    {
+        var result = new EntitlementRestoreResult(status, new[] { "coral" });
+
+        Assert.AreEqual(status, result.Status);
+        Assert.IsEmpty(result.OwnedSkus);
     }
 
     [Test]
@@ -62,6 +90,9 @@ public class EconomyTests
         Assert.IsFalse(service.Available);
         Assert.AreEqual(PurchaseStatus.Unavailable, service.Purchase("coral", "tx"));
         Assert.AreEqual(PurchaseStatus.Unavailable, service.Purchase(null, null));
+        var restore = ((IEntitlementRestore)service).Restore();
+        Assert.AreEqual(PurchaseStatus.Unavailable, restore.Status);
+        Assert.IsEmpty(restore.OwnedSkus);
         Assert.DoesNotThrow(() => new NoAnalytics().Track("first_open"));
     }
 }
