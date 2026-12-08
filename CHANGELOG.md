@@ -21,3 +21,9 @@
 - Generated and replay-validated 100 original puzzle layouts independently in Python.
 - Added initial C# tests, development build launcher and content CI workflow; not run in Unity.
 - Added full roadmap, status and compliance/product documentation. Production art, device validation, legal review and commercial validation remain.
+
+## 2026-12-08 — Automated mobile QA and iOS project export
+
+- Added a guarded ADB journey for an isolated emulator, including offline progression, save and resume, navigation, three viewports, and scoped crash logs. All 12 of its command and integrity tests passed. Live Android runtime awaits licensed emulator tooling.
+- Verified 19 Unity Play Mode tests. The new coverage checks layout at compact, notched and tablet sizes and a single saved reward across interruption during a winning pour.
+- Exported and inspected the private non-development Xcode project from native Windows Unity. Added and verified the original 1024-pixel QA AppIcon entry.

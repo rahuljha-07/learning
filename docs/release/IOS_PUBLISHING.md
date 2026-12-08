@@ -41,3 +41,13 @@ Record the source commit and export exit status. Find the fresh output directory
 Open or transfer the complete exported directory to a Mac. Record `xcodebuild -version` and run `xcodebuild -list -project "$statue_ios_xcodeproj"` with the exported `.xcodeproj` path. Track Xcode compilation, signing and iPhone installation separately from export inspection. The founders select the signing team, provisioning and capabilities. Use founder-managed device signing for the iPhone smoke and record the Xcode and SDK versions, device model, OS and checks performed. [Xcode command-line checks](https://developer.apple.com/library/archive/technotes/tn2339/_index.html) · [Device QA matrix](DEVICE_TEST_MATRIX.md)
 
 Review the archive’s privacy report, platform backups, disclosures, age rating, IP clearance and actual device media before distribution. Archive, App Store Connect upload and TestFlight distribution follow the separately approved release workflow. [Apple build requirements](https://developer.apple.com/news/upcoming-requirements/) · [App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/) · [Release checklist](RELEASE_CHECKLIST.md)
+
+## Latest local project
+
+The [iOS verification report](../../reports/ios-project-verification.md) records the inspected unsigned Windows export and its local path. On macOS, an unsigned compilation can be checked before provisioning:
+
+```bash
+xcodebuild -project "$statue_ios_xcodeproj" -scheme Unity-iPhone   -configuration Release -destination 'generic/platform=iOS'   CODE_SIGNING_ALLOWED=NO build
+```
+
+The artifact still needs this actual macOS compile, approved signing, and installation before device acceptance.

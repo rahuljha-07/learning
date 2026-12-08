@@ -8,7 +8,7 @@
 | Accessibility and localization | Safe-area geometry, English fallback, liquid numerals, larger text and reduced motion. | Visual/audio QA across device sizes, accessibility review, reviewed translations before adding locales. |
 | Windows build safety | Non-development x64 guard, launch and artifact inventory passed. | Repeat release guard, generated permission/entitlement inspection and test/mock exclusion for each mobile build. |
 | Android | Hardened ARM64 development APK and unsigned non-development QA AAB built and verified. | Device QA, permanent approved identity and founder-controlled signing before an approved track. |
-| iOS | Windows-capable Xcode project export and release-check commands prepared. | Install iOS Build Support, verify export, compile on macOS/Xcode, and complete device QA, signing, provisioning and approved TestFlight track. |
+| iOS | Windows exported and verified the private unsigned Xcode project. | Compile on macOS/Xcode and complete device QA, signing, provisioning and approved TestFlight track. |
 | Performance | Bounded solver, cached art and test-covered puzzle widget reuse. | Record actual startup, frame time, memory, thermal and package measurements using the device matrix. |
 | Privacy and attribution | Local data map, no live ad/payment or remote analytics integration, recorded procedural provenance and package notices. | Release-specific platform disclosure, permission, backup, consent and license review. |
 | Brand and logistics | Internal Project Statue name, private working title, local QA application ID. | Founder/legal IP review, approved public name, app ID and icon, support contact, policies, account ownership, signing and screenshots from actual target devices. |
