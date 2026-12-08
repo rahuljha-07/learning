@@ -1,4 +1,13 @@
 # Changelog
+
+## 2026-12-08 — Integrated game and native verification
+
+- Preserved the pre-upgrade baseline and synchronized the authoritative WSL repository with the Windows Unity checkout through local Git transfers. Pinned Unity 6000.3.30f1 with generated metadata and the package lock in Git.
+- Integrated story navigation, onboarding, daily archive and separate daily saves, reef restoration and placement, earned items, milestones, accessibility settings and local diagnostics.
+- Added original procedural underwater art, liquid geometry, pour animation, synthesized cues and ambient music. Retained the 100 accepted puzzle IDs and content fingerprint.
+- Passed 55 native Edit Mode, 14 native Play Mode, 53 portable C# and 30 Python content and launcher/sync cases. Built and launched a Windows x64 non-development smoke player.
+- Reviewed resolved package notices and refreshed procedural provenance. Android SDK terms, iOS build environment, physical-device QA, human IP review and store gates remain pending.
+
 ## 2026-12-07 — Initial Codex handoff
 - Archived four uploaded research briefs; consolidated visible research and decisions.
 - Added original C# rules, BFS solver, runtime UI, progress store, reward and shop, no-op monetization and development mock.

@@ -24,3 +24,13 @@ After the stalled full runner, the asynchronous solver cases retain all assertio
 ## Outstanding platform evidence
 
 Windows editor acceptance is independent of Android and iOS. The installed AndroidPlayer directory and tools are absent. The Android module installation command returned 6 for human acceptance of SDK terms. macOS, Xcode and an iPhone remain prerequisites for iOS device evidence. External publishing, paid services, remote analytics, real ads and payments remain outside the current run.
+
+## Windows standalone smoke
+
+| Snapshot | Check | Actual result |
+|---|---|---|
+| `79c3d6e` | Native `python3 scripts/unity.py windows` | Exit 0. Windows x64 with BuildOptions.None. Unity reports 90,531,224 bytes. The build guard replayed all 100 accepted solutions and found no test assemblies or script debugging flags in the player compilation set. Native `reports/windows.log`. |
+| `79c3d6e` | Player assembly and boot configuration inventory | The managed output had 110 DLLs, including only `Statue.Core`, `Statue.UI`, `Statue.WaterSort.Domain` and `Statue.WaterSort.Presentation` from Project Statue. No checked NUnit, test, mock, purchasing, advertisement or Unity Services SDK assembly name and no debug wait/player connection debug flag. |
+| `79c3d6e` | Native `python3 scripts/windows-smoke.py` | Player PID 24768 showed a 450×800 client window and exited 0 after close. The captured first board, numeral labels, controls and navigation were visually inspected. |
+
+The executable covers a local QA save namespace. File SHA-256 was `281a43f39d6083eaa0f2c2cb496ee53b62b62123dd20c1f52d7a4591cf615ae1`. Local directory `C:\Users\ASUS\source\water-sort\Builds\WindowsSmoke` contains `ProjectStatue.exe` and all adjacent files needed to launch. The first capture there is `smoke-20261208-101850-19192.png`; its matching log uses the same stem. Raw build, screenshot and logs remain outside Git.
