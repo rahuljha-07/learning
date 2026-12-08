@@ -89,6 +89,7 @@ class UnityLauncherTests(unittest.TestCase):
         actions = (
             ("init", [], "Initialize"),
             ("android", ["-buildTarget", "Android"], "Android"),
+            ("android-bundle-check", ["-buildTarget", "Android"], "AndroidBundleCheck"),
             ("ios", ["-buildTarget", "iOS"], "IOS"),
             ("windows", ["-buildTarget", "win64"], "WindowsSmoke"),
         )
@@ -99,21 +100,31 @@ class UnityLauncherTests(unittest.TestCase):
                 self.assertEqual(args[6:], [*target_args, "-executeMethod", f"StatueBuild.{method}", "-quit"])
 
     def test_ios_on_linux_is_rejected_before_launch(self):
-        with patch.object(unity.sys, "platform", "linux"), self.assertRaisesRegex(SystemExit, "Use macOS"):
-            unity.main(["ios"])
+        for args in (
+            ["ios"],
+            ["ios-export", "--application-id", "org.example.puzzle", "--version-name", "1.2.3", "--version-code", "7"],
+        ):
+            with self.subTest(action=args[0]), patch.object(unity.sys, "platform", "linux"):
+                with self.assertRaisesRegex(SystemExit, "Use macOS"):
+                    unity.main(args)
         self.run_editor.assert_not_called()
 
-    def test_android_export_passes_release_metadata_to_the_editor(self):
-        result = unity.main([
-            "android-export", "--application-id", "org.example.puzzle",
-            "--version-name", "1.2.3", "--version-code", "17",
-        ])
-        self.assertEqual(result, 0)
-        args = self.run_editor.call_args.args[0]
-        self.assertEqual(args[6:], [
-            "-buildTarget", "Android", "-executeMethod", "StatueBuild.AndroidExport", "-quit",
-            "-statueApplicationId", "org.example.puzzle", "-statueVersionName", "1.2.3", "-statueVersionCode", "17",
-        ])
+    def test_release_export_passes_platform_and_version_to_the_editor(self):
+        for action, target, method, build in (
+            ("android-export", "Android", "AndroidExport", "17"),
+            ("ios-export", "iOS", "IOSExport", "17.1"),
+        ):
+            with self.subTest(action=action), patch.object(unity.sys, "platform", "darwin"):
+                result = unity.main([
+                    action, "--application-id", "org.example.puzzle",
+                    "--version-name", "1.2.3", "--version-code", build,
+                ])
+                self.assertEqual(result, 0)
+                args = self.run_editor.call_args.args[0]
+                self.assertEqual(args[6:], [
+                    "-buildTarget", target, "-executeMethod", f"StatueBuild.{method}", "-quit",
+                    "-statueApplicationId", "org.example.puzzle", "-statueVersionName", "1.2.3", "-statueVersionCode", build,
+                ])
 
     def test_android_export_requires_all_release_metadata(self):
         options = ["--application-id", "org.example.puzzle", "--version-name", "1.2.3", "--version-code", "17"]

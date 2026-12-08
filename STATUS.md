@@ -1,5 +1,5 @@
 # Authoritative project status — 2026-12-08
-**Release candidate development resumed.** The founder approved full Option C implementation, with moderated research and founder device play following the completed game. The integrated game passed the final Unity suites and Windows x64 smoke. The next build needs the Android SDK terms and modules. VERIFIED applies only to the evidence listed. [Audit snapshot](reports/project-status-audit-2026-12-08.md) · [Decisions](DECISIONS.md)
+**Release candidate development resumed.** The founder approved full Option C implementation, with moderated research and founder device play following the completed game. The integrated game passed the final Unity suites and Windows x64 smoke. The installed Android toolchain has been verified and the first Android development APK was built and inspected. VERIFIED applies only to the evidence listed. [Audit snapshot](reports/project-status-audit-2026-12-08.md) · [Decisions](DECISIONS.md)
 
 | ID | Priority | Task | Depends | Owner | Status | Acceptance / evidence |
 |---|---|---|---|---|---|---|
@@ -8,7 +8,7 @@
 | R03 | P0 | Founder IP/legal/brand clearance | R01 | Both | BLOCKED | Human/legal review required; no clearance claimed |
 | F01 | P0 | Unity import + package lock/meta | R01 | B | VERIFIED | Pinned Windows editor version probe and actual init exited 0. Scene, 43 meta files, portable settings and package lock captured back to WSL at `3b5c163`. [Evidence](reports/release-candidate-verification.md) |
 | F02 | P0 | Bootstrap scene + editor play | F01 | B | VERIFIED | Starter scene created and starter Play Mode ran 5/5 in the native checkout. Integrated visual/player smoke is separate. |
-| F03 | P0 | Both-platform dev smoke test | F02 | B | BLOCKED | Android QA APK and unsigned release Gradle export are prepared in source. Native Android module install returned exit 6 for SDK terms. APK and device checks pending. iOS export and smoke additionally require macOS/Xcode/iOS Build Support and a device. [Windows runbook](docs/engineering/WINDOWS_FOUNDATION.md) |
+| F03 | P0 | Both-platform dev smoke test | F02 | B | IN PROGRESS | Verified installed Android Build Support, SDK, NDK r27c and OpenJDK 17 for 6000.3.30f1. The first ARM64 QA APK built and passed package, signature and alignment checks at `b2825cb`. New Android builds and iOS physical checks remain separate. |
 | F04 | P1 | Shared interfaces + disabled ads/purchases | F01 | B | IMPLEMENTED — NOT VERIFIED | Unity Edit Mode and portable tests passed for disabled providers and Editor-only mock state. Windows standalone compilation guard and DLL inspection passed. Equivalent mobile build checks remain. |
 | G01 | P0 | Immutable puzzle domain and BFS | F01 | A | VERIFIED | Unity Edit Mode rules, solver and catalog replay passed. Independent Python/C# parity confirmed all 100 accepted puzzles. |
 | G02 | P0 | Original 100-level catalog + independent replay | — | A | VERIFIED | `python3 tools/levels.py` passed 100 stored solution replays with the original SHA-256. [Replay output](reports/content-validation.txt). |
@@ -22,9 +22,9 @@
 | S01 | P1 | Basic progress storage | F01 | B | VERIFIED | Unity JSON save adapter, legacy progress and portable file persistence tests passed. |
 | S02 | P1 | Atomic/recoverable session saves + migration | S01,G01 | B | IMPLEMENTED — NOT VERIFIED | Unity checksummed save and interruption recovery tests plus Play Mode resume passed. OS kill/background and device persistence remain. |
 | Q01 | P0 | Unity Edit Mode test execution | F01 | Both | VERIFIED | Integrated native Unity Edit Mode 55/55, no failures or skips. XML and command recorded in the verification ledger. |
-| Q02 | P1 | Play Mode and device QA | G04,G05,G07,S02,E02 | Both | BLOCKED | Native Play Mode 17/17 at `17e93cd`, including UI retention, render pixels and the offline portrait tour. Android and iOS device tests are blocked on platform tooling. |
+| Q02 | P1 | Play Mode and device QA | G04,G05,G07,S02,E02 | Both | BLOCKED | Native Play Mode 17/17 at `17e93cd`, including UI retention, render pixels and the offline portrait tour. Android ADB reports no device. The optional emulator installation requested SDK terms and was skipped without acceptance. iOS needs macOS/Xcode and a device. |
 | Q03 | P1 | Accessibility/localization/privacy | G04 | Both | BLOCKED | Text scale, high contrast numerals, settings, safe-area checks, English fallback and in-game privacy shipped in source. Device accessibility, translation review and privacy approval pending. |
-| Q04 | P1 | Performance and build safety | Q02 | B | BLOCKED | Final Windows non-development build, default portrait launch, release inventory and visible rendering passed. Representative-device profiling and mobile release artifact inspection await platform builds and devices. |
+| Q04 | P1 | Performance and build safety | Q02 | B | BLOCKED | Final Windows non-development build, default portrait launch, release inventory and visible rendering passed. Mobile packaging is in progress. Representative-device profiling awaits devices. |
 | Q05 | P1 | Content CI | G02 | B | IMPLEMENTED — NOT VERIFIED | 15 content tests and all 100 stored replays passed locally. Remote CI awaits an approved repository. |
 | P01 | P2 | Real analytics/crash setup consent | Q03 | B | BLOCKED | Founder approval and privacy review required before remote telemetry. |
 | P02 | P2 | Store assets/signing/accounts | R03,Q04 | Both | BLOCKED | Founder accounts, release builds and current policy checks |
@@ -60,10 +60,10 @@
 
 ### Recovery checkpoint
 
-- **Last completed:** Q01 and desktop Q02/Q04 acceptance at `17e93cd`. All 55 Edit Mode and 17 Play Mode cases passed. The final Windows build and portrait startup passed. The visible stream regression passed and eight native Unity portrait frames were inspected.
-- **Current:** F03 mobile builds and Q02/Q04 physical-device acceptance. The Android QA APK and release Gradle export are prepared. No mobile artifacts exist.
-- **Next:** After the founder reviews Android SDK terms and installs Android Build Support, SDK & NDK Tools and OpenJDK in Hub for 6000.3.30f1, run `python3 scripts/sync-unity.py check` in WSL. In the native checkout set `UNITY_EDITOR` to the pinned Windows executable and run `python3 scripts/unity.py android`. Verify the resulting `Builds/Statue-dev.apk`, then do the recorded ARM64 device smoke. Use the separate macOS Xcode export instructions for iOS.
-- **Files:** Gameplay, UI and tests are captured at `17e93cd`. Handoff updates include the release ledger, QA matrix links, delivery report, project plan, decisions, context and changelog. Git tracks exact changes.
-- **Executed:** 55 Unity Edit Mode, 17 Unity Play Mode, 53 portable NUnit, 15 content and 18 launcher/sync cases. All 100 original story solutions replayed and 89 initial daily variants proved. Windows non-development build, launch and artifact checks passed.
-- **Processes:** No native Unity editor or Project Statue player remains active. No Android install or mobile build is running. Raw artifacts remain in the native checkout under `reports` and `Builds`.
-- **Blockers:** Android SDK terms and missing module, macOS/Xcode and a physical iPhone, mobile visual/performance/interaction checks, human product/IP review and store authorization. [Delivery report](reports/RELEASE_CANDIDATE_DELIVERY.md)
+- **Last completed:** Q01 and desktop Q02/Q04 at `17e93cd`. Reconfirmed a clean Git match at `b2825cb` and verified the native Android modules, SDK tool versions, NDK and JDK.
+- **Current:** F03/Q02/Q04, final native regression, revised APK and unsigned AAB workflow. The first ARM64 APK passed at `b2825cb` and is preserved in `Builds/verification-baseline`. The unchecked application ID override was removed before capturing generated Android settings.
+- **Next:** Verify the hardened synchronized snapshot. Run Unity `test` and `play`, inspect the new captures, then build the updated APK and local non-development Gradle export. Assemble and inspect the unsigned QA AAB.
+- **Files:** Current edits are in Editor build tooling, the pure save store and tests, Water Sort presentation and visual tests, original internal icon artwork, release scripts and verification reports.
+- **Executed:** Previously 55 Edit Mode and 17 Play Mode tests. New portable regression run passed 61 tests, including damaged-header recovery, future-save protection, Daily wrap and full reef economy. SDK package and tool probes passed. Android adb listed zero devices.
+- **Processes:** The first native Android build exited 0. Optional `sdkmanager` returned after skipping the emulator because its SDK root lacked a license acceptance record.
+- **Blockers:** Native Android device/approved emulator availability, iOS macOS/Xcode, mobile device measurements, human product/IP review and final store approval remain separate.

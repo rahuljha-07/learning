@@ -14,11 +14,21 @@ TEST_PLATFORMS = {"test": "EditMode", "play": "PlayMode"}
 EDITOR_METHODS = {
     "init": "Initialize",
     "android": "Android",
+    "android-bundle-check": "AndroidBundleCheck",
     "android-export": "AndroidExport",
     "ios": "IOS",
+    "ios-export": "IOSExport",
     "windows": "WindowsSmoke",
 }
-BUILD_TARGETS = {"android": "Android", "android-export": "Android", "ios": "iOS", "windows": "win64"}
+BUILD_TARGETS = {
+    "android": "Android",
+    "android-bundle-check": "Android",
+    "android-export": "Android",
+    "ios": "iOS",
+    "ios-export": "iOS",
+    "windows": "win64",
+}
+RELEASE_EXPORTS = ("android-export", "ios-export")
 EDITOR_VERSION = re.compile(r"\b\d{4}\.\d+\.\d+[abfp]\d+\b")
 
 
@@ -73,18 +83,18 @@ def check_test_result(result):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=("version", *EDITOR_METHODS, *TEST_PLATFORMS))
-    parser.add_argument("--application-id", help="Founder-cleared Android application ID for android-export.")
-    parser.add_argument("--version-name", help="User-visible Android version for android-export.")
-    parser.add_argument("--version-code", help="Positive, increasing Android version code for android-export.")
+    parser.add_argument("--application-id", help="Founder-cleared application identifier for a release export.")
+    parser.add_argument("--version-name", help="User-visible version for a release export.")
+    parser.add_argument("--version-code", help="Android version code or iOS build number for a release export.")
     arguments = parser.parse_args(argv)
     action = arguments.action
     release_values = (arguments.application_id, arguments.version_name, arguments.version_code)
-    if action == "android-export" and not all(release_values):
-        parser.error("android-export needs --application-id, --version-name and --version-code")
-    if action != "android-export" and any(value is not None for value in release_values):
-        parser.error("Android release settings are only accepted for android-export")
+    if action in RELEASE_EXPORTS and not all(release_values):
+        parser.error(f"{action} needs --application-id, --version-name and --version-code")
+    if action not in RELEASE_EXPORTS and any(value is not None for value in release_values):
+        parser.error("Release settings are only accepted for android-export or ios-export")
 
-    if action == "ios" and sys.platform != "darwin":
+    if BUILD_TARGETS.get(action) == "iOS" and sys.platform != "darwin":
         raise SystemExit("Use macOS with Xcode and the Unity iOS Build Support module.")
 
     editor = Path(os.environ.get("UNITY_EDITOR", ""))
@@ -109,7 +119,7 @@ def main(argv=None):
         if target := BUILD_TARGETS.get(action):
             args.extend(["-buildTarget", target])
         args.extend(["-executeMethod", f"StatueBuild.{EDITOR_METHODS[action]}", "-quit"])
-        if action == "android-export":
+        if action in RELEASE_EXPORTS:
             args.extend([
                 "-statueApplicationId", arguments.application_id,
                 "-statueVersionName", arguments.version_name,

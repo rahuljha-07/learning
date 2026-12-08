@@ -8,11 +8,17 @@ using UnityEditor.Build;
 using UnityEditor.Build.Reporting;
 using UnityEditor.SceneManagement;
 using UnityEngine;
+#if UNITY_ANDROID
+using UnityEditor.Android;
+#endif
 
 public static class StatueBuild
 {
     private const string ScenePath = "Assets/Scenes/WaterSort.unity";
-    private const string AndroidQaId = "com.projectstatue.qa.watersort";
+    private const string QaIdPrefix = "com.projectstatue.qa.";
+    private const string QaId = QaIdPrefix + "watersort";
+    private const string BundleCheckId = QaIdPrefix + "bundlecheck";
+    private const string QaIconDirectory = "Assets/Editor/QAArt/";
 
     [MenuItem("Statue/Initialize starter scene")]
     public static void Initialize()
@@ -24,12 +30,12 @@ public static class StatueBuild
             new GameObject("WaterSort").AddComponent<WaterSortGame>();
             if (!EditorSceneManager.SaveScene(scene, ScenePath))
                 throw new IOException($"Could not save starter scene at {ScenePath}.");
+            PlayerSettings.companyName = "Statue Studio (provisional)";
+            PlayerSettings.productName = "Reef Sort (working title)";
+            PlayerSettings.defaultInterfaceOrientation = UIOrientation.Portrait;
         }
 
         IncludeStarterScene();
-        PlayerSettings.companyName = "Statue Studio (provisional)";
-        PlayerSettings.productName = "Reef Sort (working title)";
-        PlayerSettings.defaultInterfaceOrientation = UIOrientation.Portrait;
         AssetDatabase.SaveAssets();
     }
 
@@ -52,7 +58,12 @@ public static class StatueBuild
 
     public static void Android()
     {
-        BuildAndroid("Builds/Statue-dev.apk", AndroidQaId, "0.1.0", 1, exportProject: false);
+        BuildAndroid("Builds/Statue-dev.apk", QaId, "0.1.0", 1, exportProject: false);
+    }
+
+    public static void AndroidBundleCheck()
+    {
+        BuildAndroid(ExportPath("AndroidBundleCheck", "1"), BundleCheckId, "0.1.0", 1, exportProject: true);
     }
 
     public static void AndroidExport()
@@ -60,18 +71,27 @@ public static class StatueBuild
         string identifier = BuildArgument("-statueApplicationId");
         string versionName = BuildArgument("-statueVersionName");
         string versionCodeText = BuildArgument("-statueVersionCode");
-        if (!Regex.IsMatch(identifier, @"\A[A-Za-z][A-Za-z0-9_]*(\.[A-Za-z][A-Za-z0-9_]*)+\z") ||
-            identifier.Equals(AndroidQaId, StringComparison.OrdinalIgnoreCase))
-            throw new ArgumentException("Provide the cleared Android application ID, distinct from the QA ID.");
+        RequireReleaseId(identifier, @"\A[A-Za-z][A-Za-z0-9_]*(\.[A-Za-z][A-Za-z0-9_]*)+\z");
         if (!Regex.IsMatch(versionName, @"\A[A-Za-z0-9][A-Za-z0-9.+-]*\z"))
             throw new ArgumentException("Provide a version name using letters, digits, periods, plus signs or hyphens.");
         if (!int.TryParse(versionCodeText, NumberStyles.None, CultureInfo.InvariantCulture, out int versionCode) ||
             versionCode < 1 || versionCode > 2_100_000_000)
             throw new ArgumentException("Provide an Android version code from 1 through 2100000000.");
 
-        string stamp = DateTime.UtcNow.ToString("yyyyMMdd-HHmmssfff", CultureInfo.InvariantCulture);
-        string path = Path.Combine("Builds", "AndroidRelease", $"{versionCode}-{stamp}");
+        string path = ExportPath("AndroidRelease", versionCode.ToString(CultureInfo.InvariantCulture));
         BuildAndroid(path, identifier, versionName, versionCode, exportProject: true);
+    }
+
+    private static string ExportPath(string platform, string build)
+    {
+        string stamp = DateTime.UtcNow.ToString("yyyyMMdd-HHmmssfff", CultureInfo.InvariantCulture);
+        return Path.Combine("Builds", platform, $"{build}-{stamp}");
+    }
+
+    private static void RequireReleaseId(string identifier, string pattern)
+    {
+        if (!Regex.IsMatch(identifier, pattern) || identifier.StartsWith(QaIdPrefix, StringComparison.OrdinalIgnoreCase))
+            throw new ArgumentException("Provide a cleared application identifier outside the reserved local QA namespace.");
     }
 
     private static string BuildArgument(string name)
@@ -92,10 +112,13 @@ public static class StatueBuild
         var previousBackend = PlayerSettings.GetScriptingBackend(NamedBuildTarget.Android);
         var previousArchitectures = PlayerSettings.Android.targetArchitectures;
         string previousVersion = PlayerSettings.bundleVersion;
+        string previousProduct = PlayerSettings.productName;
         int previousVersionCode = PlayerSettings.Android.bundleVersionCode;
         bool previousCustomKeystore = PlayerSettings.Android.useCustomKeystore;
         bool previousExport = EditorUserBuildSettings.exportAsGoogleAndroidProject;
         bool previousBundle = EditorUserBuildSettings.buildAppBundle;
+        Action restoreIcons = null;
+        bool qa = identifier.StartsWith(QaIdPrefix, StringComparison.Ordinal);
 
         try
         {
@@ -107,7 +130,15 @@ public static class StatueBuild
             PlayerSettings.Android.useCustomKeystore = false;
             EditorUserBuildSettings.exportAsGoogleAndroidProject = exportProject;
             EditorUserBuildSettings.buildAppBundle = exportProject;
+            if (qa)
+                PlayerSettings.productName = "Project Statue";
+#if UNITY_ANDROID
+            if (qa)
+                ApplyAndroidQaIcons(ref restoreIcons);
+#endif
             Build(BuildTarget.Android, path, exportProject ? BuildOptions.None : BuildOptions.Development);
+            if (exportProject)
+                RemoveDebugSigningFromBundleExport(path);
         }
         finally
         {
@@ -115,19 +146,118 @@ public static class StatueBuild
             PlayerSettings.SetScriptingBackend(NamedBuildTarget.Android, previousBackend);
             PlayerSettings.Android.targetArchitectures = previousArchitectures;
             PlayerSettings.bundleVersion = previousVersion;
+            PlayerSettings.productName = previousProduct;
             PlayerSettings.Android.bundleVersionCode = previousVersionCode;
             PlayerSettings.Android.useCustomKeystore = previousCustomKeystore;
             EditorUserBuildSettings.exportAsGoogleAndroidProject = previousExport;
             EditorUserBuildSettings.buildAppBundle = previousBundle;
+            restoreIcons?.Invoke();
             AssetDatabase.SaveAssets();
         }
     }
 
+    private static void RemoveDebugSigningFromBundleExport(string path)
+    {
+        string launcher = Path.Combine(path, "launcher", "build.gradle");
+        string original = File.ReadAllText(launcher);
+        string unsigned = Regex.Replace(original,
+            @"^[ \t]*signingConfig(?:[ \t]*=[ \t]*|[ \t]+)signingConfigs\.debug[ \t]*(?:\r?\n|$)",
+            "", RegexOptions.Multiline);
+        if (unsigned != original)
+            File.WriteAllText(launcher, unsigned);
+    }
+
+#if UNITY_ANDROID
+    private static void ApplyAndroidQaIcons(ref Action restore)
+    {
+        var flat = QaIcon("ReefIcon.png");
+        SetAndroidIcons(AndroidPlatformIconKind.Adaptive, ref restore,
+            QaIcon("ReefIconBackground.png"), QaIcon("ReefIconForeground.png"));
+        SetAndroidIcons(AndroidPlatformIconKind.Legacy, ref restore, flat);
+        SetAndroidIcons(AndroidPlatformIconKind.Round, ref restore, flat);
+    }
+
+    private static void SetAndroidIcons(PlatformIconKind kind, ref Action restore, params Texture2D[] layers)
+    {
+        var target = NamedBuildTarget.Android;
+        var previous = PlayerSettings.GetPlatformIcons(target, kind);
+        restore += () => PlayerSettings.SetPlatformIcons(target, kind, previous);
+        var slots = PlayerSettings.GetPlatformIcons(target, kind);
+        foreach (var slot in slots)
+            slot.SetTextures(layers);
+        PlayerSettings.SetPlatformIcons(target, kind, slots);
+    }
+#endif
+
+    private static Texture2D QaIcon(string filename) =>
+        AssetDatabase.LoadAssetAtPath<Texture2D>(QaIconDirectory + filename)
+        ?? throw new FileNotFoundException("Missing original QA icon artwork.", filename);
+
     public static void IOS()
     {
+        BuildIos(ExportPath("iOS", "1"), QaId, "0.1.0", "1", BuildOptions.Development);
+    }
+
+    public static void IOSExport()
+    {
+        string identifier = BuildArgument("-statueApplicationId");
+        string versionName = BuildArgument("-statueVersionName");
+        string buildNumber = BuildArgument("-statueVersionCode");
+        RequireReleaseId(identifier, @"\A[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+\z");
+        if (!Regex.IsMatch(versionName, @"\A[0-9]+(\.[0-9]+){2}\z"))
+            throw new ArgumentException("Provide an iOS marketing version with three numeric parts.");
+        if (!Regex.IsMatch(buildNumber, @"\A[1-9][0-9]*(\.[0-9]+){0,2}\z"))
+            throw new ArgumentException("Provide a positive iOS build number with up to three numeric parts.");
+
+        BuildIos(ExportPath("iOSRelease", buildNumber), identifier, versionName, buildNumber, BuildOptions.None);
+    }
+
+    private static void BuildIos(string path, string identifier, string versionName, string buildNumber, BuildOptions options)
+    {
         Initialize();
-        Directory.CreateDirectory("Builds");
-        Build(BuildTarget.iOS, "Builds/iOS");
+        Directory.CreateDirectory(Path.GetDirectoryName(path));
+        var target = NamedBuildTarget.iOS;
+        string previousIdentifier = PlayerSettings.GetApplicationIdentifier(target);
+        string previousVersion = PlayerSettings.bundleVersion;
+        string previousBuild = PlayerSettings.iOS.buildNumber;
+        bool previousAutomaticSigning = PlayerSettings.iOS.appleEnableAutomaticSigning;
+        string previousTeam = PlayerSettings.iOS.appleDeveloperTeamID;
+        string previousProfile = PlayerSettings.iOS.iOSManualProvisioningProfileID;
+        var previousXcodeConfig = EditorUserBuildSettings.iOSXcodeBuildConfig;
+        Texture2D[] previousIcons = null;
+        try
+        {
+            PlayerSettings.SetApplicationIdentifier(target, identifier);
+            PlayerSettings.bundleVersion = versionName;
+            PlayerSettings.iOS.buildNumber = buildNumber;
+            PlayerSettings.iOS.appleEnableAutomaticSigning = false;
+            PlayerSettings.iOS.appleDeveloperTeamID = "";
+            PlayerSettings.iOS.iOSManualProvisioningProfileID = "";
+            EditorUserBuildSettings.iOSXcodeBuildConfig = options == BuildOptions.Development
+                ? XcodeBuildConfig.Debug : XcodeBuildConfig.Release;
+            if (identifier == QaId)
+            {
+                previousIcons = PlayerSettings.GetIcons(target, IconKind.Application);
+                var icons = new Texture2D[PlayerSettings.GetIconSizes(target, IconKind.Application).Length];
+                var artwork = QaIcon("ReefIcon.png");
+                Array.Fill(icons, artwork);
+                PlayerSettings.SetIcons(target, icons, IconKind.Application);
+            }
+            Build(BuildTarget.iOS, path, options);
+        }
+        finally
+        {
+            PlayerSettings.SetApplicationIdentifier(target, previousIdentifier);
+            PlayerSettings.bundleVersion = previousVersion;
+            PlayerSettings.iOS.buildNumber = previousBuild;
+            PlayerSettings.iOS.appleEnableAutomaticSigning = previousAutomaticSigning;
+            PlayerSettings.iOS.appleDeveloperTeamID = previousTeam;
+            PlayerSettings.iOS.iOSManualProvisioningProfileID = previousProfile;
+            EditorUserBuildSettings.iOSXcodeBuildConfig = previousXcodeConfig;
+            if (previousIcons != null)
+                PlayerSettings.SetIcons(target, previousIcons, IconKind.Application);
+            AssetDatabase.SaveAssets();
+        }
     }
 
     public static void WindowsSmoke()
