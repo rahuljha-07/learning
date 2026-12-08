@@ -1,4 +1,4 @@
-"""Launch the Unity editor for local tests and development builds."""
+"""Launch the Unity editor for tests, builds and unsigned project exports."""
 
 import argparse
 import os
@@ -11,8 +11,14 @@ import xml.etree.ElementTree as ET
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 TEST_PLATFORMS = {"test": "EditMode", "play": "PlayMode"}
-EDITOR_METHODS = {"init": "Initialize", "android": "Android", "ios": "IOS", "windows": "WindowsSmoke"}
-BUILD_TARGETS = {"android": "Android", "ios": "iOS", "windows": "win64"}
+EDITOR_METHODS = {
+    "init": "Initialize",
+    "android": "Android",
+    "android-export": "AndroidExport",
+    "ios": "IOS",
+    "windows": "WindowsSmoke",
+}
+BUILD_TARGETS = {"android": "Android", "android-export": "Android", "ios": "iOS", "windows": "win64"}
 EDITOR_VERSION = re.compile(r"\b\d{4}\.\d+\.\d+[abfp]\d+\b")
 
 
@@ -67,7 +73,16 @@ def check_test_result(result):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=("version", *EDITOR_METHODS, *TEST_PLATFORMS))
-    action = parser.parse_args(argv).action
+    parser.add_argument("--application-id", help="Founder-cleared Android application ID for android-export.")
+    parser.add_argument("--version-name", help="User-visible Android version for android-export.")
+    parser.add_argument("--version-code", help="Positive, increasing Android version code for android-export.")
+    arguments = parser.parse_args(argv)
+    action = arguments.action
+    release_values = (arguments.application_id, arguments.version_name, arguments.version_code)
+    if action == "android-export" and not all(release_values):
+        parser.error("android-export needs --application-id, --version-name and --version-code")
+    if action != "android-export" and any(value is not None for value in release_values):
+        parser.error("Android release settings are only accepted for android-export")
 
     if action == "ios" and sys.platform != "darwin":
         raise SystemExit("Use macOS with Xcode and the Unity iOS Build Support module.")
@@ -94,6 +109,12 @@ def main(argv=None):
         if target := BUILD_TARGETS.get(action):
             args.extend(["-buildTarget", target])
         args.extend(["-executeMethod", f"StatueBuild.{EDITOR_METHODS[action]}", "-quit"])
+        if action == "android-export":
+            args.extend([
+                "-statueApplicationId", arguments.application_id,
+                "-statueVersionName", arguments.version_name,
+                "-statueVersionCode", arguments.version_code,
+            ])
 
     try:
         process = subprocess.run(args, cwd=PROJECT_ROOT)

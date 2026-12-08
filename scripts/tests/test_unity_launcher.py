@@ -103,6 +103,30 @@ class UnityLauncherTests(unittest.TestCase):
             unity.main(["ios"])
         self.run_editor.assert_not_called()
 
+    def test_android_export_passes_release_metadata_to_the_editor(self):
+        result = unity.main([
+            "android-export", "--application-id", "org.example.puzzle",
+            "--version-name", "1.2.3", "--version-code", "17",
+        ])
+        self.assertEqual(result, 0)
+        args = self.run_editor.call_args.args[0]
+        self.assertEqual(args[6:], [
+            "-buildTarget", "Android", "-executeMethod", "StatueBuild.AndroidExport", "-quit",
+            "-statueApplicationId", "org.example.puzzle", "-statueVersionName", "1.2.3", "-statueVersionCode", "17",
+        ])
+
+    def test_android_export_requires_all_release_metadata(self):
+        options = ["--application-id", "org.example.puzzle", "--version-name", "1.2.3", "--version-code", "17"]
+        for index in range(0, len(options), 2):
+            with self.subTest(omitted=options[index]), self.assertRaises(SystemExit):
+                unity.main(["android-export", *options[:index], *options[index + 2:]])
+        self.run_editor.assert_not_called()
+
+    def test_android_release_metadata_cannot_override_the_qa_build(self):
+        with self.assertRaises(SystemExit):
+            unity.main(["android", "--application-id", "org.example.puzzle"])
+        self.run_editor.assert_not_called()
+
     def test_missing_or_relative_editor_is_rejected_before_launch(self):
         for path in ("", "relative-editor", str(self.root / "missing-editor")):
             with self.subTest(path=path), patch.dict(unity.os.environ, {"UNITY_EDITOR": path}):
