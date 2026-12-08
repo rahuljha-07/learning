@@ -22,9 +22,9 @@
 | S01 | P1 | Basic progress storage | F01 | B | VERIFIED | Unity JSON save adapter, legacy progress and portable file persistence tests passed. |
 | S02 | P1 | Atomic/recoverable session saves + migration | S01,G01 | B | IMPLEMENTED — NOT VERIFIED | Unity checksummed save and interruption recovery tests plus Play Mode resume passed. OS kill/background and device persistence remain. |
 | Q01 | P0 | Unity Edit Mode test execution | F01 | Both | VERIFIED | Latest native Unity Edit Mode 63/63 at `bf61dad`, with no failures or skips. The journal recovery, Daily and full reef regressions passed. |
-| Q02 | P1 | Play Mode and device QA | G04,G05,G07,S02,E02 | Both | BLOCKED | Latest native Play Mode 18/18 at `c5f11dc`, including pointer raycast, render pixels and the improved portrait tour. Android ADB reports no device. The optional emulator installation requested SDK terms and was skipped without acceptance. iOS needs macOS/Xcode and a device. |
+| Q02 | P1 | Play Mode and device QA | G04,G05,G07,S02,E02 | Both | BLOCKED | Native Play Mode 19/19 at `50bb421`, including compact, cutout and tablet geometry plus winning-pour recovery. The ADB journey is automated. Live emulator setup awaits SDK license acceptance. Physical touch and iOS remain final QA. |
 | Q03 | P1 | Accessibility/localization/privacy | G04 | Both | BLOCKED | Text scale, high contrast numerals, settings, safe-area checks, English fallback and in-game privacy shipped in source. Device accessibility, translation review and privacy approval pending. |
-| Q04 | P1 | Performance and build safety | Q02 | B | BLOCKED | Windows guard and default portrait launch passed. Actual Android APK and unsigned AAB permissions, compiled images and 16 KB alignment passed. Representative-device profiling and iOS build inspection remain. |
+| Q04 | P1 | Performance and build safety | Q02 | B | BLOCKED | Windows guard and default portrait launch passed. Actual Android APK and unsigned AAB permissions, compiled images and 16 KB alignment passed. Hardware haptics, battery, heating, representative-device profiling and iOS build inspection remain final QA. |
 | Q05 | P1 | Content CI | G02 | B | IMPLEMENTED — NOT VERIFIED | 15 content tests and all 100 stored replays passed locally. Remote CI awaits an approved repository. |
 | P01 | P2 | Real analytics/crash setup consent | Q03 | B | BLOCKED | Founder approval and privacy review required before remote telemetry. |
 | P02 | P2 | Store assets/signing/accounts | R03,Q04 | Both | BLOCKED | Founder accounts, release builds and current policy checks |
@@ -60,4 +60,4 @@
 
 ### Recovery checkpoint
 
-The [persistent recovery checkpoint](RECOVERY_CHECKPOINT.md) lists active work, source snapshots, artifacts, test evidence and exact next actions. The latest editor verification passed 63 Edit Mode and 18 Play Mode tests. F03/Q04 completed both private Android packages. The next step after installing iOS Build Support is to generate the Xcode project.
+The [persistent recovery checkpoint](RECOVERY_CHECKPOINT.md) lists active work, source snapshots, artifacts, test evidence and exact next actions. The latest editor verification passed 63 Edit Mode and 19 Play Mode tests. Both private Android packages passed inspection. The next independent runtime check uses the [automated emulator journey](docs/engineering/ANDROID_EMULATOR.md) once the SDK license is recorded. [Exact evidence](reports/android-emulator-verification.md)

@@ -1,22 +1,21 @@
 # Project Statue recovery checkpoint
 
-Updated December 8, 2026 EST. WSL `/home/rahuljha/project/water-sort` is authoritative. Native Unity uses `C:\Users\ASUS\source\water-sort` via `/mnt/c/Users/ASUS/source/water-sort`. The last Android source snapshot was `bf61dad`. The iOS export launcher and Editor entry points are at `fc86e89`.
+Updated December 8, 2026 EST. WSL `/home/rahuljha/project/water-sort` is authoritative. Native Unity uses `C:\Users\ASUS\source\water-sort` via `/mnt/c/Users/ASUS/source/water-sort`. The unchanged Android artifacts come from `bf61dad`.
 
 | Item | State |
 |---|---|
-| Last completed | F03/Q04 Android packaging. The hardened ARM64 development APK and unsigned, non-development QA AAB were built and independently verified. |
-| Current | F03 iOS project export. The signed Windows iOS Build Support installer requested elevation. Windows returned “The operation was canceled by the user,” and the module remains absent. |
-| Next | When `Editor/Data/PlaybackEngines/iOSSupport` exists, run the native `ios-project-check` and inspect the resulting Xcode project. To unblock it, add **iOS Build Support** to Unity 6000.3.30f1 in Windows Hub. |
-| Modified files | The main game and save hardening are `3103e9f` and `f897fb9`. Android packaging and artwork are `c5f11dc` and `bf61dad`. iOS Windows export preparation is `fc86e89`. This checkpoint, status, delivery, device matrix and package verification reports contain the recovery instructions and evidence. |
-| Android artifacts | `Builds/Statue-dev.apk` has SHA-256 `16edc263cfa761a70e703ed55affe1790681c9a56cf17dffebcaca5754a64869`. `Builds/AndroidBundleCheck/1-20261208-161850065/launcher/build/outputs/bundle/release/launcher-release.aab` has SHA-256 `0ffb04cb587801f70f7974cef0286591d31bb3e6509c1b1bf3e4909164d6a8be`. Both are API 25 minimum, API 36 target and ARM64. The AAB is unsigned, non-debuggable and excludes internet, billing and advertising-ID permissions. |
-| Editor and portable tests | Native 63 Edit Mode and 18 Play Mode, portable 61 NUnit, 15 Python content and 26 launcher/sync/package cases passed. All 100 original story solutions replayed. Inspected all eight improved portrait captures under native `Builds/VisualEvidence`. |
-| Running processes | Android Unity and Gradle jobs exited 0. SDK ADB started its idle server and listed no device. The iOS install request exited 1 after UAC cancellation. No Unity, Gradle or installer process remains active. |
-| Blockers | Windows Hub iOS module installation with elevation, macOS/Xcode for compilation, authorized physical devices or an approved Android emulator for runtime QA, founder IP and brand clearance and release approval. |
+| Last completed | Q02 Unity layout and lifecycle verification at `50bb421`. 19 Play Mode cases passed. Q02's automated Android journey is implemented and launcher-verified at `c40a7e3`. |
+| Current | Live Android emulator journey is waiting for SDK Manager license acceptance and an ARM64-compatible booted guest. Windows WHPX is active. The two SDK roots have no accepted license record, emulator or image. |
+| Next | Follow the [Android emulator runbook](docs/engineering/ANDROID_EMULATOR.md) to complete the official SDK setup and run the journey against the existing verified APK. Physical device connection and founder gameplay are deferred to final QA. |
+| Files | `Assets/Tests/PlayMode/VisualEvidenceUnityTests.cs`, `scripts/android_smoke.py`, `scripts/tests/test_android_smoke.py`, the emulator runbook, status and verification reports. No runtime source or asset change. |
+| Android artifacts | `Builds/Statue-dev.apk` SHA-256 `16edc263cfa761a70e703ed55affe1790681c9a56cf17dffebcaca5754a64869`. Private unsigned non-development AAB SHA-256 `0ffb04cb587801f70f7974cef0286591d31bb3e6509c1b1bf3e4909164d6a8be`. Both fingerprints were rechecked. [Package evidence and AAB path](reports/android-release-candidate-audit.md) |
+| Tests and evidence | 19 native Play Mode, 63 prior native Edit Mode, 61 prior portable NUnit, 15 prior content and 38 current launcher, sync, package and harness tests. The native Unity tour generated eight current screenshots. The real ADB preflight exited 1 and stopped before install because no emulator was online. [Exact scope and logs](reports/android-emulator-verification.md) |
+| Processes | Native Unity exited 0. The ADB server is idle and lists no target. No emulator, Gradle or module installation is active. |
+| Final QA and approval | Physical touch, actual haptics, battery, heating and hardware-specific performance remain final QA. Windows iOS export needs iOS Build Support. Xcode compilation and iOS device testing need Apple tooling. IP, public branding, signing and distribution require founder review. |
 
-## Exact next action
+## Exact resume action
 
-1. Use **Unity Hub → Installs → 6000.3.30f1 → Add modules → iOS Build Support**. The staged signed installer is under native `Builds/Tooling`. Confirm the module folder exists before starting Unity.
-2. Run `python3 scripts/sync-unity.py check` in WSL. In the native checkout, set `UNITY_EDITOR` to `/mnt/c/Program Files/Unity/Hub/Editor/6000.3.30f1/Editor/Unity.exe` and run `python3 scripts/unity.py ios-project-check`. Check native `reports/ios-project-check.log`, the catalog and release guards, and `Builds/iOSProjectCheck` for the new project. Use the [iOS runbook](docs/release/IOS_PUBLISHING.md) for Info.plist, privacy manifest and unsigned project settings checks, then reconcile generated Unity settings.
-3. Run [device QA](docs/release/DEVICE_TEST_MATRIX.md) when an authorized Android device or emulator is available. Use macOS/Xcode for iOS compilation and founder-managed signing. Platform acceptance and representative performance measurements remain separate from the verified binary checks.
-
-The [mobile verification report](reports/android-release-candidate-audit.md) preserves commands, build results and limitations. [STATUS](STATUS.md) remains the authoritative task tracker.
+1. Verify the local Git and native state with `python3 scripts/sync-unity.py check` in WSL.
+2. After the Android SDK terms are recorded, launch the disposable API 36 virtual device and verify `adb devices -l` and `ro.product.cpu.abilist`. Use the exact `scripts/android_smoke.py` command in the [emulator runbook](docs/engineering/ANDROID_EMULATOR.md) and a fresh evidence folder.
+3. Inspect the actual installed-game results, screenshots, logs and preserved save. Record pass or fail in [STATUS](STATUS.md) and the [emulator verification report](reports/android-emulator-verification.md). Repeat unverified cases only when the environment or code changes.
+4. For iOS, add the pinned Editor's iOS Build Support when authorized and available. Use the [iOS runbook](docs/release/IOS_PUBLISHING.md) for the unsigned Windows export and the separate macOS checks.

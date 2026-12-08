@@ -14,8 +14,8 @@ Project Statue has an offline game and a local Windows player. Mobile release-ca
 
 | Verified check | Result |
 |---|---|
-| Unity Edit and Play Mode | 63 Edit Mode and 18 Play Mode cases passed with no failures or skips. Covered save recovery, hint, Daily rotation, progression, Unity pointer routing, pour rendering and responsive portrait layouts. |
-| Portable and content | 61 NUnit, 15 Python content and 25 launcher, sync and package verifier cases passed. All 100 accepted catalog solutions replayed. |
+| Unity Edit and Play Mode | 63 Edit Mode and 19 Play Mode cases passed with no failures or skips. Covered save recovery, hint, Daily rotation, progression, Unity pointer routing, pour rendering and responsive portrait layouts. |
+| Portable and content | 61 NUnit, 15 Python content and 38 launcher, sync, package verifier and emulator harness cases passed. All 100 accepted catalog solutions replayed. |
 | Hardened Android APK | `Builds/Statue-dev.apk`. ARM64, minimum API 25, target API 36, APK v2 debug signature, 16 KB ZIP alignment and all six native libraries verified. |
 | Unsigned Android AAB | `Builds/AndroidBundleCheck/1-20261208-161850065/launcher/build/outputs/bundle/release/launcher-release.aab`. Bundletool validated the ARM64 artifact, API 25/36 manifest, unsigned and non-debuggable state, and 16 KB config. Only vibration and a private receiver permission are present. |
 | Windows standalone | The earlier desktop milestone built and opened at 450×800. Catalog and release guard passed. |
@@ -33,7 +33,7 @@ The missing visible water stream found during portrait review was corrected and 
 
 | Area | State | Exact next action |
 |---|---|---|
-| Android development APK | Hardened APK verified with the actual SDK and NDK output. | Install on an available ARM64 Android target and execute device acceptance. [Device matrix](../docs/release/DEVICE_TEST_MATRIX.md) |
+| Android development APK | Hardened APK verified with the actual SDK and NDK output. | Run the scripted journey when a licensed Android emulator is available. Keep physical-device acceptance in final QA. [Device matrix](../docs/release/DEVICE_TEST_MATRIX.md) |
 | Android AAB | The non-development private bundle assembled and passed bundletool inspection. | Use a separately cleared identity and founder-controlled signing for distribution. [Android runbook](../docs/release/ANDROID_PUBLISHING.md) |
 | iOS | Windows-capable Xcode export commands prepared. The signed pinned Windows module installer requested elevation, and Windows reported cancellation. | Complete module installation, generate and inspect the project. Use macOS/Xcode to compile it, then use founder-managed signing for iPhone installation. [iOS runbook](../docs/release/IOS_PUBLISHING.md) |
 | Visual, gameplay and release QA | Native automated evidence applies to Windows and Unity tests. Physical touch, haptics, accessibility, audio, performance and upgrade/end-to-end device behavior remain open. | Test the exact mobile artifacts on the specified device tiers. Collect model, OS/build, performance, screenshots or recordings and reproducible defects. [Device matrix](../docs/release/DEVICE_TEST_MATRIX.md) |
@@ -41,3 +41,5 @@ The missing visible water stream found during portrait review was corrected and 
 | Distribution and business | No signing, publishing, marketing spend, real purchase or live ad integration performed. | Finish the pre-release checklist. The business plan sets the founder, study, release, soft launch, spending and commercialization gates. [Checklist](../docs/release/RELEASE_CHECKLIST.md) · [Business plan](../docs/business/POST_LAUNCH_PLAN.md) |
 
 The verified private Android builds precede physical smoke and profiling. Windows can generate the iOS Xcode project after the module install. The Xcode compile and archive require macOS. Comprehensive founder play should use verified target-device artifacts.
+
+The [emulator and independent QA report](android-emulator-verification.md) records the automated journey, the live ADB preflight, and the latest Unity layout and recovery checks.

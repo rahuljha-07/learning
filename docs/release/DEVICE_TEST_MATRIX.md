@@ -8,7 +8,11 @@
 | Small and notched iPhones | Safe areas, portrait layout, text size, navigation, audio and haptics. |
 | Supported tablet | Centering, readable controls, pointer or touch interaction, and navigation in portrait. |
 
-## Android smoke
+## Automated Android emulator
+
+For independent runtime QA, use the [isolated Android emulator runbook](../engineering/ANDROID_EMULATOR.md). Live APK install, gameplay, navigation, offline play, recovery and crash checks require a successfully booted guest. Stage viewport simulation and ADB harness unit tests provide separate evidence. The founder deferred physical connection and manual gameplay. Actual haptics, battery, heating and hardware-specific performance remain final QA.
+
+## Physical Android smoke
 
 Verify the APK and record its SHA-256 before installation. Follow the Windows runbook to set `$adb`, select the authorized device with `adb devices -l`, and install the APK. Keep the selected serial in `$statueTestSerial` locally. Run these commands in native PowerShell to confirm the installed package and launch its main activity from a stopped process. [Android artifact verification](ANDROID_PUBLISHING.md) · [Windows runbook](../engineering/WINDOWS_FOUNDATION.md) · [ADB](https://developer.android.com/tools/adb)
 
