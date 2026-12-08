@@ -178,5 +178,28 @@
       "date": "2026-12-08",
       "review": "human similarity and rights review pending"
     }
+  ],
+  "qa_artwork": [
+    {
+      "path": "Assets/Editor/QAArt/ReefIcon.png",
+      "sha256": "2f1956f1e90565a26d4f14190603bd02e31fe8b8a2c272a1c0a7d124d294c0d9",
+      "source": "Original Project Statue glass-and-coral emblem and hand-authored procedural ocean layers drawn with Codex and Pillow. No external reference assets.",
+      "date": "2026-12-08",
+      "review": "Private QA artwork. Public use needs founder similarity and brand review."
+    },
+    {
+      "path": "Assets/Editor/QAArt/ReefIconBackground.png",
+      "sha256": "19a1899d309903d6ef5e079318e5834a8204cfe79dea10843f16313779ef41ca",
+      "source": "Original Project Statue glass-and-coral emblem and hand-authored procedural ocean layers drawn with Codex and Pillow. No external reference assets.",
+      "date": "2026-12-08",
+      "review": "Private QA artwork. Public use needs founder similarity and brand review."
+    },
+    {
+      "path": "Assets/Editor/QAArt/ReefIconForeground.png",
+      "sha256": "4ff43a52df642716460a015fdcb5c519882f03eeec35ab36cbd7b7771d825295",
+      "source": "Original Project Statue glass-and-coral emblem and hand-authored procedural ocean layers drawn with Codex and Pillow. No external reference assets.",
+      "date": "2026-12-08",
+      "review": "Private QA artwork. Public use needs founder similarity and brand review."
+    }
   ]
 }

@@ -7,7 +7,7 @@
 | Save and controls | Portable durability, corruption and migration checks plus integrated Unity resume, hint, undo and reward tests. | Background, process kill, upgrade, disk-full and OS backup/deletion checks on representative devices. |
 | Accessibility and localization | Safe-area geometry, English fallback, liquid numerals, larger text and reduced motion. | Visual/audio QA across device sizes, accessibility review, reviewed translations before adding locales. |
 | Windows build safety | Non-development x64 guard, launch and artifact inventory passed. | Repeat release guard, generated permission/entitlement inspection and test/mock exclusion for each mobile build. |
-| Android | Isolated dev APK and production Gradle export commands prepared. | SDK terms and module setup, APK verification, ABI/manifest/device QA and a founder-signed AAB on the approved track. |
+| Android | First ARM64 development APK verified. Non-development private Gradle export built. | Hardened APK and unsigned QA bundle verification, device QA, permanent identity and founder-controlled signing before an approved track. |
 | iOS | Shared source and Xcode development export command prepared. | macOS/Xcode and iOS module, compiled/installed device build, device QA, signing, provisioning and approved TestFlight track. |
 | Performance | Bounded solver, cached art and test-covered puzzle widget reuse. | Record actual startup, frame time, memory, thermal and package measurements using the device matrix. |
 | Privacy and attribution | Local data map, no live ad/payment or remote analytics integration, recorded procedural provenance and package notices. | Release-specific platform disclosure, permission, backup, consent and license review. |
