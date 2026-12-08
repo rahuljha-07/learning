@@ -13,9 +13,13 @@
 | Integrated WSL worktree | `python3 -m unittest tools.test_levels tools.test_append_levels` and `python3 tools/levels.py --audit` | **15 passed**, 100 accepted puzzles replayed and original SHA-256 retained. |
 | Integrated WSL worktree | `python3 -m unittest discover -s scripts/tests -q` | **15 passed** across argument/configuration checks and real temporary Git transfers. |
 
+| `21b476b` | Native `python3 scripts/unity.py test` | **55 passed**, no failures or skips. Native `reports/editmode.xml`, `reports/test.log` and exit 0. XML start 10:15 EST, suite duration 22.325 s. |
+| `21b476b` | Native `python3 scripts/unity.py play` | **14 passed**, no failures or skips. Native `reports/playmode.xml` and `reports/play.log`. Eight layout/geometry and six gameplay cases, suite duration 5.605 s. |
+| `79c3d6e` | `scripts/sync-unity.py capture` and `check` | 25 reviewed Unity .meta files captured, then both clean checkouts verified at the same commit before starting the standalone build. |
+
 The approved project uses Unity's built-in uGUI 2.0.0, Test Framework 1.6.0, custom NUnit 2.0.5 and the built-in Unity modules recorded in the lockfile. Serialized analytics submission and Unity Services runtime flags are off. Raw local Unity artifacts remain ignored.
 
-After the stalled full runner, the asynchronous solver cases retain all assertions and use a bounded wait on the pure background worker. The filtered suite alone did not reproduce the hang. A complete subsequent XML run is required.
+After the stalled full runner, the asynchronous solver cases retain all assertions and use a bounded wait on the pure background worker. The filtered suite alone did not reproduce the hang. The complete subsequent run passed, including seven solver cases. This confirms the current runner result while the original stall mechanism remains undiagnosed.
 
 ## Outstanding platform evidence
 
