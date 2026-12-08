@@ -1,0 +1,40 @@
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  Statue.Logic.Tests -> scripts/logic-tests/bin/Release/net10.0/Statue.Logic.Tests.dll
+Test run for scripts/logic-tests/bin/Release/net10.0/Statue.Logic.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+  Failed DamagedFormatHeaderDoesNotBlockTheOtherSlot("StatueSave/") [46 ms]
+  Error Message:
+   System.NotSupportedException : This progress file uses a newer save format.
+  Stack Trace:
+     at Statue.Core.FileProgressStore.Read(String file, Boolean& damaged) in Assets/StudioCore/Runtime/FileProgressStore.cs:line 142
+   at Statue.Core.FileProgressStore.Latest(Boolean reportRecovery) in Assets/StudioCore/Runtime/FileProgressStore.cs:line 101
+   at Statue.Core.FileProgressStore.Load() in Assets/StudioCore/Runtime/FileProgressStore.cs:line 49
+   at ProgressStoreTests.DamagedFormatHeaderDoesNotBlockTheOtherSlot(String damagedHeader) in Assets/Tests/EditMode/ProgressStoreTests.cs:line 105
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+
+  Failed DamagedFormatHeaderDoesNotBlockTheOtherSlot("StatueSave/1") [6 ms]
+  Error Message:
+   System.NotSupportedException : This progress file uses a newer save format.
+  Stack Trace:
+     at Statue.Core.FileProgressStore.Read(String file, Boolean& damaged) in Assets/StudioCore/Runtime/FileProgressStore.cs:line 142
+   at Statue.Core.FileProgressStore.Latest(Boolean reportRecovery) in Assets/StudioCore/Runtime/FileProgressStore.cs:line 101
+   at Statue.Core.FileProgressStore.Load() in Assets/StudioCore/Runtime/FileProgressStore.cs:line 49
+   at ProgressStoreTests.DamagedFormatHeaderDoesNotBlockTheOtherSlot(String damagedHeader) in Assets/Tests/EditMode/ProgressStoreTests.cs:line 105
+   at InvokeStub_ProgressStoreTests.DamagedFormatHeaderDoesNotBlockTheOtherSlot(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+
+  Failed DamagedFormatHeaderDoesNotBlockTheOtherSlot("StatueSave/garbled ") [8 ms]
+  Error Message:
+   System.NotSupportedException : This progress file uses a newer save format.
+  Stack Trace:
+     at Statue.Core.FileProgressStore.Read(String file, Boolean& damaged) in Assets/StudioCore/Runtime/FileProgressStore.cs:line 142
+   at Statue.Core.FileProgressStore.Latest(Boolean reportRecovery) in Assets/StudioCore/Runtime/FileProgressStore.cs:line 101
+   at Statue.Core.FileProgressStore.Load() in Assets/StudioCore/Runtime/FileProgressStore.cs:line 49
+   at ProgressStoreTests.DamagedFormatHeaderDoesNotBlockTheOtherSlot(String damagedHeader) in Assets/Tests/EditMode/ProgressStoreTests.cs:line 105
+   at InvokeStub_ProgressStoreTests.DamagedFormatHeaderDoesNotBlockTheOtherSlot(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+
+
+Failed!  - Failed:     3, Passed:     0, Skipped:     0, Total:     3, Duration: 63 ms - Statue.Logic.Tests.dll (net10.0)

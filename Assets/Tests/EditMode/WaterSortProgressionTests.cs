@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using System.Linq;
@@ -114,6 +115,26 @@ public sealed class WaterSortProgressionTests
     }
 
     [Test]
+    public void RepeatedDailyBoardEarnsSeparatelyForEachDateInTheArchive()
+    {
+        var rules = new WaterSortProgression(StoryIds);
+        var data = new ProgressData();
+        var state = new WaterSortProgress();
+        var now = Epoch.AddDays(89);
+        var original = rules.Daily(now, daysAgo: 89);
+        var recurring = rules.Daily(now);
+
+        Assert.That(recurring.LevelId, Is.EqualTo(original.LevelId));
+        Assert.That(recurring.Day, Is.Not.EqualTo(original.Day));
+        Assert.That(rules.CompleteDaily(data, state, original), Is.True);
+        Assert.That(rules.CompleteDaily(data, state, recurring), Is.True);
+        Assert.That(rules.CompleteDaily(data, state, original), Is.False);
+        Assert.That(rules.CompleteDaily(data, state, recurring), Is.False);
+        Assert.That(rules.DailyWins(data), Is.EqualTo(2));
+        Assert.That(data.coins, Is.EqualTo(2 * WaterSortProgression.DailyRewardCoins));
+    }
+
+    [Test]
     public void DailyAttemptsKeepIndependentBoardsAndCopyTheirMoves()
     {
         var rules = new WaterSortProgression(StoryIds);
@@ -198,6 +219,42 @@ public sealed class WaterSortProgressionTests
         Assert.That(rules.GetPlacementAt(state, "one", "first"), Is.Null);
         Assert.That(rules.AchievementProgress(data, state, achievement), Is.EqualTo(1));
         Assert.That(data.coins, Is.EqualTo(7));
+    }
+
+    [Test]
+    public void StoryAloneCanFundAndRestoreEveryConfiguredZone()
+    {
+        var rules = new WaterSortProgression(StoryIds);
+        var data = new ProgressData();
+        var state = new WaterSortProgress();
+
+        for (int index = 0; index < StoryIds.Length && data.owned.Count < rules.Items.Count; index++)
+        {
+            Assert.That(rules.CompleteStory(data, state, index), Is.True);
+            foreach (var item in rules.Items.Where(item => !data.owned.Contains(item.Sku)))
+                rules.TryBuy(data, item.Sku);
+            Assert.That(data.coins, Is.GreaterThanOrEqualTo(0));
+        }
+
+        Assert.That(data.owned, Is.EquivalentTo(rules.Items.Select(item => item.Sku)));
+        Assert.That(rules.DailyWins(data), Is.Zero);
+
+        var items = new Queue<ReefItem>(rules.Items);
+        foreach (var zone in rules.Zones)
+        {
+            Assert.That(rules.IsZoneUnlocked(data, zone.Id), Is.True);
+            foreach (var site in zone.Sites)
+            {
+                var item = items.Dequeue();
+                Assert.That(rules.TryPlace(data, state, item.Sku, zone.Id, site.Id), Is.True);
+                Assert.That(rules.GetPlacementAt(state, zone.Id, site.Id).sku, Is.EqualTo(item.Sku));
+            }
+        }
+
+        var restored = rules.Achievements.Single(achievement => achievement.Measure == AchievementMeasure.RestoredZones);
+        Assert.That(rules.AchievementProgress(data, state, restored), Is.EqualTo(rules.Zones.Count));
+        Assert.That(rules.HasAchievement(data, restored), Is.True);
+        Assert.That(data.rewards.Count(reward => reward == "achievement:" + restored.Id), Is.EqualTo(1));
     }
 
     [Test]

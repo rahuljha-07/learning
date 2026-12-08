@@ -87,6 +87,31 @@ public class ProgressStoreTests
         Assert.AreEqual(30, Store().Load().coins);
     }
 
+    [TestCase("StatueSave/")]
+    [TestCase("StatueSave/1")]
+    [TestCase("StatueSave/garbled ")]
+    public void DamagedFormatHeaderDoesNotBlockTheOtherSlot(string damagedHeader)
+    {
+        var store = Store();
+        var progress = store.Load();
+        progress.coins = 10;
+        store.Save(progress);
+        string knownGood = File.ReadAllText(PathToSave);
+
+        progress.coins = 20;
+        store.Save(progress);
+        File.WriteAllText(PathToSave + ".bak", damagedHeader);
+
+        var reopened = Store();
+        var recovered = reopened.Load();
+        Assert.That(recovered.coins, Is.EqualTo(10));
+        recovered.coins += 5;
+        reopened.Save(recovered);
+
+        Assert.That(File.ReadAllText(PathToSave), Is.EqualTo(knownGood));
+        Assert.That(Store().Load().coins, Is.EqualTo(15));
+    }
+
     [TestCase(false)]
     [TestCase(true)]
     public void UnpublishedWriteDoesNotChangeCommittedProgress(bool fullyWritten)
@@ -140,6 +165,7 @@ public class ProgressStoreTests
 
     [TestCase("{\"version\":99,\"coins\":45,\"level\":4,\"rewards\":[],\"owned\":[]}")]
     [TestCase("StatueSave/99 ABC\n2\n{}")]
+    [TestCase("StatueSave/99")]
     public void UnknownVersionPreservesBothSlots(string future)
     {
         var store = Store();

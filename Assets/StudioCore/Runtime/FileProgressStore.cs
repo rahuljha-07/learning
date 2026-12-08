@@ -16,7 +16,9 @@ namespace Statue.Core
     // Each slot is independently checksummed. Publishing one slot never alters the other.
     public sealed class FileProgressStore : IProgressStore
     {
-        private const string Header = "StatueSave/1 ";
+        private const string HeaderPrefix = "StatueSave/";
+        private const int FormatVersion = 1;
+        private static readonly string Header = HeaderPrefix + FormatVersion.ToString(CultureInfo.InvariantCulture) + " ";
         private static readonly UTF8Encoding Utf8 = new UTF8Encoding(false, true);
         private readonly string path;
         private readonly Func<string, ProgressData> decode;
@@ -138,8 +140,18 @@ namespace Statue.Core
 
                 payload = contents.Substring(revisionEnd + 1);
             }
-            else if (contents.StartsWith("StatueSave/", StringComparison.Ordinal))
-                throw new NotSupportedException("This progress file uses a newer save format.");
+            else if (contents.StartsWith(HeaderPrefix, StringComparison.Ordinal))
+            {
+                int versionEnd = contents.IndexOf(' ', HeaderPrefix.Length);
+                if (versionEnd < 0)
+                    versionEnd = contents.Length;
+                if (int.TryParse(contents.Substring(HeaderPrefix.Length, versionEnd - HeaderPrefix.Length),
+                        NumberStyles.None, CultureInfo.InvariantCulture, out int format) && format > FormatVersion)
+                    throw new NotSupportedException("This progress file uses a newer save format.");
+
+                damaged = true;
+                return null;
+            }
 
             ProgressData data;
             try { data = decode(payload); }

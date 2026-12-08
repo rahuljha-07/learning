@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Globalization;
 using NUnit.Framework;
@@ -46,5 +47,27 @@ public sealed class GameExperienceTests
         Assert.That(events[0].Detail, Is.EqualTo("daily"));
         events[0] = default;
         Assert.That(history.Snapshot()[0].Name, Is.EqualTo("complete"));
+    }
+
+    [TestCase(1, int.MinValue)]
+    [TestCase(6, 6)]
+    public void DailyScheduleRotatesEveryChoiceBeforeReturningToTheFirst(int choices, int seed)
+    {
+        var epoch = new DateTimeOffset(2027, 1, 25, 0, 0, 0, TimeSpan.Zero);
+        var schedule = new DailySchedule(epoch, choices, seed);
+        var seen = new HashSet<int>();
+        for (int offset = 0; offset < choices; offset++)
+        {
+            var date = epoch.AddDays(offset);
+            Assert.That(schedule.TryGetIndex(schedule.DayAt(date), date, out int assigned), Is.True);
+            Assert.That(assigned, Is.InRange(0, choices - 1));
+            Assert.That(seen.Add(assigned), Is.True);
+        }
+
+        var first = schedule.DayAt(epoch);
+        var nextRotation = epoch.AddDays(choices);
+        Assert.That(schedule.TryGetIndex(first, nextRotation, out int original), Is.True);
+        Assert.That(schedule.TryGetIndex(schedule.DayAt(nextRotation), nextRotation, out int wrapped), Is.True);
+        Assert.That(wrapped, Is.EqualTo(original));
     }
 }
