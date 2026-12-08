@@ -84,34 +84,42 @@
       "name": "Unity editor/runtime",
       "source": "https://unity.com/legal/editor-terms-of-service/software",
       "version": "6000.3.30f1",
-      "review": "pending terms and tier"
+      "review": "Native activation, import and test execution observed. Founder tier, distribution and terms review pending."
     },
     {
       "name": "com.unity.ugui",
+      "source": "Unity built-in package; LICENSE.md",
       "version": "2.0.0",
-      "source": "Unity package registry",
-      "review": "pending import/license"
+      "review": "Unity Companion License for Unity-dependent projects. Runtime package."
     },
     {
       "name": "com.unity.test-framework",
-      "version": "1.4.6",
-      "source": "Unity package registry",
-      "review": "pending import/license"
+      "source": "Unity built-in package; LICENSE.md",
+      "version": "1.6.0",
+      "review": "Unity Companion License for Unity-dependent projects. Test only."
+    },
+    {
+      "name": "com.unity.ext.nunit",
+      "source": "Unity built-in package; LICENSE.md and Third Party Notices.md",
+      "version": "2.0.5",
+      "review": "Unity Package Distribution License; NUnit 3.5 MIT notice. Test only."
     },
     {
       "name": "Unity built-in modules and LegacyRuntime font",
-      "source": "Unity distribution",
-      "review": "pending terms"
+      "source": "Unity distribution and Packages/packages-lock.json",
+      "version": "6000.3.30f1",
+      "review": "Unity distribution terms. Font loaded from the engine; no font file imported."
     }
   ],
   "original_files_scope": "Starter delivery fingerprints retained as provenance. Updated source versions are tracked separately.",
   "procedural_work": [
     {
       "path": "Assets/Games/WaterSort/Presentation/WaterSortGame.Pour.cs",
-      "sha256": "a41d9503a9fbb6edd395387c9c391c7c7073882de915ca483b13823f1f40f944",
-      "source": "Original procedural Unity tube and stream visuals, authored with Codex for Project Statue",
-      "date": "2026-12-07",
-      "review": "human similarity and rights review pending"
+      "sha256": "a789f12f5e18c6e0503f0262f9e54efbc156c28f5a369563ad5f30aaf05633bd",
+      "source": "Original pour choreography and feedback cues, authored with Codex for Project Statue",
+      "date": "2026-12-08",
+      "review": "human similarity and rights review pending",
+      "starter_sha256": "a41d9503a9fbb6edd395387c9c391c7c7073882de915ca483b13823f1f40f944"
     },
     {
       "path": "Assets/Games/WaterSort/Presentation/ReefSound.cs",
@@ -122,16 +130,52 @@
     },
     {
       "path": "Assets/Games/WaterSort/Presentation/ReefFeedback.cs",
-      "sha256": "714464b94bbeeb380d6bc019145152965f2b061f3b8ab21776508d0a91a34287",
-      "source": "Playback of procedurally generated sounds, authored with Codex for Project Statue",
-      "date": "2026-12-07",
-      "review": "human similarity and rights review pending"
+      "sha256": "971e7a72be9a3fd693c63d384e1322560662170117783048d92fea858af1adda",
+      "source": "Playback of project-generated effects and shared optional haptic feedback, authored with Codex for Project Statue",
+      "date": "2026-12-08",
+      "review": "human similarity and rights review pending",
+      "starter_sha256": "714464b94bbeeb380d6bc019145152965f2b061f3b8ab21776508d0a91a34287"
     },
     {
       "path": "docs/research/reef-playtest.html",
       "sha256": "9b9053bc70d3c7ccd4b3ab01d4edec4dbb61194e237e80bfbf2124dea1b0f93e",
       "source": "Original CSS and study-only puzzle layouts for the offline A/B prototype, authored with Codex for Project Statue",
       "date": "2026-12-07",
+      "review": "human similarity and rights review pending"
+    },
+    {
+      "path": "Assets/Games/WaterSort/Presentation/PourStreamGraphic.cs",
+      "sha256": "2fc776e0e53991d9087b5d8a195a5daa31db0b26a8d7a3ae3a357085f178cb43",
+      "source": "Original procedural stream mesh and its glow, authored with Codex for Project Statue",
+      "date": "2026-12-08",
+      "review": "human similarity and rights review pending"
+    },
+    {
+      "path": "Assets/Games/WaterSort/Presentation/TubeFillGeometry.cs",
+      "sha256": "dde85a24dcaf8573693859ee09ad5fb402611139f7dd1ad99c662360e49f8fd4",
+      "source": "Original clipping geometry for liquid, glass and moving surfaces, authored with Codex for Project Statue",
+      "date": "2026-12-08",
+      "review": "human similarity and rights review pending"
+    },
+    {
+      "path": "Assets/Games/WaterSort/Presentation/ReefArt.cs",
+      "sha256": "789b72d5e3222d5bf69b709b6e7c63cd4c979e610c437e02b5f2b8221ed33135",
+      "source": "Original procedural underwater scenes, marine shapes and habitat markers, authored with Codex for Project Statue",
+      "date": "2026-12-08",
+      "review": "human similarity and rights review pending"
+    },
+    {
+      "path": "Assets/Games/WaterSort/Presentation/ReefMusicScore.cs",
+      "sha256": "37e7ca551a5352218a28c6d72dbbf4e8515eee811ac6cf06728c86f2199f2999",
+      "source": "Original generated ambient score and synthesized voices, authored with Codex for Project Statue",
+      "date": "2026-12-08",
+      "review": "human similarity and rights review pending"
+    },
+    {
+      "path": "Assets/Games/WaterSort/Presentation/ReefMusic.cs",
+      "sha256": "5ac7f26326299aa8e6a3e324050f73901ac6a4f9738410dfb661c8f9092b78d3",
+      "source": "Original local ambient music player and audio loop lifecycle, authored with Codex for Project Statue",
+      "date": "2026-12-08",
       "review": "human similarity and rights review pending"
     }
   ]
