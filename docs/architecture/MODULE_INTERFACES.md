@@ -9,6 +9,6 @@
 | `IGamePreferences`, `UnityGamePreferences`, `LocalText` | Namespaced toggles and fallback for localized strings. |
 | `IHaptics`, `MobileHaptics` | Completion vibration on supported mobile players. |
 | `IAnalytics`, `LocalEventHistory`, `NoAnalytics` | Bounded in-memory diagnostics and no-op adapter. |
-| `IAds`, `IPurchases` | Disabled production adapters. Editor tests exercise pending, cancellation, failure, idempotency and restore. |
+| `IAds`, `IPurchases`, `IEntitlementRestore` | Disabled production adapters and separate capabilities for purchases and entitlement restoration. Editor tests exercise pending, cancellation, failure, idempotency and restore. |
 
 The Water Sort domain owns `Puzzle`, `Move`, `Solver`, `PuzzleSession`, `WaterSortProgression` and `DailyChallenge`. Reef configuration defines stable zones, sites, items and achievements. Shared rendering provides `PortraitStage`, `UiElements` and `UiMotion`. Tube geometry, stream rendering, reef illustrations and the ambient score remain game-specific. Future billing requires separately approved receipt, lifecycle and consent design.

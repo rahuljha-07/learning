@@ -1,26 +1,43 @@
 # Android emulator QA
 
-Use a disposable Windows Android Virtual Device for automated app checks. The verified ARM64 APK and the Unity SDK, NDK, JDK and ADB stay in place. This setup adds the emulator and a system image under the current Windows user's Project Statue tools directory. It needs an Android SDK license acceptance recorded by SDK Manager. The last unattended install reached that prompt and skipped the packages. Both SDK roots were checked and have no acceptance record. Windows Hypervisor Platform reported an active hypervisor. The current WSL user lacks access to `/dev/kvm`. [SDK Manager](https://developer.android.com/tools/sdkmanager) · [Emulator acceleration](https://developer.android.com/studio/run/emulator-acceleration)
+Use a disposable Windows Android Virtual Device for automated app checks. The emulator and Android 36 Google APIs x86_64 image are already installed in `%LOCALAPPDATA%\ProjectStatue\AndroidSdk` on this workstation. SDK Manager recorded the founder's license acceptance there. The emulator's acceleration check passed with Windows Hypervisor Platform. The current WSL user lacks access to `/dev/kvm`. [SDK Manager](https://developer.android.com/tools/sdkmanager) · [Emulator acceleration](https://developer.android.com/studio/run/emulator-acceleration)
 
 ## Create an isolated Android guest
 
-Use the existing Android Studio Device Manager if it already has a suitable guest. For the command-line route, start native PowerShell and let the authorized founder review any SDK terms. The script then reuses the installed Unity tools and keeps AVD state separate.
+Reuse `Statue_API_36` on this workstation if its QA save can be retained or cleared for the planned run. On a new workstation, use Android Studio Device Manager or set up an isolated SDK. From WSL, copy the existing Unity command-line and platform tools into the new SDK root. AVD Manager resolves the SDK from its executable location. The emulator also expects the isolated root to contain `platform-tools`.
+
+```bash
+statue_sdk='/mnt/c/Program Files/Unity/Hub/Editor/6000.3.30f1/Editor/Data/PlaybackEngines/AndroidPlayer/SDK'
+statue_emulator_sdk='/mnt/c/Users/ASUS/AppData/Local/ProjectStatue/AndroidSdk'
+mkdir -p "$statue_emulator_sdk/cmdline-tools/21.0" "$statue_emulator_sdk/platform-tools"
+cp -an "$statue_sdk/cmdline-tools/21.0/." "$statue_emulator_sdk/cmdline-tools/21.0/"
+cp -an "$statue_sdk/platform-tools/." "$statue_emulator_sdk/platform-tools/"
+```
+
+Run the following from Windows PowerShell. The initial SDK Manager command applies only when packages are missing. The founder reviews any new SDK terms.
 
 ```powershell
 $androidPlayer = Join-Path $env:ProgramFiles 'Unity\Hub\Editor\6000.3.30f1\Editor\Data\PlaybackEngines\AndroidPlayer'
 $unitySdk = Join-Path $androidPlayer 'SDK'
 $env:JAVA_HOME = Join-Path $androidPlayer 'OpenJDK'
 $env:ANDROID_HOME = Join-Path $env:LOCALAPPDATA 'ProjectStatue\AndroidSdk'
+$env:ANDROID_SDK_ROOT = $env:ANDROID_HOME
 $env:ANDROID_AVD_HOME = Join-Path $env:ANDROID_HOME 'avd'
-$env:Path = (Join-Path $unitySdk 'platform-tools') + ';' + $env:Path
+$env:Path = (Join-Path $env:ANDROID_HOME 'platform-tools') + ';' + $env:Path
 New-Item -ItemType Directory -Force -Path $env:ANDROID_AVD_HOME | Out-Null
-$commands = Join-Path $unitySdk 'cmdline-tools\21.0\bin'
+$commands = Join-Path $env:ANDROID_HOME 'cmdline-tools\21.0\bin'
 $image = 'system-images;android-36;google_apis;x86_64'
-& (Join-Path $commands 'sdkmanager.bat') "--sdk_root=$env:ANDROID_HOME" 'emulator' $image
 $emulator = Join-Path $env:ANDROID_HOME 'emulator\emulator.exe'
+if (!(Test-Path $emulator) -or !(Test-Path (Join-Path $env:ANDROID_HOME 'system-images\android-36\google_apis\x86_64\system.img'))) {
+    & (Join-Path $commands 'sdkmanager.bat') "--sdk_root=$env:ANDROID_HOME" 'emulator' $image
+    if ($LASTEXITCODE -ne 0) { throw 'SDK install failed' }
+}
 & $emulator -accel-check
-& (Join-Path $commands 'avdmanager.bat') create avd -n Statue_API_36 -k $image
-& $emulator -avd Statue_API_36 -no-snapshot
+if (!(Test-Path (Join-Path $env:ANDROID_AVD_HOME 'Statue_API_36.ini'))) {
+    'no' | & (Join-Path $commands 'avdmanager.bat') create avd -n Statue_API_36 -k $image
+    if ($LASTEXITCODE -ne 0) { throw 'AVD creation failed' }
+}
+& $emulator -avd Statue_API_36 -port 5564 -no-window -no-snapshot -gpu software -memory 3072 -no-boot-anim -no-metrics
 ```
 
 Confirm each command exits successfully before the next command. Use a clean portrait guest without a display cutout simulation or a lock screen. In WSL, use the existing Windows ADB to list the emulator serial and check `adb -s <serial> shell getprop ro.product.cpu.abilist`. The guest must advertise `arm64-v8a` for the current APK. An incompatible guest requires an ARM64-capable image or a separately scoped x86_64 QA build. [AVD creation](https://developer.android.com/tools/avdmanager) · [Emulator startup](https://developer.android.com/studio/run/emulator-commandline) · [ADB](https://developer.android.com/tools/adb)

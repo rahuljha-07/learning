@@ -8,7 +8,7 @@
 | Navigation, user preferences and locale fallback | `Navigation<T>`, `IGamePreferences`, `UnityGamePreferences` and `LocalText` |
 | Layout and animation | `PortraitStage`, `UiElements` and `UiMotion` |
 | Platform haptics and diagnostics | `IHaptics`, `MobileHaptics`, `IAnalytics` and `LocalEventHistory` |
-| Option C service boundaries | `IAds`, `IPurchases` and disabled production providers |
+| Option C service boundaries | `IAds`, `IPurchases`, `IEntitlementRestore` and disabled production providers |
 | Repeatable checks and build execution | Portable NUnit project, Unity test assemblies, launcher and checkout synchronization scripts |
 
 The application controller owns initialization and pause/resume orchestration. The Water Sort module supplies scene composition, gameplay input, catalog semantics, audio synthesis and playback, puzzles, achievement conditions, reef art and progression. The journal carries game session and progression payloads as opaque strings. Keep game-specific behavior in its module until a second title demonstrates a shared contract.
