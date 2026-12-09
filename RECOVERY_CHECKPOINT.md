@@ -1,6 +1,6 @@
 # Project Statue recovery checkpoint
 
-Updated December 8, 2026 EST. WSL `/home/rahuljha/project/water-sort` is authoritative. The native Windows Unity checkout is `C:\Users\ASUS\source\water-sort`. Both checkouts use `main`. The approved GitHub collaboration repository is `rahuljha-07/learning`. See [START_HERE.md](START_HERE.md) for fresh-clone setup. [Synchronization](docs/engineering/UNITY_SYNC.md)
+Updated December 8, 2026 EST. WSL `/home/rahuljha/project/water-sort` is authoritative. The native Windows Unity checkout is `C:\Users\ASUS\source\water-sort`. Both checkouts use `main`. The approved GitHub collaboration repository is `rahuljha-07/learning`. The onboarding snapshot `040aa24` was verified from a fresh GitHub clone with 15 content tests, replay of all 100 stored solutions and a passing hosted content workflow. See [START_HERE.md](START_HERE.md) for installation, or the [GitHub Actions run](https://github.com/rahuljha-07/learning/actions/runs/48211836823) for CI. [Synchronization](docs/engineering/UNITY_SYNC.md)
 
 | Item | State |
 |---|---|
