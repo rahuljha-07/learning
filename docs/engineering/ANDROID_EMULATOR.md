@@ -18,7 +18,6 @@ Run the following from Windows PowerShell. The initial SDK Manager command appli
 
 ```powershell
 $androidPlayer = Join-Path $env:ProgramFiles 'Unity\Hub\Editor\6000.3.30f1\Editor\Data\PlaybackEngines\AndroidPlayer'
-$unitySdk = Join-Path $androidPlayer 'SDK'
 $env:JAVA_HOME = Join-Path $androidPlayer 'OpenJDK'
 $env:ANDROID_HOME = Join-Path $env:LOCALAPPDATA 'ProjectStatue\AndroidSdk'
 $env:ANDROID_SDK_ROOT = $env:ANDROID_HOME
@@ -44,18 +43,18 @@ Confirm each command exits successfully before the next command. Use a clean por
 
 ## Run the automated journey
 
-Use the matching, verified Android artifact from the native checkout. The command below uses the retained hardened APK from `bf61dad`. If the build changes, verify it first and use the updated SHA-256. Replace the serial with the online emulator selected by ADB. Choose a new evidence directory per run.
+Use the matching, verified Android artifact from the native checkout. The command below uses the refreshed development APK built at `c098723`. If the build changes, verify it first and use the updated SHA-256. Replace the serial with the online emulator selected by ADB. Choose a new evidence directory per run.
 
 ```bash
 statue_native='/mnt/c/Users/ASUS/source/water-sort'
 statue_sdk='/mnt/c/Program Files/Unity/Hub/Editor/6000.3.30f1/Editor/Data/PlaybackEngines/AndroidPlayer/SDK'
 python3 scripts/android_smoke.py \
-  --adb "$statue_sdk/platform-tools/adb.exe" --serial emulator-5554 \
+  --adb "$statue_sdk/platform-tools/adb.exe" --serial emulator-5564 \
   --apk "$statue_native/Builds/Statue-dev.apk" \
-  --sha256 16edc263cfa761a70e703ed55affe1790681c9a56cf17dffebcaca5754a64869 \
+  --sha256 dc97e2a3fda176c5bba5e5cbca20777a59b08d227552d4918647924a8f3d62c1 \
   --output "$statue_native/Builds/AndroidEmulatorSmoke"
 ```
 
-The run requires a booted emulator with no existing Project Statue installation. It verifies the APK fingerprint, installs the QA package, starts the Unity activity and drives the first two story puzzles using ADB taps. It checks an invalid move, a committed move, Home and resume, force-stop recovery, and undo. With the emulator's default network disabled it checks rewards, the virtual shop, inventory, reef placement, the Daily archive and return to the saved story. It exercises navigation at three screen sizes, captures PNGs, records Android activity timings and checks game-process logcat for exceptions and crashes. The journal checks use the debug APK's own save slots through `run-as`. It restores display and network settings and leaves the emulator's QA save available for inspection. [APK verification](../release/ANDROID_PUBLISHING.md) · [Unity Android save location](https://docs.unity3d.com/6000.3/Documentation/ScriptReference/Application-persistentDataPath.html)
+The run requires a booted emulator with no existing Project Statue installation. It verifies the APK fingerprint, installs the QA package, starts the Unity activity and drives the first two story puzzles using ADB taps. It checks an invalid move, a committed move, Home and resume, force-stop recovery, and undo. With the emulator's default network disabled it checks rewards, the virtual shop, inventory, reef placement, the Daily archive and return to the saved story. It exercises navigation at three screen sizes, captures PNGs, records Android activity timings and checks game-process logcat for exceptions and crashes. The runner waits for the rendered board and acknowledges Android's own full-screen tutorial if it blocks the activity. The journal checks read only this QA package's two external app data slots on the disposable Google APIs guest and validate their checksums. The runner stops if storage is inaccessible. It restores display and network settings and leaves the emulator's QA save available for inspection. [APK verification](../release/ANDROID_PUBLISHING.md) · [Unity Android save location](https://docs.unity3d.com/6000.3/Documentation/ScriptReference/Application-persistentDataPath.html)
 
 Successful installation and gameplay count only when the live run passes on a guest. Screen-cutout simulation, emulated controls and physical tap targets are separate. Keep physical-device haptics, battery drain, heating and representative hardware performance in final QA. [Device matrix](../release/DEVICE_TEST_MATRIX.md)

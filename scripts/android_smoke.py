@@ -11,6 +11,8 @@ import struct
 import subprocess
 import sys
 import time
+from xml.etree import ElementTree
+import zlib
 
 if __package__:
     from .unity import PROJECT_ROOT, windows_path
@@ -25,6 +27,9 @@ RESOLUTIONS = ("720x1280", "720x1600", "960x1280")
 BACK = (-208, -550)
 PICTURE = b"\x89PNG\r\n\x1a\n"
 CRASH = re.compile(r"FATAL EXCEPTION|Fatal signal|\b\w+Exception:", re.IGNORECASE)
+FULLSCREEN_WINDOW = re.compile(r"^\s*mCurrentFocus=.*\bImmersiveModeConfirmation\}", re.MULTILINE)
+# Unity reports label -1 while the engine splash is loading and 0 for the game's first scene.
+READY = re.compile(r"SetGameState: isLoading: false, mode: [^,]+, label: 0,")
 
 
 def require(condition, message):
@@ -54,6 +59,34 @@ def png_size(data):
     width, height = struct.unpack_from(">II", data, 16)
     require(width > 0 and height > width, f"Expected a portrait game frame, got {width}×{height}.")
     return width, height
+
+
+def shows_ocean_background(data):
+    width, _ = png_size(data)
+    depth, color, _, _, interlace = data[24:29]
+    require(depth == 8 and color in (2, 6) and interlace == 0, "Unsupported ADB screenshot pixel format.")
+    channels = 3 if color == 2 else 4
+    needed = 1 + width * channels
+    first_row = bytearray()
+    decoder = zlib.decompressobj()
+    offset = len(PICTURE)
+    while offset + 12 <= len(data) and len(first_row) < needed:
+        size, kind = struct.unpack_from(">I4s", data, offset)
+        if kind == b"IDAT":
+            first_row.extend(decoder.decompress(data[offset + 8:offset + 8 + size], needed - len(first_row)))
+        offset += size + 12
+    require(len(first_row) == needed and first_row[0] <= 4, "Invalid first row in the ADB screenshot.")
+    # Up and upper-left are zero on the first scanline.
+    if first_row[0] in (1, 3, 4):
+        for i in range(1 + channels, len(first_row)):
+            left = first_row[i - channels]
+            first_row[i] = (first_row[i] + (left // 2 if first_row[0] == 3 else left)) & 255
+    for x in (width // 4, width // 2, width * 3 // 4):
+        start = 1 + x * channels
+        red, green, blue = first_row[start:start + 3]
+        if 30 <= green <= 180 and green - red >= 20 and blue - red >= 20:
+            return True
+    return False
 
 
 def stage_point(width, height, x, y):
@@ -98,6 +131,31 @@ class Emulator:
         resumed = self.shell("dumpsys", "activity", "activities")
         return any(PACKAGE + "/" in line for line in resumed.splitlines()
                    if re.search(r"topResumedActivity\s*=|mResumedActivity\s*:", line))
+
+    def game_has_focus(self):
+        windows = self.shell("dumpsys", "window")
+        if FULLSCREEN_WINDOW.search(windows):
+            self.acknowledge_fullscreen()
+            return False
+        return any(PACKAGE + "/" in line for line in windows.splitlines() if "mCurrentFocus=" in line)
+
+    def acknowledge_fullscreen(self):
+        path = "/data/local/tmp/statue-smoke-window.xml"
+        try:
+            self.shell("uiautomator", "dump", path)
+            try:
+                tree = ElementTree.fromstring(self.shell("cat", path))
+            except ElementTree.ParseError as error:
+                raise RuntimeError("Android's fullscreen confirmation hierarchy could not be read.") from error
+            button = next((node for node in tree.iter("node")
+                           if node.get("resource-id") == "com.android.systemui:id/ok"
+                           and node.get("package") == "com.android.systemui" and node.get("clickable") == "true"), None)
+            bounds = re.fullmatch(r"\[(\d+),(\d+)\]\[(\d+),(\d+)\]", button.get("bounds", "")) if button is not None else None
+            require(bounds, "Android's fullscreen confirmation button could not be located.")
+            left, top, right, bottom = map(int, bounds.groups())
+            self.shell("input", "tap", str((left + right) // 2), str((top + bottom) // 2))
+        finally:
+            self.shell("rm", "-f", path)
 
     def frame(self):
         require(self.foreground(), "The Project Statue activity is not foregrounded.")
@@ -170,13 +228,27 @@ class Journey:
 
     def slot(self, suffix):
         path = self.save + suffix
-        cmd = f'if [ -e {path} ]; then cat {path}; fi'
-        raw = self.target.command("exec-out", "run-as", PACKAGE, "sh", "-c", "'" + cmd + "'", binary=True)
-        return read_slot(raw.decode())
+        cmd = (f"if [ ! -r {self.save.rsplit('/', 1)[0]} ]; then printf denied; "
+               f"elif [ ! -e {path} ]; then printf absent; "
+               f"elif [ -r {path} ]; then printf 'slot\\n'; cat {path}; else printf denied; fi")
+        raw = self.target.command("exec-out", cmd, binary=True)
+        if raw == b"absent":
+            return None
+        require(raw.startswith(b"slot\n"), "ADB could not read the game journal on this disposable emulator.")
+        return read_slot(raw[5:].decode())
 
     def journal(self):
         slots = [value for value in (self.slot(""), self.slot(".bak")) if value is not None]
         return max(slots, key=lambda value: value[0]) if slots else (0, {})
+
+    def await_save(self, accepts, message):
+        deadline = time.monotonic() + 12
+        while time.monotonic() < deadline:
+            journal = self.journal()
+            if accepts(journal[1]):
+                return journal
+            time.sleep(.25)
+        raise RuntimeError(message)
 
     def capture(self, name, expected=None):
         data, self.size = self.target.frame()
@@ -189,18 +261,24 @@ class Journey:
         self.target.tap(self.size, (x, y))
 
     def launch(self, label):
+        begun = time.monotonic()
         log = self.target.launch()
         (self.output / f"{label}-launch.txt").write_text(log + "\n")
-        for _ in range(20):
+        deadline = time.monotonic() + 75
+        while time.monotonic() < deadline:
             if self.target.foreground():
                 result = run(self.target.adb, "-s", self.target.serial, "shell", "pidof", "-s", PACKAGE)
                 process = result.stdout.decode().strip()
                 if result.returncode == 0 and process.isdecimal():
                     self.pids.add(process)
-                    time.sleep(2)
-                    return
+                    if (self.target.game_has_focus()
+                            and READY.search(self.target.command("logcat", "-d", f"--pid={process}", "-s", "Unity:I"))
+                            and shows_ocean_background(self.target.command("exec-out", "screencap", "-p", binary=True))):
+                        with (self.output / f"{label}-launch.txt").open("a") as evidence:
+                            evidence.write(f"Focused Unity startup and settle (host seconds): {time.monotonic() - begun:.2f}\n")
+                        return
             time.sleep(.5)
-        raise RuntimeError("No foreground game process appeared after launch.")
+        raise RuntimeError("Unity startup did not finish in a focused foreground activity.")
 
     def press_tube(self, index):
         self.press(round((index - 1.5) * 154), 55)
@@ -215,9 +293,9 @@ class Journey:
         require(len(page["tubes"]) == 4, "The smoke walkthrough expects four tubes on the first two levels.")
         for move in page["solution"]:
             self.pour(move)
-        _, progress = self.journal()
-        require(progress.get("coins") == (index + 1) * 10 and f"level:{page['id']}" in progress.get("rewards", []),
-                f"Expected exactly one reward for {page['id']}.")
+        self.await_save(lambda progress: progress.get("coins") == (index + 1) * 10
+                        and f"level:{page['id']}" in progress.get("rewards", []),
+                        f"Expected exactly one reward for {page['id']}.")
 
     def collect_logs(self):
         errors = []
@@ -238,10 +316,10 @@ class Journey:
         self.press_tube(1)
         require(self.journal() == (0, {}), "An invalid pour wrote progress.")
         self.pour(self.levels[0]["solution"][0])
-        committed = self.journal()
         first_move = self.levels[0]["solution"][0]
-        require(json.loads(committed[1].get("session", "{}")).get("moves") == [first_move["from"], first_move["to"]],
-                "The valid pour did not commit the expected move.")
+        committed = self.await_save(
+            lambda progress: json.loads(progress.get("session", "{}")).get("moves") == [first_move["from"], first_move["to"]],
+            "The valid pour did not commit the expected move.")
 
         self.target.shell("input", "keyevent", "KEYCODE_HOME")
         for _ in range(20):
@@ -256,8 +334,8 @@ class Journey:
         self.launch("recovery")
         require(self.journal() == committed, "Force-stop and reopen changed the committed board.")
         self.press(-211, -341)
-        _, undone = self.journal()
-        require(json.loads(undone.get("session", "{}")).get("moves") == [], "Undo did not reach the restored board.")
+        self.await_save(lambda progress: json.loads(progress.get("session", "{}")).get("moves") == [],
+                        "Undo did not reach the restored board.")
 
         with offline(self.target):
             self.solve(0)
@@ -268,28 +346,27 @@ class Journey:
             self.press(7, -550)
             self.capture("04-shop")
             self.press(201, 310)
-            _, purchase = self.journal()
-            require(purchase.get("coins") == 0 and purchase.get("owned") == ["coral"], "Virtual purchase did not settle once.")
+            self.await_save(lambda progress: progress.get("coins") == 0 and progress.get("owned") == ["coral"],
+                            "Virtual purchase did not settle once.")
             self.press(*BACK)
             self.press(0, -341)
-            _, restored = self.journal()
-            extension = json.loads(restored.get("extension", "{}"))
-            require(restored.get("coins") == 5 and any(p.get("sku") == "coral" for p in extension.get("placements", [])),
-                    "Reef placement or its milestone was not saved.")
+            _, restored = self.await_save(lambda progress: progress.get("coins") == 5 and any(
+                p.get("sku") == "coral" for p in json.loads(progress.get("extension", "{}")).get("placements", [])),
+                "Reef placement or its milestone was not saved.")
             self.capture("05-reef")
             self.press(*BACK)
             self.press(0, -572)
             self.capture("06-daily-archive")
             self.press(196, 337)
-            _, daily = self.journal()
-            day = json.loads(daily.get("extension", "{}")).get("activeDaily")
-            require(day and daily["session"] == restored["session"], "Daily mode did not preserve the story session.")
+            _, daily = self.await_save(lambda progress: json.loads(progress.get("extension", "{}")).get("activeDaily")
+                                       and progress["session"] == restored["session"],
+                                       "Daily mode did not preserve the story session.")
             self.target.shell("am", "force-stop", PACKAGE)
             self.launch("daily-recovery")
             self.press(0, -451)
-            _, story = self.journal()
-            require(not json.loads(story["extension"]).get("activeDaily") and story["session"] == daily["session"]
-                    and story["owned"] == ["coral"], "Return to story lost progress or inventory.")
+            self.await_save(lambda progress: not json.loads(progress.get("extension", "{}")).get("activeDaily")
+                            and progress.get("session") == daily["session"] and progress.get("owned") == ["coral"],
+                            "Return to story lost progress or inventory.")
 
         for index, size in enumerate(RESOLUTIONS[1:], 7):
             self.target.shell("wm", "size", size)

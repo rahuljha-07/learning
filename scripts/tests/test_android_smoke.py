@@ -6,10 +6,12 @@ import hashlib
 import io
 import json
 from pathlib import Path
+import struct
 import subprocess
 import tempfile
 import unittest
 from unittest.mock import call, patch
+import zlib
 
 from scripts import android_smoke as smoke
 
@@ -200,3 +202,44 @@ class AndroidSmokeRestorationTests(unittest.TestCase):
                 self.shell_call("svc", "wifi", "enable"), self.shell_call("svc", "data", "enable"),
             ])
         self.assertIn("Could not restore emulator network settings.", stderr.getvalue())
+
+
+class AndroidSmokeGuestTests(unittest.TestCase):
+    def test_rendered_ocean_is_distinct_from_splash_and_android_overlays(self):
+        def capture(pixel):
+            def chunk(kind, payload):
+                return struct.pack(">I", len(payload)) + kind + payload + struct.pack(">I", zlib.crc32(kind + payload))
+            header = struct.pack(">IIBBBBB", 4, 5, 8, 6, 0, 0, 0)
+            sub_row = b"\x01" + bytes((*pixel, 255)) + bytes(12)
+            return smoke.PICTURE + chunk(b"IHDR", header) + chunk(b"IDAT", zlib.compress(sub_row * 5)) + chunk(b"IEND", b"")
+
+        self.assertTrue(smoke.shows_ocean_background(capture((23, 91, 102))))
+        for pixel in ((0, 0, 0), (31, 31, 32), (238, 237, 244)):
+            self.assertFalse(smoke.shows_ocean_background(capture(pixel)))
+
+    def test_engine_startup_is_distinct_from_game_scene_readiness(self):
+        self.assertIsNone(smoke.READY.search("SetGameState: isLoading: false, mode: UNKNOWN, label: -1, quality: 2"))
+        self.assertTrue(smoke.READY.search("SetGameState: isLoading: false, mode: UNKNOWN, label: 0, quality: 2"))
+
+    def test_accepts_only_the_focused_system_fullscreen_confirmation(self):
+        target = smoke.Emulator(Path("adb"), "emulator-5564")
+        hierarchy = ('<hierarchy><node package="com.android.systemui" resource-id="com.android.systemui:id/ok" '
+                     'clickable="true" bounds="[565,166][636,214]"/></hierarchy>')
+        with patch.object(target, "shell", side_effect=[
+            "mCurrentFocus=Window{123 u0 ImmersiveModeConfirmation}", "", hierarchy, "", "",
+            f"mCurrentFocus=Window{{456 u0 {smoke.ACTIVITY}}}",
+        ]) as shell:
+            self.assertFalse(target.game_has_focus())
+            self.assertTrue(target.game_has_focus())
+        self.assertIn(call("input", "tap", "600", "190"), shell.call_args_list)
+        self.assertIn(call("rm", "-f", "/data/local/tmp/statue-smoke-window.xml"), shell.call_args_list)
+
+    def test_distinguishes_absent_journal_from_unreadable_storage(self):
+        target = smoke.Emulator(Path("adb"), "emulator-5564")
+        journey = smoke.Journey(target, Path("evidence"), "0", [])
+        saved = {"version": 2, "coins": 10}
+        with patch.object(target, "command", side_effect=[b"absent", b"denied", b"slot\n" + make_slot(saved).encode()]):
+            self.assertIsNone(journey.slot(""))
+            with self.assertRaisesRegex(RuntimeError, "could not read the game journal"):
+                journey.slot("")
+            self.assertEqual(journey.slot(".bak"), (7, saved))
