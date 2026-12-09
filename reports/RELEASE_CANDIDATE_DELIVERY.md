@@ -1,45 +1,47 @@
-# Project Statue delivery
+# Project Statue private review candidate
 
-Project Statue has an offline game and a local Windows player. Mobile release-candidate status depends on successful Android and iOS builds and physical-device verification. The work uses the approved Unity 6000.3.30f1 with one C# codebase and a WSL-owned local history.
+The offline Water Sort game is ready for comprehensive founder review on Android emulator and Windows. The Android development APK passed automated runtime QA. The Android bundle and iOS export follow separate unsigned packaging checks. Production distribution still requires physical-device acceptance, public identity and licensing clearance, and founder-controlled signing. The project uses Unity 6000.3.30f1 and one C# game codebase. [Requirements-to-evidence audit](final-requirements-audit.md) · [Status](../STATUS.md)
 
 ## Game and framework
 
-- Story puzzle progression uses the original 100 accepted level IDs and stored solutions. Complete puzzles using deterministic pour rules, undo, restart and free solver hints. The first puzzle gives contextual prompts.
-- Daily play has a persistent UTC archive with independent story and daily saves. The first 89 roster positions use independently replay-tested variants. Earlier dates stay available without streak requirements.
-- Three reef zones and nine earned collectibles support deliberate, reversible placement. Coins, ownership, six milestones and one-time rewards persist locally. No ad prompt or real-money control is exposed.
-- Original procedural scenery, glass, liquid effects and a synthesized score accompany the game. Players can set audio, haptics, reduced motion, larger text and liquid numerals. Help, credits, privacy and in-session diagnostics are available inside Settings.
-- StudioCore supplies pure C# transaction, progress store, scheduling, navigation, localization and service interfaces, plus reusable Unity layout and controls. Water Sort owns its rules, solver, puzzle catalog, audio/reef presentation and progression design. The next-game template describes Ball Sort, Block Puzzle and Screw Puzzle integration. A second game has not been created. [Framework](../docs/architecture/STUDIO_FRAMEWORK.md) · [Configuration template](../docs/architecture/CREATE_NEXT_GAME.md)
+- Story progression uses the 100 original accepted level IDs and stored solutions. The game has guided opening play, deterministic pours, level selection, free solver hints, undo and confirmed restart.
+- Daily play uses a persistent UTC archive and independent story and Daily saves. The first 89 schedule entries use replay-tested variants. Stories and Daily completions grant coins once.
+- Three reef zones and nine earnable collectibles support reversible placement. Coins, ownership, six milestones and recorded placements persist locally.
+- Original procedural art, liquid animation, synthesized cues and music accompany play. Settings include audio, haptics, reduced motion, larger text and liquid numerals. Help, privacy, credits and bounded in-session diagnostics are available offline.
+- StudioCore supplies the transactional journal, virtual economy, Daily rotation, navigation, localization, platform adapter contracts and reusable Unity layout and motion. Its C# .NET Standard 2.1 library compiled with only a `netstandard` reference and passed a separate console consumer on native Windows. Purchases and the separate entitlement restore capability report unavailable in production. [StudioCore consumer](studiocore-consumer-verification.md) · [Framework and reuse](../docs/architecture/STUDIO_FRAMEWORK.md)
 
-## Evidence and local play
+## Verified runtime and automation
 
-| Verified check | Result |
+| Check | Executed evidence |
 |---|---|
-| Unity Edit and Play Mode | 63 Edit Mode and 19 Play Mode cases passed with no failures or skips. Covered save recovery, hint, Daily rotation, progression, Unity pointer routing, pour rendering and responsive portrait layouts. |
-| Portable and content | 61 NUnit, 15 Python content and 38 launcher, sync, package verifier and emulator harness cases passed. All 100 accepted catalog solutions replayed. |
-| Hardened Android APK | `Builds/Statue-dev.apk`. ARM64, minimum API 25, target API 36, APK v2 debug signature, 16 KB ZIP alignment and all six native libraries verified. |
-| Unsigned Android AAB | `Builds/AndroidBundleCheck/1-20261208-161850065/launcher/build/outputs/bundle/release/launcher-release.aab`. Bundletool validated the ARM64 artifact, API 25/36 manifest, unsigned and non-debuggable state, and 16 KB config. Only vibration and a private receiver permission are present. |
-| Windows standalone | The earlier desktop milestone built and opened at 450×800. Catalog and release guard passed. |
-| Artwork and dependencies | The updated Unity render tour produced eight portrait PNGs. Reviewed original QA launcher art and resolved Unity notices. Founder similarity and IP rights review remain open. |
+| Android emulator | The refreshed ARM64 APK installed and passed the API 36 Google APIs x86_64 guest. Actual ADB taps covered invalid and valid moves, undo, Home/background and force-stop recovery, progression, virtual purchase, saved reef placement, Daily and return to story. Settings input and captures passed at 720×1280, 720×1600 and 960×1280. The game-process logs passed the exception and fatal-pattern checks. |
+| Supplemental Android QA | A second automated run completed a 13-move Daily offline, verified its single 12-coin grant and both independent save sessions, and verified larger text and reduced motion after force-stop. |
+| Unity | Native Edit Mode **68 passed**, native Play Mode **19 passed** on their recorded snapshots. Play Mode covered pointer routing, visible liquid stream, compact, cutout and tablet geometry, and interruption during a winning pour. |
+| Portable and content | **61** prior portable NUnit, **5** current standalone StudioCore, **15** Python content and **42** launcher, sync, packaging and emulator-harness cases passed. The 100 stored solutions previously passed independent Python and C# replay and the content blob is unchanged. |
+| Earlier desktop smoke | Built and opened Windows x64 at 450×800. The native checkout retains the actual player and eight in-engine screenshots. |
 
-The updated captures are in the native checkout under `Builds/VisualEvidence`. They show the grouped puzzle, visible stream, completion action spacing, named reef sites, larger touch targets and text, collection and archive. Unity pointer dispatch is exercised in Play Mode. Android and iOS hardware input and presentation remain separate evidence. [Android build and hardening ledger](android-release-candidate-audit.md) · [Desktop verification ledger](release-candidate-verification.md)
+Raw Android evidence is in the Windows checkout under `Builds\AndroidEmulatorSmoke-Candidate-Ready` and includes 13 PNGs, activity timings and scoped logs. The reviewed eight Unity captures are in `Builds\VisualEvidence`, including the animated pour, win, collection, reef, Daily, enlarged settings and privacy. Android emulator timing and memory were recorded for this specific ARM translation and software rendering configuration. [Android evidence and screenshot names](android-emulator-verification.md) · [Earlier Windows and Unity evidence](release-candidate-verification.md)
 
-On Windows, open `C:\Users\ASUS\source\water-sort\Builds\WindowsSmoke\ProjectStatue.exe`. Use the buttons at the bottom for Levels, Daily and Reef, and tap or click a source tube followed by an empty or matching tube. Earn coins by solving puzzles, then open Reef → Reef shop to unlock a piece and place it on a site. This path uses the local QA save namespace. The equivalent Editor entry point is `Assets/Scenes/WaterSort.unity` in the native checkout. [Unity workflow](../docs/engineering/UNITY_SYNC.md)
+## Local artifacts
 
-## Known defects and verification limits
+All paths are relative to the native checkout at `C:\Users\ASUS\source\water-sort`.
 
-The missing visible water stream found during portrait review was corrected and the render regression now passes. No unresolved defect was reproduced in the final automated suites. Native mobile touch, audio, haptics, lifecycle, accessibility and performance have yet to be exercised. Text is available in English with a localization fallback architecture. Human translation, brand, legal and product review remain required for the corresponding release decisions.
+| Artifact | Path and acceptance |
+|---|---|
+| Android development APK | `Builds\Statue-dev.apk`. `com.projectstatue.qa.watersort`, version 0.1.0 (1), ARM64, Android API 25 minimum, API 36 target, SDK debug signature and 16 KB ZIP and ELF checks. Verified at runtime on the disposable guest. |
+| Android unsigned AAB | `Builds\AndroidBundleCheck\1-20261209-015757185\launcher\build\outputs\bundle\release\launcher-release.aab`. Bundletool verified its ARM64 layout, API 25/36 metadata, permissions, signing state and 16 KB settings. [Package hashes and evidence](android-release-candidate-audit.md) |
+| iOS unsigned project | `Builds\iOSProjectCheck\1-20261209-020431736\Unity-iPhone.xcodeproj`. Windows Unity exported it and verified the QA identity, privacy manifest, AppIcon and IL2CPP output. All nine archive-and-restore checks passed for `Builds\iOSCloudHandoff\1-20261209-020431736`. [Export and handoff evidence](ios-project-verification.md) |
+| Windows desktop player | `Builds\WindowsSmoke\ProjectStatue.exe`, the earlier verified desktop smoke. |
 
-## Mobile and pre-release work
+## Open the game for review
 
-| Area | State | Exact next action |
-|---|---|---|
-| Android development APK | Hardened APK verified with the actual SDK and NDK output. | Run the scripted journey when a licensed Android emulator is available. Keep physical-device acceptance in final QA. [Device matrix](../docs/release/DEVICE_TEST_MATRIX.md) |
-| Android AAB | The non-development private bundle assembled and passed bundletool inspection. | Use a separately cleared identity and founder-controlled signing for distribution. [Android runbook](../docs/release/ANDROID_PUBLISHING.md) |
-| iOS | The private non-development Xcode project was exported on Windows and inspected for identity, privacy, icon and compiled content. | Compile on macOS/Xcode, then use founder-managed signing for iPhone installation. [iOS evidence](ios-project-verification.md) |
-| Visual, gameplay and release QA | Native automated evidence applies to Windows and Unity tests. Physical touch, haptics, accessibility, audio, performance and upgrade/end-to-end device behavior remain open. | Test the exact mobile artifacts on the specified device tiers. Collect model, OS/build, performance, screenshots or recordings and reproducible defects. [Device matrix](../docs/release/DEVICE_TEST_MATRIX.md) |
-| IP, audience and measures | Project art and score are procedural work. Unity notices and hashes are recorded. Reef placement is an unvalidated product hypothesis. | Complete founder/legal ownership, attribution, trademark and visual similarity review. Moderate the comparison study on the completed game. Approve any remote measurements separately. [Compliance](../docs/compliance/IP_COMPLIANCE.md) · [Study](../docs/research/COMPETITOR_ANALYSIS.md) |
-| Distribution and business | No signing, publishing, marketing spend, real purchase or live ad integration performed. | Finish the pre-release checklist. The business plan sets the founder, study, release, soft launch, spending and commercialization gates. [Checklist](../docs/release/RELEASE_CHECKLIST.md) · [Business plan](../docs/business/POST_LAUNCH_PLAN.md) |
+1. On this Windows workstation, open `Builds\WindowsSmoke\ProjectStatue.exe` for the desktop player, or open `Assets\Scenes\WaterSort.unity` in the pinned Editor from the native checkout.
+2. For the Android build, start `Statue_API_36` with the [emulator runbook](../docs/engineering/ANDROID_EMULATOR.md). Omit `-no-window` to see and play the guest. The AVD retains the verified QA package and save. For a clean first-play state, create a second disposable AVD from the same installed API 36 image and use the [verified APK](android-release-candidate-audit.md) there.
+3. Tap or click a source tube and then an empty tube or a tube with a matching top color. Complete two story boards to earn 20 coins. Open **Reef → Reef shop**, unlock Branch Coral and place it at a reef site. **Daily** opens the separate archive and **Settings** exposes accessibility and audio.
 
-The verified private Android builds precede physical smoke and profiling. The Windows-generated iOS Xcode project is available for the next compile. The Xcode compile and archive require macOS. Comprehensive founder play should use verified target-device artifacts.
+## Founder and platform acceptance
 
-The [emulator and independent QA report](android-emulator-verification.md) records the automated journey, the live ADB preflight, and the latest Unity layout and recovery checks.
+- Comprehensive play and the moderated comparison will assess onboarding, difficulty, presentation and whether players value restoring the reef. The existing automated evidence cannot establish those outcomes. [Comparison protocol](../docs/research/COMPETITOR_ANALYSIS.md)
+- Representative physical Android and iOS QA covers touch ergonomics, screen cutouts, accessibility services, audio listening, vibration, battery, heating, frame timing and memory, and update recovery. [Device matrix](../docs/release/DEVICE_TEST_MATRIX.md)
+- Transfer the checked iOS handoff to a founder-approved macOS host for the real unsigned Xcode compile. Device installation and store workflows require founder-controlled identities, credentials and signing. [iOS cloud handoff](../docs/release/IOS_CLOUD_BUILD.md)
+- Clear the public name, art, attribution, IP and ownership, platform disclosures including backup behavior, support details, and accounts before external distribution. The provisional identities and art are private QA assets. Option C remains in force. [Release checklist](../docs/release/RELEASE_CHECKLIST.md) · [IP evidence](../docs/compliance/IP_COMPLIANCE.md)

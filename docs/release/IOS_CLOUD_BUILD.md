@@ -12,12 +12,12 @@ The repository has no approved remote. For this compile, the private macOS host 
 
 ## Prepare a local handoff
 
-From the authoritative WSL checkout, identify the latest verified export from the [verification report](../../reports/ios-project-verification.md). Archive the whole parent directory, including `Data`, `Libraries`, `Il2CppOutputProject`, `UnityFramework` and the Xcode project. Keep the archive outside Git.
+From the authoritative WSL checkout, identify the latest verified export from the [verification report](../../reports/ios-project-verification.md). The checked local handoff for this export already exists under `Builds/iOSCloudHandoff/1-20261209-020431736`. To prepare another, archive the whole parent directory, including `Data`, `Libraries`, `Il2CppOutputProject`, `UnityFramework` and the Xcode project. Keep the archive outside Git.
 
 ```bash
 (
   set -euo pipefail
-  statue_export='/mnt/c/Users/ASUS/source/water-sort/Builds/iOSProjectCheck/1-20261208-210306173'
+  statue_export='/mnt/c/Users/ASUS/source/water-sort/Builds/iOSProjectCheck/1-20261209-020431736'
   statue_handoff=$(mktemp -d "${TMPDIR:-/tmp}/statue-ios-handoff.XXXXXX")
   bash scripts/ios-cloud-compile.sh --check "$statue_export" > "$statue_handoff/export.sha256"
   tar -C "$statue_export" -czf "$statue_handoff/ios-qa-xcode.tar.gz" .

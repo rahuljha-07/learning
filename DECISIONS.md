@@ -3,7 +3,7 @@
 |---|---|---|
 | D01 | Water Sort first | Founder-selected category |
 | D02 | Android + iOS, one primary language | Founder requirement; Unity/C# provisional implementation choice |
-| D03 | Option C | Founder-approved: virtual currency and test mock, no live ads/payment |
+| D03 | Option C | Founder approved virtual currency and Editor-only mocks. Live ads, real-money purchases and remote analytics remain disabled. |
 | D04 | Reef restoration | Candidate USP; must validate, working title not cleared |
 | D05 | Offline-first | Recommended; no unnecessary backend |
 | D06 | Unity 6000.3.30f1 LTS | Approved on 2026-12-08 after preserving the 6000.3.0f1 baseline. The 6.3 patch line first fixed the eMudhra and Brotli advisories in 6000.3.27f2. Windows installation verified. Founder reported Personal activation December 8. Native import, test and Windows player build were executed successfully. [Unity release](https://unity.com/releases/editor/whats-new/6000.3.30f1) |

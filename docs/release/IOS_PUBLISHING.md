@@ -50,4 +50,4 @@ The [iOS verification report](../../reports/ios-project-verification.md) records
 xcodebuild -project "$statue_ios_xcodeproj" -scheme Unity-iPhone   -configuration Release -destination 'generic/platform=iOS'   CODE_SIGNING_ALLOWED=NO build
 ```
 
-The artifact still needs this actual macOS compile, approved signing, and installation before device acceptance.
+For a private macOS host, use the checked transfer archive and compile script in the [cloud handoff runbook](IOS_CLOUD_BUILD.md). The actual macOS compile, approved signing and installation remain separate device acceptance stages.

@@ -58,3 +58,22 @@ The artifacts have approved internal identities. Device installation, touch, off
 Unity's pinned Windows release manifest lists the iOS Build Support module. The downloaded Windows installer matched the published size and integrity value, and Windows Authenticode verified Unity Technologies SF. PowerShell `Start-Process` exited 1 with “The operation was canceled by the user” after the elevation prompt. The `iOSSupport` folder is still absent. No installer or editor job remains active.
 
 The synchronized `fc86e89` source permits Windows and macOS Xcode project export, including a non-development private project check with a separate QA bundle identifier. The launcher regression exercised WSL path translation and iOS target dispatch. The final Python suite passed **26** launcher, sync and package verifier checks. No Xcode project or native iOS binary was produced. Windows export needs the module. Compilation, signing and installation need macOS/Xcode and the appropriate device. [Pinned Unity module listing](https://unity.com/releases/editor/whats-new/6000.3.30f1) · [Unity iOS build workflow](https://docs.unity.com/en-us/engine/6000.3/manual/platform-specific/iphone/ios-building-and-delivering/build-process)
+
+## Refreshed Android review artifacts
+
+Built December 8, 2026 EST. Both paths are relative to the clean native checkout used for the snapshot. The earlier `bf61dad` APK is retained under `Builds/AndroidEmulatorInputs/bf61dad/Statue-dev.apk`, and its unsigned bundle remains in its original export directory.
+
+| Artifact | Development APK | Unsigned release-check AAB |
+|---|---|---|
+| Source | `c098723` | `5a4917a` |
+| Path | `Builds/Statue-dev.apk` | `Builds/AndroidBundleCheck/1-20261209-015757185/launcher/build/outputs/bundle/release/launcher-release.aab` |
+| Size | 24,920,869 bytes | 14,656,515 bytes |
+| SHA-256 | `dc97e2a3fda176c5bba5e5cbca20777a59b08d227552d4918647924a8f3d62c1` | `1873984455c5efff0fa0ee83ccc8546e47be9501ef2d1deb450fe092ce21c122` |
+| Manifest | `com.projectstatue.qa.watersort`, development, version 0.1.0 (1), API 25 minimum and 36 target. Android SDK debug signature v2. | `com.projectstatue.qa.bundlecheck`, non-debuggable, unsigned, version 0.1.0 (1), API 25 minimum and 36 target. |
+| Permissions | Internet for Unity development tooling, vibration and the package's nonexported receiver permission. | Vibration and the package's nonexported receiver permission. |
+| Native and content checks | ZIP 16 KB alignment, six 16 KB-compatible ARM64 ELF files, 27 IL2CPP images, four expected game/shared assemblies, 12 adaptive icon PNGs. | Bundletool 16 KB request, six 16 KB-compatible ARM64 ELF files, 27 IL2CPP images, four expected game/shared assemblies, 12 adaptive icon PNGs. |
+| Runtime status | Installed and passed the API 36 emulator journey and supplemental offline Daily and accessibility checks. | Validated by pinned bundletool 1.18.3. Physical release runtime acceptance follows authorized signing. |
+
+Native Unity `python3 scripts/unity.py android` and `python3 scripts/unity.py android-bundle-check` exited 0. The generated project assembled with Gradle 9.3.1 `--offline --no-daemon --console=plain --max-workers=3 :launcher:bundleRelease`. The command exited 0 in **4m 47s** with 88 tasks executed, including release lint. Gradle warned about deprecated options and rewriting SDK metadata under Program Files. Bundletool verified output contents and confirmed it has no signature entries. Both package inspections excluded billing and advertising-ID permissions. The release bundle also excludes internet. Parsed IL2CPP image tables exclude checked test and monetization or analytics assemblies.
+
+Raw evidence is in native `reports/android-candidate-launcher.log`, `reports/android-candidate-apk-verification.log`, `reports/android-candidate-bundle-launcher.log`, `reports/android-candidate-aab-gradle.log`, `reports/android-candidate-aab-verification.log` and `reports/android-candidate-compiled-content.log`. [Emulator evidence](android-emulator-verification.md)
